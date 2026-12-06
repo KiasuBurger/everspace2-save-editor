@@ -1,0 +1,2604 @@
+# The texts of the es2save editor, in Czech.
+msgid ""
+msgstr ""
+"Project-Id-Version: es2save\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+#. TRANSLATORS: the item card says "ARC-9000 damage increases by {0} every second after being fired."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "ARC-9000 Damage Increase"
+msgstr "Vyšší poškození ARC-9000"
+
+#. TRANSLATORS: the item card says "When ARC-9000 is manually detonated, gain {0} increased ARC-9000 shockwave damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "ARC-9000 Damage Increase Shockwave"
+msgstr "Vyšší poškození rázové vlny ARC-9000"
+
+#. TRANSLATORS: the item card says "Take {0} reduced damage from ARC-9000 explosion."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "ARC-9000 Protection"
+msgstr "Ochrana před ARC-9000"
+
+#. TRANSLATORS: the item card says "Activating ARC-9000 fully restores secondary weapon energy."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "ARC-9000 Use Restores Secondary"
+msgstr "ARC-9000 obnoví sekundární zbraň"
+
+#. TRANSLATORS: the item card says "+{0} armor damage reduction."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "All Modules Armor Damage Reduction"
+msgstr "Nižší poškození pancíře"
+
+#. TRANSLATORS: the item card says "+{0} hull damage reduction."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "All Modules Hull Damage Reduction"
+msgstr "Nižší poškození trupu"
+
+#. TRANSLATORS: the item card says "+{0} shield damage reduction."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "All Modules Shield Damage Reduction"
+msgstr "Nižší poškození štítu"
+
+#. TRANSLATORS: the item card says "Annihilator Virus deals {0} increased damage per infected target."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Annihilator Virus Damage Increase"
+msgstr "Vyšší poškození likvidačního viru"
+
+#. TRANSLATORS: the item card says "{0} increased damage against armor."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Anti Armor"
+msgstr "Protipancéřový"
+
+#. TRANSLATORS: the item card says "Enemy missiles only deal half of their energy damage to the shield."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Anti Missile Shield"
+msgstr "Protiraketový štít"
+
+#. TRANSLATORS: the item card says "{0} of energy damage bypasses the armor."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Armor Piercing"
+msgstr "Průraz pancíře"
+
+#. TRANSLATORS: the item card says "After 10s of not being hit, gain {0} armor recovery every second, up to half total armor."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Armor Recovery while not hit"
+msgstr "Obnova pancíře bez zásahů"
+
+#. TRANSLATORS: the item card says "{0} of armor regeneration on kill also applies to hull."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Armor Regeneration on kill also restores hull"
+msgstr "Obnova pancíře za zabití opraví i trup"
+
+#. TRANSLATORS: the item card says "Activating Quantum Tether instantly repairs {0} of armor."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Armor Repair"
+msgstr "Oprava pancíře"
+
+#. TRANSLATORS: the item card says "{0} increased armor repair per kill."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Armor Repair Increase"
+msgstr "Lepší oprava pancíře"
+
+#. TRANSLATORS: the item card says "Killing an enemy temporarily increases this weapon's damage by {0} up to 25% for 8 seconds."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Bonus Damage On Kill"
+msgstr "Bonusové poškození za zabití"
+
+#. TRANSLATORS: the item card says "Deals {0} bonus damage against Ancients and Ancient-controlled units."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Bonus Damage vs Ancients"
+msgstr "Bonusové poškození proti Prastarým"
+
+#. TRANSLATORS: the item card says "Deals {0} bonus damage against Capital Ships."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Bonus Damage vs Capital Ships"
+msgstr "Bonusové poškození proti velkým lodím"
+
+#. TRANSLATORS: the item card says "Deals {0} bonus damage against G&B."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Bonus Damage vs G&B"
+msgstr "Bonusové poškození proti G&B"
+
+#. TRANSLATORS: the item card says "Deals {0} bonus damage against Okkar."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Bonus Damage vs Okkar"
+msgstr "Bonusové poškození proti Okkarům"
+
+#. TRANSLATORS: the item card says "Deals {0} bonus damage against Outlaws."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Bonus Damage vs Outlaws"
+msgstr "Bonusové poškození proti psancům"
+
+#. TRANSLATORS: the item card says "Deals {0} bonus damage against Turrets."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Bonus Damage vs Turrets"
+msgstr "Bonusové poškození proti věžím"
+
+#. TRANSLATORS: the item card says "The last shot before running out of energy deals {0} more damage, can only occur once every 5 seconds."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Bonus damage on last shot"
+msgstr "Bonusové poškození posledního výstřelu"
+
+#. TRANSLATORS: the item card says "{0} increased boost energy regeneration during Shadow Strike."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Boost Energy Regeneration"
+msgstr "Obnova energie posilovače"
+
+#. TRANSLATORS: the item card says "When entering a location, gain {0} increased boost and fire rate for 60s."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Buff on enter location"
+msgstr "Bonus při vstupu do lokace"
+
+#. TRANSLATORS: the item card says "Consumables have a {0} chance not to be spent upon use."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Chance not spend consumable"
+msgstr "Šance nespotřebovat spotřební předmět"
+
+#. TRANSLATORS: the item card says "{0} chance for each hit to deal its damage as area damage in a 200m radius."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Chance to deal AOE damage on-hit"
+msgstr "Šance na plošné poškození při zásahu"
+
+#. TRANSLATORS: the item card says "Hull damage has a {0} chance to be ignored."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Chance to ignore hull damage"
+msgstr "Šance ignorovat poškození trupu"
+
+#. TRANSLATORS: the item card says "Devices have a {0} chance to instantly reset their cooldown when used."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Chrono Battery Effect"
+msgstr "Účinek chronobaterie"
+
+#. TRANSLATORS: the item card says "Become cloaked for {0} after shield is depleted."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Cloak After Shield Down"
+msgstr "Maskování po ztrátě štítu"
+
+#. TRANSLATORS: the item card says "{0} increased cloaking duration."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Cloak Duration"
+msgstr "Trvání maskování"
+
+#. TRANSLATORS: the item card says "{0} Collision Damage"
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Collision Damage"
+msgstr "Poškození při srážce"
+
+#. TRANSLATORS: the item card says "Convert mines instead of triggering them when flying close without boosting."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Convert Mines"
+msgstr "Převzetí min"
+
+#. TRANSLATORS: the item card says "{0} chance with each hit to deal corrosion damage for 3 seconds."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Corrosion"
+msgstr "Koroze"
+
+#. TRANSLATORS: the item card says "Non-critical hits increase the chance of a critical hit by {0} until a critical hit is made."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Critical Hit Chain"
+msgstr "Řetěz kritických zásahů"
+
+#. TRANSLATORS: the item card says "Critical hits have a {0} chance to recharge Weapon Overdrive by 1%."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Crits increase ULT"
+msgstr "Kritické zásahy nabíjejí ULT"
+
+#. TRANSLATORS: the item card says "Can activate cruise drive with enemies nearby."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Cruise Drive Override"
+msgstr "Vynucený cestovní pohon"
+
+#. TRANSLATORS: the item card says "{0} increased primary weapon damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Damage Increase"
+msgstr "Vyšší poškození"
+
+#. TRANSLATORS: the item card says "{0} damage reduction while boost energy is at 100%."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Damage Reduction on full boost energy"
+msgstr "Nižší poškození při plném posilovači"
+
+#. TRANSLATORS: the item card says "{0} chance for each shot to increase all damage dealt to the target's hull by 100% for 5s."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Destabilizer"
+msgstr "Destabilizátor"
+
+#. TRANSLATORS: the item card says "{0} reduced enemy detection range."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Detection Range"
+msgstr "Dosah detekce"
+
+#. TRANSLATORS: the item card says "Using a device restores {0} shields."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Device Powers Shield"
+msgstr "Zařízení nabíjejí štít"
+
+#. TRANSLATORS: the item card says "{0} increased device activation range."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Device Range Passive"
+msgstr "Dosah zařízení"
+
+#. TRANSLATORS: the item card says "Using a device restores {0} boost energy."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Device restores boost"
+msgstr "Zařízení obnovují posilovač"
+
+#. TRANSLATORS: the item card says "Enemy support drones within {0} range have passive abilities disrupted and disabled."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Disable Passive from Enemy drones"
+msgstr "Vypne pasivní perky nepřátelských dronů"
+
+#. TRANSLATORS: the item card says "When a drone is destroyed, gain {0} increased weapon damage for 6s."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Drone Death Damage Bonus"
+msgstr "Bonusové poškození po ztrátě dronu"
+
+#. TRANSLATORS: the item card says "Drones are immune to all debuff conditions."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Drone Debuff Immunity"
+msgstr "Odolnost dronů vůči oslabením"
+
+#. TRANSLATORS: the item card says "Drones violently explode on death, damaging and slowing nearby enemies."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Drone Explosion"
+msgstr "Výbuch dronů"
+
+#. TRANSLATORS: the item card says "Drones regenerate {0} hull per second."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Drone Regeneration"
+msgstr "Obnova dronů"
+
+#. TRANSLATORS: the item card says "When a drone is destroyed, the drone has a {0} chance to be reconstructed instantly."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Drone instant revive chance"
+msgstr "Šance na okamžitou obnovu dronu"
+
+#. TRANSLATORS: the item card says "When colliding with an enemy, the enemy becomes EMP'd for {0}."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "EMP on collision"
+msgstr "EMP při srážce"
+
+#. TRANSLATORS: the item card says "{0} Output at stop"
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Energy Core Stand Still Recharge Bonus"
+msgstr "Rychlejší nabíjení na místě"
+
+#. TRANSLATORS: the item card says "{0} increased energy recharge rate for each enemy within 500m."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Energy Recharge Increase for Enemy in Range"
+msgstr "Nabíjení energie za blízké nepřátele"
+
+#. TRANSLATORS: the item card says "{0} experience per kill."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Experience per kill"
+msgstr "Zkušenosti za zabití"
+
+#. TRANSLATORS: the item card says "{0} reduced damage from enemy explosives."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Explosive Damage Reduction"
+msgstr "Nižší poškození výbuchy"
+
+#. TRANSLATORS: the item card says "On primary weapon critical hit: {0} chance to fire a free missile at the locked target. 1.5s cooldown. 60% reduced damage / effect."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Fire Missile Critical"
+msgstr "Raketa s kritickým zásahem"
+
+#. TRANSLATORS: the item card says "Damage is increased by {0} every second fire is held up to a maximum of 100%."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Full Auto"
+msgstr "Plně automatická palba"
+
+#. TRANSLATORS: the item card says "While shields are fully charged, gain {0} reduced boost energy and weapon energy consumption."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Full Charged Shields less consumption"
+msgstr "Nižší spotřeba při plném štítu"
+
+#. TRANSLATORS: the item card says "Weapon damage increases by {0} when standing still."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Full Stop"
+msgstr "Úplné zastavení"
+
+#. TRANSLATORS: the item card says "Fully charged shots destabilize the target for {0}."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Fully charged shots destabilize target"
+msgstr "Nabité výstřely destabilizují cíl"
+
+#. TRANSLATORS: the item card says "Within 200m range, primary weapons gain {0} shield and armor piercing."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Gain Piercing at range"
+msgstr "Průraz na blízko"
+
+#. TRANSLATORS: the item card says "Can grab and throw drones."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Grab Drones"
+msgstr "Chycení dronů"
+
+#. TRANSLATORS: the item card says "{0} increased boost speed."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Gunship Boost Bonus"
+msgstr "Bonus posilovače"
+
+#. TRANSLATORS: the item card says "When using a consumable, restore {0} armor."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Gunship Consumable gains Armor"
+msgstr "Spotřební předměty obnovují pancíř"
+
+#. TRANSLATORS: the item card says "{0} bonus damage against drones."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Gunship Drone Damage"
+msgstr "Poškození proti dronům"
+
+#. TRANSLATORS: the item card says "Repair 30% of the kinetic damage dealt as hull hitpoints with each hit."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Heal on Hit"
+msgstr "Oprava při zásahu"
+
+#. TRANSLATORS: the item card says "{0} chance to regenerate 20% of hull hitpoints with each kill."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Heal on Kill"
+msgstr "Oprava za zabití"
+
+#. TRANSLATORS: the item card says "Primary weapon hits refund {0} of their energy cost."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Hit Refund"
+msgstr "Vrácení energie při zásahu"
+
+#. TRANSLATORS: the item card says "{0} reduced damage from enemy drones."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Hostile Drone Damage"
+msgstr "Poškození nepřátelských dronů"
+
+#. TRANSLATORS: the item card says "{0} increased cruise mode speed."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increase Cruise Mode Speed"
+msgstr "Rychlost cestovního režimu"
+
+#. TRANSLATORS: the item card says "{0} increased lateral boost speed."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increase Lateral Boost Speed"
+msgstr "Rychlost bočního posilovače"
+
+#. TRANSLATORS: the item card says "{0} increased armor hitpoints."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Armor Hitpoints"
+msgstr "Více bodů pancíře"
+
+#. TRANSLATORS: the item card says "{0} increased armor repair."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Armor Repair"
+msgstr "Lepší oprava pancíře"
+
+#. TRANSLATORS: the item card says "{0} increased boost speed while depleted."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Boost Speed while Shield depleted"
+msgstr "Rychlejší posilovač bez štítu"
+
+#. TRANSLATORS: the item card says "{0} increased corrosion damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Corrosion Damage"
+msgstr "Vyšší poškození korozí"
+
+#. TRANSLATORS: the item card says "While firing primary weapons, gain {0} increased critical hit damage every second, to a maximum of 20%."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Crit Damage while"
+msgstr "Vyšší kritické poškození při střelbě"
+
+#. TRANSLATORS: the item card says "{0} critical hit chance."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Critical Hit Chance Direct"
+msgstr "Vyšší šance na kritický zásah"
+
+#. TRANSLATORS: the item card says "{0} increased critical hit damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Critical Hit Damage"
+msgstr "Vyšší kritické poškození"
+
+#. TRANSLATORS: the item card says "{0} increased damage while cloaked."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Damage cloaked"
+msgstr "Vyšší poškození při maskování"
+
+#. TRANSLATORS: the item card says "{0} increased destabilized damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Destabilized Damage"
+msgstr "Vyšší poškození destabilizací"
+
+#. TRANSLATORS: the item card says "{0} increased device damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Device Damage"
+msgstr "Vyšší poškození zařízení"
+
+#. TRANSLATORS: the item card says "{0} increased device range."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Device Range"
+msgstr "Větší dosah zařízení"
+
+#. TRANSLATORS: the item card says "{0} increased EMP duration."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased EMP Duration"
+msgstr "Delší EMP"
+
+#. TRANSLATORS: the item card says "{0} increased EMP duration."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased EMP duration"
+msgstr "Delší EMP"
+
+#. TRANSLATORS: the item card says "{0} increased energy damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Energy Damage"
+msgstr "Vyšší energetické poškození"
+
+#. TRANSLATORS: the item card says "{0} increased hull hitpoints."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Hull Hitpoints"
+msgstr "Více bodů trupu"
+
+#. TRANSLATORS: the item card says "{0} increased hull repair."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Hull Repair"
+msgstr "Lepší oprava trupu"
+
+#. TRANSLATORS: the item card says "{0} increased hull hitpoints for Bomber."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Hull for Bomber"
+msgstr "Silnější trup lodi Bomber"
+
+#. TRANSLATORS: the item card says "{0} increased hull hitpoints for Gunship."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Hull for Gunship"
+msgstr "Silnější trup lodi Gunship"
+
+#. TRANSLATORS: the item card says "{0} increased hull hitpoints for Interceptor."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Hull for Interceptor"
+msgstr "Silnější trup lodi Interceptor"
+
+#. TRANSLATORS: the item card says "{0} increased hull hitpoints for Scout."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Hull for Scout"
+msgstr "Silnější trup lodi Scout"
+
+#. TRANSLATORS: the item card says "{0} increased hull hitpoints for Sentinel."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Hull for Sentinel"
+msgstr "Silnější trup lodi Sentinel"
+
+#. TRANSLATORS: the item card says "{0} increased hull hitpoints for Stinger."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Hull for Stinger"
+msgstr "Silnější trup lodi Stinger"
+
+#. TRANSLATORS: the item card says "{0} increased hull hitpoints for Striker."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Hull for Striker"
+msgstr "Silnější trup lodi Striker"
+
+#. TRANSLATORS: the item card says "{0} increased hull hitpoints for Vanguard."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Hull for Vanguard"
+msgstr "Silnější trup lodi Vanguard"
+
+#. TRANSLATORS: the item card says "{0} increased hull hitpoints for Vindicator."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Hull for Vindicator"
+msgstr "Silnější trup lodi Vindicator"
+
+#. TRANSLATORS: the item card says "{0} increased kinetic damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Kinetic Damage"
+msgstr "Vyšší kinetické poškození"
+
+#. TRANSLATORS: the item card says "{0} increased primary weapon damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Primary Weapon Damage"
+msgstr "Vyšší poškození primární zbraně"
+
+#. TRANSLATORS: the item card says "{0} increased primary weapon range."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Primary Weapon Range"
+msgstr "Větší dosah primární zbraně"
+
+#. TRANSLATORS: the item card says "{0} increased secondary weapon damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Secondary Weapon Damage"
+msgstr "Vyšší poškození sekundární zbraně"
+
+#. TRANSLATORS: the item card says "{0} increased secondary weapon range."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Secondary Weapon Range"
+msgstr "Větší dosah sekundární zbraně"
+
+#. TRANSLATORS: the item card says "{0} increased shield hitpoints."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Shield Hitpoints"
+msgstr "Více bodů štítu"
+
+#. TRANSLATORS: the item card says "{0} increased ULT damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Ult Damage"
+msgstr "Vyšší poškození ULT"
+
+#. TRANSLATORS: the item card says "{0} increased ULT duration."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Ult Duration"
+msgstr "Delší ULT"
+
+#. TRANSLATORS: the item card says "{0} increased ULT generation."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Ult Generation"
+msgstr "Rychlejší nabíjení ULT"
+
+#. TRANSLATORS: the item card says "{0} increased armor hitpoints for each equipped warfare device."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased armor capacity for each support device"
+msgstr "Více pancíře za každé válečné zařízení"
+
+#. TRANSLATORS: the item card says "Corrosion Injector deals {0} increased damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased corrosion injector damage"
+msgstr "Vyšší poškození injektoru koroze"
+
+#. TRANSLATORS: the item card says "{0} increased shield capacity for each equipped support device."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased shield capacity for each support device"
+msgstr "Více štítu za každé podpůrné zařízení"
+
+#. TRANSLATORS: the item card says "Instantly starts recharging when depleted. Can only occur once every 20s."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Instant Shield Recharge"
+msgstr "Okamžité nabití štítu"
+
+#. TRANSLATORS: the item card says "When flying toward a locked enemy target beyond 1500m range, gain {0} increased speed."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Interceptor Speed Increase Lockon"
+msgstr "Rychlost k zaměřenému cíli"
+
+#. TRANSLATORS: the item card says "Gain {0} of invincibility after Shadow Strike ends."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Invincible After ULT"
+msgstr "Nezranitelnost po ULT"
+
+#. TRANSLATORS: the item card says "Drones are invulnerable during Phalanx."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Invulnerable Drones"
+msgstr "Nezranitelné drony"
+
+#. TRANSLATORS: the item card says "{0} chance to jam the target's weapon system with each hit for 2 seconds."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Jamming"
+msgstr "Rušení"
+
+#. TRANSLATORS: the item card says "Pulse Laser Turret."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Laser Turret"
+msgstr "Laserová věž"
+
+#. TRANSLATORS: the item card says "The last 3 missiles do {0} damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Last Missiles Damage Increase"
+msgstr "Vyšší poškození posledních raket"
+
+#. TRANSLATORS: the item card says "{0} increased damage against units with a higher level than your own."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Level Dependence"
+msgstr "Poškození proti vyšším úrovním"
+
+#. TRANSLATORS: the item card says "Target lock-on duration reduced by {0}."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Lock Duration"
+msgstr "Trvání zaměření"
+
+#. TRANSLATORS: the item card says "Locked enemy targets suffer {0} speed reduction."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Locked Target Speed"
+msgstr "Rychlost zaměřených cílů"
+
+#. TRANSLATORS: the item card says "Locked enemy targets suffer {0} increased damage from drones."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Locked target Drone damage buff"
+msgstr "Poškození dronů proti zaměřenému cíli"
+
+#. TRANSLATORS: the item card says "Going below {0} armor fully recharges weapon energy, can only occur once every 10 seconds."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Low Armor Recharges Weapon Energy"
+msgstr "Slabý pancíř nabíjí energii zbraně"
+
+#. TRANSLATORS: the item card says "When hull is 50% or lower, gain {0} hull damage reduction."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Low Hull Damage Reduction"
+msgstr "Nižší poškození při slabém trupu"
+
+#. TRANSLATORS: the item card says "Going below {0} hull fully recharges shield energy, can only occur once every 60 seconds."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Low Hull Recharges Shield Energy"
+msgstr "Slabý trup nabíjí energii štítu"
+
+#. TRANSLATORS: the item card says "Going below {0} shield fully recharges boost energy, can only occur once every 10 seconds."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Low Shield Recharges Boost Energy"
+msgstr "Slabý štít nabíjí energii posilovače"
+
+#. TRANSLATORS: the item card says "Mines are magnetic and will fly towards enemies in a {0} radius."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Magnetic Mines"
+msgstr "Magnetické miny"
+
+#. TRANSLATORS: the item card says "Can't be detected by mines during Shadow Strike."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Mine Detection"
+msgstr "Detekce minami"
+
+#. TRANSLATORS: the item card says "Tag mines at {0} range."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Mines On Radar"
+msgstr "Miny na radaru"
+
+#. TRANSLATORS: the item card says "{0} chance to mine an additional resource with every resource mined."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Mining Bonus"
+msgstr "Bonus těžby"
+
+#. TRANSLATORS: the item card says "Gain {0} additional higher rarity resource when finishing a resource node."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Mining Quality"
+msgstr "Kvalita těžby"
+
+#. TRANSLATORS: the item card says "Gain {0} additional resources when finishing a resource node."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Mining Quantity"
+msgstr "Množství těžby"
+
+#. TRANSLATORS: the item card says "Refund {0} weapon energy when mining."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Mining Refund"
+msgstr "Vrácení energie při těžbě"
+
+#. TRANSLATORS: the item card says "{0} chance to refund ammo when firing."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Missile Ammo Refund"
+msgstr "Vrácení munice"
+
+#. TRANSLATORS: the item card says "{0} damage for each second the missile flies."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Missile Damage Flytime"
+msgstr "Poškození podle doby letu rakety"
+
+#. TRANSLATORS: the item card says "Missile Defense System increases the damage of your secondary weapons by {0} while active."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Missile Defense System Increase Secondary Weapon Damage"
+msgstr "Protiraketový systém zvyšuje poškození sekundárních zbraní"
+
+#. TRANSLATORS: the item card says "Lock duration is decreased by {0}."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Missile Lock Duration Halfed"
+msgstr "Kratší zaměřování raket"
+
+#. TRANSLATORS: the item card says "{0} increased boost speed while under missile lock."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Missile Lock Speed"
+msgstr "Rychlost při zaměření raketou"
+
+#. TRANSLATORS: the item card says "Maximum number of active drones increased by {0}."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "More Drones Buff"
+msgstr "Více dronů"
+
+#. TRANSLATORS: the item card says "Cannot be damaged."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "No Damage"
+msgstr "Bez poškození"
+
+#. TRANSLATORS: the item card says "Cannot be intercepted."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "No Interception"
+msgstr "Bez zachycení"
+
+#. TRANSLATORS: the item card says "While depleted, {0} increase in speed and handling."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "On Shield depleted gain handling and speed"
+msgstr "Rychlost a ovladatelnost bez štítu"
+
+#. TRANSLATORS: the item card says "While Weapon Overdrive is active, gain {0} increased energy orb collection range."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Orb Collection Increase"
+msgstr "Dosah sběru koulí"
+
+#. TRANSLATORS: the item card says "Collecting an energy orb grants {0} increased critical hit chance for 6s, up to 20%."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Orb Focus"
+msgstr "Soustředění koulí"
+
+#. TRANSLATORS: the item card says "Collecting an energy orb deploys an energy shield for {0}."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Orb shield deploy"
+msgstr "Koule vytvoří štít"
+
+#. TRANSLATORS: the item card says "Overcharge is gained {0} faster."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Overcharge faster"
+msgstr "Rychlejší přebití"
+
+#. TRANSLATORS: the item card says "Overcharge never deflates."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Overcharge never deflates"
+msgstr "Přebití nikdy neklesá"
+
+#. TRANSLATORS: the item card says "{0} reduced spread to all primary weapons."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Projectile Spread"
+msgstr "Rozptyl střel"
+
+#. TRANSLATORS: the item card says "{0} increased velocity to all primary weapon projectiles."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Projectile Velocity Passive"
+msgstr "Rychlost střel"
+
+#. TRANSLATORS: the item card says "Flying closely behind an enemy grants {0} increased weapon damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Rear Damage Bonus"
+msgstr "Bonusové poškození zezadu"
+
+#. TRANSLATORS: the item card says "Regenerates {0} weapon, shield and boost energy for each enemy stunned by EMP."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Recharge Energy on EMP stun"
+msgstr "Nabití energie při omráčení EMP"
+
+#. TRANSLATORS: the item card says "When picking up loot, immediately start to recharge the shield."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Recharge Shield on Loot"
+msgstr "Nabití štítu při sběru kořisti"
+
+#. TRANSLATORS: the item card says "Critical hits have a 40% chance to recharge weapon energy by {0}."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Recharge Weapon Energy on Critical Hit"
+msgstr "Nabití zbraně při kritickém zásahu"
+
+#. TRANSLATORS: the item card says "Each stack of “Ethereal Resonance” reduces the hull decay during Spectral Form by {0}."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Reduce hull decay for Etheral Resonance stacks"
+msgstr "Pomalejší rozpad trupu při éterické rezonanci"
+
+#. TRANSLATORS: the item card says "{0} reduced boost energy consumption."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Reduced Boost Consumption"
+msgstr "Nižší spotřeba posilovače"
+
+#. TRANSLATORS: the item card says "{0} debuff duration reduction."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Reduced Debuff Duration"
+msgstr "Kratší oslabení"
+
+#. TRANSLATORS: the item card says "{0} reduced device cooldowns."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Reduced Device Cooldown"
+msgstr "Kratší obnovení zařízení"
+
+#. TRANSLATORS: the item card says "Enemies within 1000m range deal {0} less damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Reduced Enemy Damage"
+msgstr "Nižší poškození od nepřátel"
+
+#. TRANSLATORS: the item card says "{0} hull damage reduction."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Reduced Hull Damage"
+msgstr "Nižší poškození trupu"
+
+#. TRANSLATORS: the item card says "{0} reduced self-damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Reduced Self Damage"
+msgstr "Nižší poškození sebe sama"
+
+#. TRANSLATORS: the item card says "{0} reduced weapon energy consumption."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Reduced Weapon Energy Consumption"
+msgstr "Nižší spotřeba energie zbraní"
+
+#. TRANSLATORS: the item card says "Okkar units will initially only detect you if you are  in their field of view and closer than {0}."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Reduced detection range"
+msgstr "Menší dosah detekce"
+
+#. TRANSLATORS: the item card says "{0} chance to reflect a projectile back to the unit that fired it."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Reflect projectile back to instigator"
+msgstr "Odrazí střely zpět na útočníka"
+
+#. TRANSLATORS: the item card says "{0} chance to reflect the shot to enemies closer than 300m."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Reflect to enemies in range"
+msgstr "Odrazí na blízké nepřátele"
+
+#. TRANSLATORS: the item card says "Instantly reset all warfare device cooldowns when armor depletes (once every 2 minutes)."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Reset Warefare Devices"
+msgstr "Reset válečných zařízení"
+
+#. TRANSLATORS: the item card says "When stopped, resource scanning range is increased by {0} every second, to a maximum of +50%."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Resource Scanner"
+msgstr "Skener surovin"
+
+#. TRANSLATORS: the item card says "Time Extender immediately restores all weapon and boost energy."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Restore Energy on ULT"
+msgstr "Obnova energie při ULT"
+
+#. TRANSLATORS: the item card says "Killing an enemy with this weapon has a {0} chance to refill your currently equipped secondary weapon by 1."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Secondary Ammo Refund On Kill"
+msgstr "Sekundární munice za zabití"
+
+#. TRANSLATORS: the item card says "{0} reduced energy consumption for all secondary weapons."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Secondary Reduce Energy Consumption"
+msgstr "Nižší spotřeba sekundárních zbraní"
+
+#. TRANSLATORS: the item card says "While Weapon Overdrive is active, gain {0} chance to refund secondary weapons upon use."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Secondary Weapon Refund"
+msgstr "Obnova sekundárních zbraní"
+
+#. TRANSLATORS: the item card says "Autocannons deal {0} increased damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Sensor Increased Damage Autocannon"
+msgstr "Vyšší poškození autokanónů"
+
+#. TRANSLATORS: the item card says "Beam Lasers deal {0} increased damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Sensor Increased Damage Beam Laser"
+msgstr "Vyšší poškození paprskových laserů"
+
+#. TRANSLATORS: the item card says "Blasters deal {0} increased damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Sensor Increased Damage Blaster"
+msgstr "Vyšší poškození blasterů"
+
+#. TRANSLATORS: the item card says "Coil Guns deal {0} increased damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Sensor Increased Damage Coil Gun"
+msgstr "Vyšší poškození indukčních děl"
+
+#. TRANSLATORS: the item card says "Flaks deal {0} increased damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Sensor Increased Damage Flak"
+msgstr "Vyšší poškození flaků"
+
+#. TRANSLATORS: the item card says "Gauss Cannons deal {0} increased damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Sensor Increased Damage Gaus Cannon"
+msgstr "Vyšší poškození Gaussových kanónů"
+
+#. TRANSLATORS: the item card says "Mine Launchers deal {0} increased damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Sensor Increased Damage Mine Launcher"
+msgstr "Vyšší poškození odpalovačů min"
+
+#. TRANSLATORS: the item card says "Missile Launchers deal {0} increased damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Sensor Increased Damage Missile Launcher"
+msgstr "Vyšší poškození raketometů"
+
+#. TRANSLATORS: the item card says "Pulse Lasers deal {0} increased damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Sensor Increased Damage Pulse Laser"
+msgstr "Vyšší poškození impulzních laserů"
+
+#. TRANSLATORS: the item card says "Rail Guns deal {0} increased damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Sensor Increased Damage Rail Gun"
+msgstr "Vyšší poškození kolejnicových děl"
+
+#. TRANSLATORS: the item card says "Rocket Launchers deal {0} increased damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Sensor Increased Damage Rocket Launcher"
+msgstr "Vyšší poškození raketometů na rakety"
+
+#. TRANSLATORS: the item card says "Scatter Guns deal {0} increased damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Sensor Increased Damage Scatter Gun"
+msgstr "Vyšší poškození rozptylových děl"
+
+#. TRANSLATORS: the item card says "Thermo Guns deal {0} increased damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Sensor Increased Damage Thermo Gun"
+msgstr "Vyšší poškození tepelných děl"
+
+#. TRANSLATORS: the item card says "{0} increased shield hitpoints."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Shield Capacity Increase"
+msgstr "Vyšší kapacita štítu"
+
+#. TRANSLATORS: the item card says "While shields are at least {0} charged, gain corrosion immunity."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Shield Corrosion immunity"
+msgstr "Odolnost štítu vůči korozi"
+
+#. TRANSLATORS: the item card says "{0} chance to disable the target's shield for 2 seconds with each hit."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Shield Disrupt"
+msgstr "Narušení štítu"
+
+#. TRANSLATORS: the item card says "Enemies within {0} cannot regenerate shields."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Shield Disrupt for close enemies"
+msgstr "Narušení štítu blízkých nepřátel"
+
+#. TRANSLATORS: the item card says "Deal {0} of energy damage back to the attackers's own shield."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Shield Leech"
+msgstr "Vysávání štítu"
+
+#. TRANSLATORS: the item card says "While shields are overcharged, gain {0} increased critical hit damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Shield Overcharge Crit"
+msgstr "Kritické zásahy při přebitém štítu"
+
+#. TRANSLATORS: the item card says "{0} of kinetic damage bypasses the shield."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Shield Piercing"
+msgstr "Průraz štítu"
+
+#. TRANSLATORS: the item card says "Using a consumable immediately triggers the shield to recharge."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Shield Recharge"
+msgstr "Nabíjení štítu"
+
+#. TRANSLATORS: the item card says "Fires an EMP blast with a 500m radius that stuns for {0} when the shield enters shutdown state."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Shutdown EMP"
+msgstr "EMP při vypnutí"
+
+#. TRANSLATORS: the item card says "{0} chance to slow target by 50% with each hit for 3 seconds."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Slow"
+msgstr "Zpomalení"
+
+#. TRANSLATORS: the item card says "Entering Spectral Form fully restores weapon and boost energy."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Spectral Form restores weapon and boost energy"
+msgstr "Spektrální forma obnoví energii"
+
+#. TRANSLATORS: the item card says "{0} reduced cooldowns for support devices."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Support Device Cooldowns"
+msgstr "Obnovení podpůrných zařízení"
+
+#. TRANSLATORS: the item card says "Up to {0} support device cooldown reduction depending on overcharge percentage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Support Device Overcharge Cooldowns"
+msgstr "Obnovení podpory podle přebití"
+
+#. TRANSLATORS: the item card says "Instantly reset all support device cooldowns when shield depletes (once every 2 minutes)."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Support Device Reset"
+msgstr "Reset podpůrných zařízení"
+
+#. TRANSLATORS: the item card says "Each kill reduces the cooldown of a random device by {0}."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Swift Tech"
+msgstr "Rychlá technika"
+
+#. TRANSLATORS: the item card says "Target lock-on is maintained off-screen."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Target-Lock Maintain"
+msgstr "Udržení zaměření"
+
+#. TRANSLATORS: the item card says "Turret will also attack mines."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Turret attacks Mines"
+msgstr "Věž útočí na miny"
+
+#. TRANSLATORS: the item card says "Killing an enemy using Static Overload restores {0} of shield hitpoints."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "ULT Shield Restore"
+msgstr "ULT obnoví štít"
+
+#. TRANSLATORS: the item card says "Static Overload has a {0} chance per second to apply EMP to affected targets for 5s."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "ULT deals EMP"
+msgstr "ULT způsobí EMP"
+
+#. TRANSLATORS: the item card says "The third hardpoint consumes no additional energy."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Ult reduces energy consumption"
+msgstr "ULT snižuje spotřebu energie"
+
+#. TRANSLATORS: the item card says "Void Swarm radius increased by {0}."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Void Swarm Radius"
+msgstr "Poloměr Roje prázdnoty"
+
+#. TRANSLATORS: the item card says "{0} reduced cooldowns for warfare devices."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Warfare Cooldown"
+msgstr "Obnovení válečných zařízení"
+
+#. TRANSLATORS: the item card says "{0} reduced cooldowns for warfare devices."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Warfare Device Cooldowns"
+msgstr "Obnovení válečných zařízení"
+
+#. TRANSLATORS: the item card says "{0} increased weapon range."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Weapon Range Increase"
+msgstr "Větší dosah zbraně"
+
+#. TRANSLATORS: the item card says "{0} reduced web effect."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Web Protection"
+msgstr "Ochrana před sítěmi"
+
+#. TRANSLATORS: the item card says "Collecting wreckage restores {0} shields."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Wreckage Shield Restore"
+msgstr "Trosky obnovují štít"
+
+#: src/es2save/devices.py
+msgid "Support devices"
+msgstr "Podpůrná zařízení"
+
+#: src/es2save/devices.py
+msgid "Warfare devices"
+msgstr "Válečná zařízení"
+
+#: src/es2save/editor/__init__.py
+msgid "Free software under the GNU General Public License, version 3 or later."
+msgstr "Svobodný software pod licencí GNU General Public License verze 3 nebo novější."
+
+#: src/es2save/editor/add_item.py
+msgid "Add an item"
+msgstr "Přidat předmět"
+
+#. TRANSLATORS: an inventory and one of its equipment slots, such as "Storage, Shield"
+#: src/es2save/editor/add_item.py
+#, python-format
+msgid "%(inventory)s, %(slot)s"
+msgstr "%(inventory)s, %(slot)s"
+
+#: src/es2save/editor/add_item.py
+#, python-format
+msgid "ADD TO %s"
+msgstr "PŘIDAT: %s"
+
+#: src/es2save/editor/add_item.py
+msgid "Search by name, type or ID"
+msgstr "Hledat podle názvu, typu nebo ID"
+
+#: src/es2save/editor/add_item.py
+msgid "Item"
+msgstr "Předmět"
+
+#: src/es2save/editor/add_item.py
+#: src/es2save/editor/item_panel.py
+#: src/es2save/editor/window.py
+msgid "Cancel"
+msgstr "Zrušit"
+
+#: src/es2save/editor/add_item.py
+msgid "Add"
+msgstr "Přidat"
+
+#: src/es2save/editor/add_item.py
+#: src/es2save/editor/item_panel.py
+msgid "Rarity"
+msgstr "Vzácnost"
+
+#: src/es2save/editor/add_item.py
+#: src/es2save/editor/inventory_page.py
+#: src/es2save/editor/item_panel.py
+#: src/es2save/editor/pilot_page.py
+msgid "Level"
+msgstr "Úroveň"
+
+#: src/es2save/editor/add_item.py
+#: src/es2save/editor/item_panel.py
+msgid "Amount"
+msgstr "Množství"
+
+#: src/es2save/editor/add_item.py
+#, python-format
+msgid "Added %s"
+msgstr "Přidáno: %s"
+
+#: src/es2save/editor/devices_page.py
+msgid "DEVICES"
+msgstr "ZAŘÍZENÍ"
+
+#: src/es2save/editor/devices_page.py
+msgid "Mastery modes can be chosen in the game."
+msgstr "Režimy mistrovství se volí ve hře."
+
+#: src/es2save/editor/devices_page.py
+#, python-format
+msgid "%d (mastered)"
+msgstr "%d (zvládnuto)"
+
+#: src/es2save/editor/devices_page.py
+msgid "Upgrade tokens"
+msgstr "Žetony vylepšení"
+
+#: src/es2save/editor/devices_page.py
+#, python-format
+msgid "%(device)s is equipped on the %(ship)s and must stay unlocked"
+msgstr "%(device)s je použito na lodi %(ship)s a musí zůstat odemčené"
+
+#: src/es2save/editor/document.py
+#, python-format
+msgid "%(file)s is not a main save (it holds %(kind)s)"
+msgstr "%(file)s není hlavní uložená pozice (obsahuje %(kind)s)"
+
+#: src/es2save/editor/game_files.py
+msgid "There are no item definitions, so no names, ranges or checks."
+msgstr "Chybí definice předmětů, takže nejsou názvy, rozsahy ani kontroly."
+
+#: src/es2save/editor/game_files.py
+msgid "There are no icons, so the tiles are plain."
+msgstr "Chybí ikony, takže dlaždice jsou prázdné."
+
+#: src/es2save/editor/game_files.py
+msgid "The game's files have not been read."
+msgstr "Soubory hry nebyly načteny."
+
+#: src/es2save/editor/game_files.py
+msgid "The editor takes the item definitions and the icons it shows from the installed game, and the game is not in any of the usual places."
+msgstr "Editor bere definice předmětů a ikony z nainstalované hry a hra není na žádném z obvyklých míst."
+
+#: src/es2save/editor/game_files.py
+msgid "Where is Everspace 2 installed?"
+msgstr "Kde je Everspace 2 nainstalován?"
+
+#: src/es2save/editor/game_files.py
+msgid "Continue without"
+msgstr "Pokračovat bez ní"
+
+#: src/es2save/editor/game_files.py
+msgid "Choose folder…"
+msgstr "Vybrat složku…"
+
+#: src/es2save/editor/game_files.py
+#, python-format
+msgid "%s is not an Everspace 2 installation."
+msgstr "%s není instalace Everspace 2."
+
+#: src/es2save/editor/game_files.py
+#: src/es2save/editor/settings.py
+msgid "Choose the folder Everspace 2 is installed in"
+msgstr "Vyberte složku, ve které je nainstalován Everspace 2"
+
+#: src/es2save/editor/game_files.py
+msgid "Reading the game's files"
+msgstr "Načítání souborů hry"
+
+#: src/es2save/editor/game_files.py
+#, python-format
+msgid "From %s"
+msgstr "Z %s"
+
+#: src/es2save/editor/game_files.py
+msgid "Item definitions"
+msgstr "Definice předmětů"
+
+#: src/es2save/editor/game_files.py
+msgid "Game files"
+msgstr "Soubory hry"
+
+#: src/es2save/editor/game_files.py
+#, python-format
+msgid "Icon %(done)d of %(total)d"
+msgstr "Ikona %(done)d z %(total)d"
+
+#: src/es2save/editor/game_files.py
+#, python-format
+msgid "Read the game's files into %s"
+msgstr "Soubory hry načteny do %s"
+
+#: src/es2save/editor/game_files.py
+#, python-format
+msgid "The item definitions: %s."
+msgstr "Definice předmětů: %s."
+
+#: src/es2save/editor/game_files.py
+#, python-format
+msgid "The icons: %s."
+msgstr "Ikony: %s."
+
+#: src/es2save/editor/game_files.py
+msgid "Some of the game's files could not be read"
+msgstr "Některé soubory hry nelze načíst"
+
+#: src/es2save/editor/inventory_page.py
+#: src/es2save/editor/unlock_pages.py
+msgid "All"
+msgstr "Vše"
+
+#: src/es2save/editor/inventory_page.py
+msgid "Weapons"
+msgstr "Zbraně"
+
+#: src/es2save/editor/inventory_page.py
+#: src/es2save/unlocks.py
+msgid "Modules"
+msgstr "Moduly"
+
+#: src/es2save/editor/inventory_page.py
+#: src/es2save/items.py
+#: src/es2save/unlocks.py
+msgid "Consumables"
+msgstr "Spotřební předměty"
+
+#: src/es2save/editor/inventory_page.py
+#: src/es2save/editor/unlock_pages.py
+#: src/es2save/editor/view.py
+#: src/es2save/unlocks.py
+msgid "Catalysts"
+msgstr "Katalyzátory"
+
+#: src/es2save/editor/inventory_page.py
+#: src/es2save/editor/view.py
+#: src/es2save/perks.py
+#: src/es2save/unlocks.py
+msgid "Other"
+msgstr "Ostatní"
+
+#: src/es2save/editor/inventory_page.py
+msgid "EQUIPPED"
+msgstr "POUŽITO"
+
+#: src/es2save/editor/inventory_page.py
+msgid "CARGO"
+msgstr "NÁKLAD"
+
+#: src/es2save/editor/inventory_page.py
+msgid "Filter by name, type or rarity"
+msgstr "Filtrovat podle názvu, typu nebo vzácnosti"
+
+#: src/es2save/editor/inventory_page.py
+msgid "Add item…"
+msgstr "Přidat předmět…"
+
+#: src/es2save/editor/inventory_page.py
+msgid "Every cargo slot is taken"
+msgstr "Všechny sloty nákladu jsou obsazené"
+
+#: src/es2save/editor/inventory_page.py
+msgid "MODEL"
+msgstr "MODEL"
+
+#: src/es2save/editor/inventory_page.py
+#, python-format
+msgid "Ship level %s"
+msgstr "Úroveň lodi %s"
+
+#: src/es2save/editor/inventory_page.py
+#, python-format
+msgid "Ship model %s"
+msgstr "Model lodi %s"
+
+#: src/es2save/editor/inventory_page.py
+msgid "PASSIVES"
+msgstr "PASIVNÍ PERKY"
+
+#: src/es2save/editor/inventory_page.py
+#, python-format
+msgid "%(have)d, where the game gives a ship of this tier %(usual)d"
+msgid_plural "%(have)d, where the game gives a ship of this tier %(usual)d"
+msgstr[0] "%(have)d, zatímco hra dává lodi této úrovně %(usual)d"
+msgstr[1] "%(have)d, zatímco hra dává lodi této úrovně %(usual)d"
+msgstr[2] "%(have)d, zatímco hra dává lodi této úrovně %(usual)d"
+
+#: src/es2save/editor/inventory_page.py
+msgid "Remove this passive"
+msgstr "Odebrat tento pasivní perk"
+
+#: src/es2save/editor/inventory_page.py
+msgid "Add passive"
+msgstr "Přidat pasivní perk"
+
+#: src/es2save/editor/inventory_page.py
+#, python-format
+msgid "Cargo hold resized from %(before)d to %(after)d slot"
+msgid_plural "Cargo hold resized from %(before)d to %(after)d slots"
+msgstr[0] "Velikost nákladového prostoru změněna z %(before)d na %(after)d slot"
+msgstr[1] "Velikost nákladového prostoru změněna z %(before)d na %(after)d sloty"
+msgstr[2] "Velikost nákladového prostoru změněna z %(before)d na %(after)d slotů"
+
+#: src/es2save/editor/inventory_page.py
+#, python-format
+msgid "(%(extra)d too many: the ship holds %(capacity)d, and nothing was removed)"
+msgstr "(%(extra)d navíc: loď pojme %(capacity)d, nic nebylo odebráno)"
+
+#: src/es2save/editor/inventory_page.py
+msgid "Adding items needs game_identifiers.json."
+msgstr "Přidávání předmětů vyžaduje game_identifiers.json."
+
+#: src/es2save/editor/inventory_page.py
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "%s has no free cargo slot"
+msgstr "%s nemá volný slot nákladu"
+
+#: src/es2save/editor/item_panel.py
+msgid ""
+"Select an item to see and change it.\n"
+"Click an empty slot to add one."
+msgstr ""
+"Vyberte předmět, abyste ho viděli a mohli změnit.\n"
+"Kliknutím na prázdný slot ho přidáte."
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "%(percent)d%% %(attribute)s"
+msgstr "%(percent)d %% %(attribute)s"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "Legendary crafting parts: %d"
+msgstr "Legendární výrobní součásti: %d"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "Catalyst: %s"
+msgstr "Katalyzátor: %s"
+
+#: src/es2save/editor/item_panel.py
+msgid "ITEM"
+msgstr "PŘEDMĚT"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "%d when full"
+msgstr "%d při plném nabití"
+
+#: src/es2save/editor/item_panel.py
+msgid "Ammo"
+msgstr "Munice"
+
+#: src/es2save/editor/item_panel.py
+msgid "Rank"
+msgstr "Úroveň"
+
+#: src/es2save/editor/item_panel.py
+msgctxt "grade"
+msgid "None"
+msgstr "Žádný"
+
+#: src/es2save/editor/item_panel.py
+msgid "Grade"
+msgstr "Stupeň"
+
+#: src/es2save/editor/item_panel.py
+msgid "Radiant"
+msgstr "Zářící"
+
+#: src/es2save/editor/item_panel.py
+msgctxt "prefix"
+msgid "None"
+msgstr "Žádná"
+
+#: src/es2save/editor/item_panel.py
+msgid "Set by the prefix catalyst"
+msgstr "Určeno katalyzátorem předpony"
+
+#: src/es2save/editor/item_panel.py
+msgid "Prefix"
+msgstr "Předpona"
+
+#: src/es2save/editor/item_panel.py
+msgid "ATTRIBUTES"
+msgstr "ATRIBUTY"
+
+#: src/es2save/editor/item_panel.py
+msgid "Max all"
+msgstr "Vše na maximum"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "Fixed attributes (%d)"
+msgstr "Pevné atributy (%d)"
+
+#: src/es2save/editor/item_panel.py
+msgid "CATALYSTS"
+msgstr "KATALYZÁTORY"
+
+#: src/es2save/editor/item_panel.py
+msgctxt "catalyst"
+msgid "None"
+msgstr "Žádný"
+
+#: src/es2save/editor/item_panel.py
+msgid "Prefix catalyst"
+msgstr "Katalyzátor předpony"
+
+#: src/es2save/editor/item_panel.py
+msgid "Remove"
+msgstr "Odebrat"
+
+#: src/es2save/editor/item_panel.py
+msgid "Install"
+msgstr "Nainstalovat"
+
+#: src/es2save/editor/item_panel.py
+msgid "CHAOS SEED"
+msgstr "SEMÍNKO CHAOSU"
+
+#: src/es2save/editor/item_panel.py
+msgid "Find best"
+msgstr "Najít nejlepší"
+
+#: src/es2save/editor/item_panel.py
+msgid "Each attribute is multiplied by a factor between 0.8 and 1.2 that the seed decides. \"Find best\" tries every seed for the highest worst-case factor."
+msgstr "Každý atribut se násobí koeficientem mezi 0,8 a 1,2, který určuje semínko. „Najít nejlepší“ zkusí každé semínko a hledá nejvyšší nejhorší koeficient."
+
+#: src/es2save/editor/item_panel.py
+msgid "ACTIONS"
+msgstr "AKCE"
+
+#: src/es2save/editor/item_panel.py
+msgid "Move"
+msgstr "Přesunout"
+
+#: src/es2save/editor/item_panel.py
+msgid "Move to"
+msgstr "Přesunout do"
+
+#: src/es2save/editor/item_panel.py
+msgid "Duplicate"
+msgstr "Duplikovat"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "Put a copy into a free cargo slot of %s"
+msgstr "Vložit kopii do volného slotu nákladu: %s"
+
+#: src/es2save/editor/item_panel.py
+msgid "Delete"
+msgstr "Odstranit"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "%(template)s  •  seed %(seed)s"
+msgstr "%(template)s  •  semínko %(seed)s"
+
+#: src/es2save/editor/item_panel.py
+msgid "Remove this stat"
+msgstr "Odebrat tento atribut"
+
+#. TRANSLATORS: the lowest and the highest value of an attribute
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "%(low)s – %(high)s"
+msgstr "%(low)s – %(high)s"
+
+#: src/es2save/editor/item_panel.py
+msgid "fixed"
+msgstr "pevný"
+
+#: src/es2save/editor/item_panel.py
+msgid "Held at its maximum by the item's prefix or a catalyst"
+msgstr "Držen na maximu předponou předmětu nebo katalyzátorem"
+
+#: src/es2save/editor/item_panel.py
+msgid "Add stat"
+msgstr "Přidat atribut"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "An item of the rarity %(rarity)s at rank %(rank)d has %(count)d bonus attribute."
+msgid_plural "An item of the rarity %(rarity)s at rank %(rank)d has %(count)d bonus attributes."
+msgstr[0] "Předmět vzácnosti %(rarity)s na úrovni %(rank)d má %(count)d bonusový atribut."
+msgstr[1] "Předmět vzácnosti %(rarity)s na úrovni %(rank)d má %(count)d bonusové atributy."
+msgstr[2] "Předmět vzácnosti %(rarity)s na úrovni %(rank)d má %(count)d bonusových atributů."
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "An item of the rarity %(rarity)s has %(count)d bonus attribute."
+msgid_plural "An item of the rarity %(rarity)s has %(count)d bonus attributes."
+msgstr[0] "Předmět vzácnosti %(rarity)s má %(count)d bonusový atribut."
+msgstr[1] "Předmět vzácnosti %(rarity)s má %(count)d bonusové atributy."
+msgstr[2] "Předmět vzácnosti %(rarity)s má %(count)d bonusových atributů."
+
+#: src/es2save/editor/item_panel.py
+msgid "The evolution catalyst grants an additional attribute."
+msgstr "Katalyzátor Evoluce dává další atribut."
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "The game removes %d at random when it loads the save."
+msgid_plural "The game removes %d at random when it loads the save."
+msgstr[0] "Při načtení uložené pozice hra náhodně odebere %d."
+msgstr[1] "Při načtení uložené pozice hra náhodně odebere %d."
+msgstr[2] "Při načtení uložené pozice hra náhodně odebere %d."
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "The game rolls %d more at random when it loads the save."
+msgid_plural "The game rolls %d more at random when it loads the save."
+msgstr[0] "Při načtení uložené pozice hra náhodně přidá další %d."
+msgstr[1] "Při načtení uložené pozice hra náhodně přidá další %d."
+msgstr[2] "Při načtení uložené pozice hra náhodně přidá dalších %d."
+
+#: src/es2save/editor/item_panel.py
+msgid "Type a value within the range and press Enter"
+msgstr "Zadejte hodnotu v rozsahu a stiskněte Enter"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "%d%% of range"
+msgstr "%d %% rozsahu"
+
+#: src/es2save/editor/item_panel.py
+msgid "This item has nothing for Chaos to improve."
+msgstr "Na tomto předmětu nemá Chaos co zlepšit."
+
+#: src/es2save/editor/item_panel.py
+msgid "Trying every Chaos seed"
+msgstr "Zkoušení všech semínek Chaosu"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "For %s"
+msgstr "Pro: %s"
+
+#: src/es2save/editor/item_panel.py
+msgid "Chaos seed"
+msgstr "Semínko Chaosu"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "Seed search failed: %s"
+msgstr "Hledání semínka selhalo: %s"
+
+#: src/es2save/editor/item_panel.py
+msgid "Seed search cancelled"
+msgstr "Hledání semínka zrušeno"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "Best seed %(seed)d: every scored attribute gets at least ×%(worst).3f (average ×%(mean).3f)"
+msgstr "Nejlepší semínko %(seed)d: každý hodnocený atribut dostane nejméně ×%(worst).3f (průměr ×%(mean).3f)"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "Duplicated into cargo slot %d"
+msgstr "Duplikováno do slotu nákladu %d"
+
+#: src/es2save/editor/item_panel.py
+msgid "Slot emptied"
+msgstr "Slot vyprázdněn"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "Moved to %(inventory)s, cargo slot %(slot)d"
+msgstr "Přesunuto do: %(inventory)s, slot nákladu %(slot)d"
+
+#: src/es2save/editor/perks_page.py
+msgid "PERKS"
+msgstr "PERKY"
+
+#: src/es2save/editor/perks_page.py
+msgid "PLAYER PERKS"
+msgstr "HRÁČSKÉ PERKY"
+
+#: src/es2save/editor/perks_page.py
+#, python-format
+msgid "Level %d"
+msgstr "Úroveň %d"
+
+#: src/es2save/editor/perks_page.py
+msgid "Not chosen yet."
+msgstr "Zatím nevybráno."
+
+#: src/es2save/editor/perks_page.py
+#, python-format
+msgid "Opens at player level %d."
+msgstr "Otevře se na úrovni hráče %d."
+
+#: src/es2save/editor/perks_page.py
+msgid "COMPANION PERKS"
+msgstr "PERKY SPOLEČNÍKŮ"
+
+#. TRANSLATORS: after the level of a perk, as in "2 of 3"
+#: src/es2save/editor/perks_page.py
+#, python-format
+msgid "of %d"
+msgstr "z %d"
+
+#. TRANSLATORS: progress towards the next level of a perk, as in "3 of 5 Titanium"
+#: src/es2save/editor/perks_page.py
+#, python-format
+msgid "%(have)d of %(need)d %(thing)s"
+msgstr "%(have)d z %(need)d: %(thing)s"
+
+#: src/es2save/editor/perks_page.py
+#, python-format
+msgid "Towards the next level: %s."
+msgstr "K další úrovni: %s."
+
+#: src/es2save/editor/pilot_page.py
+msgid "Credits"
+msgstr "Kredity"
+
+#: src/es2save/editor/pilot_page.py
+msgid "Experience"
+msgstr "Zkušenosti"
+
+#: src/es2save/editor/pilot_page.py
+msgid "Saved by game version"
+msgstr "Uloženo verzí hry"
+
+#: src/es2save/editor/pilot_page.py
+msgid "Started on version"
+msgstr "Začato ve verzi"
+
+#: src/es2save/editor/pilot_page.py
+msgid "Location"
+msgstr "Lokace"
+
+#: src/es2save/editor/pilot_page.py
+msgid "System"
+msgstr "Soustava"
+
+#: src/es2save/editor/pilot_page.py
+msgid "Playing time"
+msgstr "Herní doba"
+
+#: src/es2save/editor/pilot_page.py
+#, python-format
+msgid "%(hours)d h %(minutes)02d min"
+msgstr "%(hours)d h %(minutes)02d min"
+
+#: src/es2save/editor/pilot_page.py
+#: src/es2save/editor/window.py
+msgid "PILOT"
+msgstr "PILOT"
+
+#: src/es2save/editor/pilot_page.py
+msgid "Name in the load menu"
+msgstr "Název v nabídce Načíst"
+
+#: src/es2save/editor/pilot_page.py
+msgid "The information shown in the game's Load menu comes from a separate preview file next to the main save file. The editor will keep the files in sync."
+msgstr "Údaje v nabídce Načíst ve hře pocházejí ze samostatného souboru náhledu vedle hlavního souboru uložené pozice. Editor udržuje oba soubory ve shodě."
+
+#: src/es2save/editor/settings.py
+msgid "Game"
+msgstr "Hra"
+
+#: src/es2save/editor/settings.py
+msgid "Saves"
+msgstr "Uložené pozice"
+
+#: src/es2save/editor/settings.py
+msgid "Appearance"
+msgstr "Vzhled"
+
+#: src/es2save/editor/settings.py
+msgid "Everspace-esque"
+msgstr "Ve stylu Everspace"
+
+#: src/es2save/editor/settings.py
+msgid "System Theme"
+msgstr "Motiv systému"
+
+#: src/es2save/editor/settings.py
+#: src/es2save/editor/window.py
+msgid "Settings"
+msgstr "Nastavení"
+
+#: src/es2save/editor/settings.py
+msgid "GAME FOLDER"
+msgstr "SLOŽKA HRY"
+
+#: src/es2save/editor/settings.py
+msgid "Not found"
+msgstr "Nenalezena"
+
+#: src/es2save/editor/settings.py
+msgid "Manually selected"
+msgstr "Vybrána ručně"
+
+#: src/es2save/editor/settings.py
+msgid "Autodetected"
+msgstr "Nalezena automaticky"
+
+#: src/es2save/editor/settings.py
+msgid "Unable to detect game folder"
+msgstr "Složku hry nelze najít"
+
+#: src/es2save/editor/settings.py
+msgid "Choose…"
+msgstr "Vybrat…"
+
+#: src/es2save/editor/settings.py
+msgid "Detect"
+msgstr "Najít"
+
+#: src/es2save/editor/settings.py
+msgid "GAME DATA CACHE"
+msgstr "MEZIPAMĚŤ HERNÍCH DAT"
+
+#: src/es2save/editor/settings.py
+msgid "The item definitions and the icons are extracted from the game files. After the game has been updated, rebuild the cache to get the latest version."
+msgstr "Definice předmětů a ikony se získávají ze souborů hry. Po aktualizaci hry znovu vytvořte mezipaměť, abyste měli nejnovější verzi."
+
+#: src/es2save/editor/settings.py
+msgid "Rebuild cache"
+msgstr "Znovu vytvořit mezipaměť"
+
+#: src/es2save/editor/settings.py
+#, python-format
+msgid "The editor was started with %s instead."
+msgstr "Editor byl místo toho spuštěn s %s."
+
+#: src/es2save/editor/settings.py
+msgid "CACHE LOCATION"
+msgstr "UMÍSTĚNÍ MEZIPAMĚTI"
+
+#: src/es2save/editor/settings.py
+msgid "Open folder"
+msgstr "Otevřít složku"
+
+#: src/es2save/editor/settings.py
+msgid "OPENING SAVES"
+msgstr "OTEVÍRÁNÍ ULOŽENÝCH POZIC"
+
+#: src/es2save/editor/settings.py
+msgid "Last Used Folder"
+msgstr "Naposledy použitá složka"
+
+#: src/es2save/editor/settings.py
+msgid "Selected Folder"
+msgstr "Vybraná složka"
+
+#: src/es2save/editor/settings.py
+msgid "Open Dialog Location"
+msgstr "Složka okna Otevřít"
+
+#: src/es2save/editor/settings.py
+msgid "Detect Game Saves"
+msgstr "Najít uložené pozice hry"
+
+#: src/es2save/editor/settings.py
+msgid "BACKUPS"
+msgstr "ZÁLOHY"
+
+#: src/es2save/editor/settings.py
+msgid "Back up a save before replacing it"
+msgstr "Před nahrazením uložené pozice ji zálohovat"
+
+#: src/es2save/editor/settings.py
+msgid "Backup copies will be placed in this folder."
+msgstr "Zálohy se budou ukládat do této složky."
+
+#: src/es2save/editor/settings.py
+msgid "Default folder"
+msgstr "Výchozí složka"
+
+#: src/es2save/editor/settings.py
+msgid "Every copy"
+msgstr "Všechny kopie"
+
+#: src/es2save/editor/settings.py
+#, python-format
+msgid "The newest %d"
+msgstr "Nejnovější %d"
+
+#: src/es2save/editor/settings.py
+msgid "Number of backups to keep for each save"
+msgstr "Počet záloh uchovaných pro každou uloženou pozici"
+
+#: src/es2save/editor/settings.py
+msgid "LANGUAGE"
+msgstr "JAZYK"
+
+#: src/es2save/editor/settings.py
+#, python-format
+msgid "Same as the game (%s)"
+msgstr "Stejný jako hra (%s)"
+
+#: src/es2save/editor/settings.py
+msgid "Language"
+msgstr "Jazyk"
+
+#: src/es2save/editor/settings.py
+msgid "Rebuild the cache to read the translations from the game."
+msgstr "Znovu vytvořte mezipaměť, aby se načetly překlady ze hry."
+
+#: src/es2save/editor/settings.py
+msgid "COLOURS"
+msgstr "BARVY"
+
+#: src/es2save/editor/settings.py
+msgid "Theme"
+msgstr "Motiv"
+
+#: src/es2save/editor/settings.py
+msgid "APPLICATIONS MENU"
+msgstr "NABÍDKA APLIKACÍ"
+
+#: src/es2save/editor/settings.py
+msgid "Create a desktop file for the editor, which will add it to most desktops' applications menu. It is required to show a window icon in GNOME Shell."
+msgstr "Vytvoří soubor .desktop editoru, který ho přidá do nabídky aplikací většiny prostředí. GNOME Shell ho potřebuje k zobrazení ikony okna."
+
+#: src/es2save/editor/settings.py
+msgid "Create desktop file"
+msgstr "Vytvořit soubor .desktop"
+
+#: src/es2save/editor/settings.py
+msgid "Only the editor started as the es2save-editor command can be added"
+msgstr "Přidat lze jen editor spuštěný příkazem es2save-editor"
+
+#: src/es2save/editor/settings.py
+msgid "Choose a folder"
+msgstr "Vyberte složku"
+
+#: src/es2save/editor/settings.py
+msgid "That is not Everspace 2"
+msgstr "To není Everspace 2"
+
+#: src/es2save/editor/settings.py
+#, python-format
+msgid "%s is not an Everspace 2 installation, nor inside one."
+msgstr "%s není instalace Everspace 2 ani se v žádné nenachází."
+
+#: src/es2save/editor/settings.py
+msgid "Everspace 2 was not found"
+msgstr "Everspace 2 nebyl nalezen"
+
+#: src/es2save/editor/settings.py
+msgid "It is not in any of the places Steam and GOG put it."
+msgstr "Není na žádném z míst, kam ho instalují Steam a GOG."
+
+#: src/es2save/editor/settings.py
+msgid "The folder chosen is kept."
+msgstr "Vybraná složka zůstává."
+
+#: src/es2save/editor/settings.py
+#, python-format
+msgid "Could not open %(folder)s: %(error)s"
+msgstr "Nelze otevřít %(folder)s: %(error)s"
+
+#: src/es2save/editor/settings.py
+#, python-format
+msgid "Could not add it: %s"
+msgstr "Nelze přidat: %s"
+
+#: src/es2save/editor/settings.py
+#, python-format
+msgid "Added as %s."
+msgstr "Přidáno jako %s."
+
+#: src/es2save/editor/settings.py
+#, python-format
+msgid "Added as %s, without an icon: the game's icons have not been read."
+msgstr "Přidáno jako %s bez ikony: ikony hry nebyly načteny."
+
+#: src/es2save/editor/unlock_pages.py
+msgid "Light ship modules"
+msgstr "Moduly lehkých lodí"
+
+#: src/es2save/editor/unlock_pages.py
+msgid "Medium ship modules"
+msgstr "Moduly průměrných lodí"
+
+#: src/es2save/editor/unlock_pages.py
+msgid "Heavy ship modules"
+msgstr "Moduly těžkých lodí"
+
+#. TRANSLATORS: how many of the things in a section are unlocked, as in "3 of 20"
+#: src/es2save/editor/unlock_pages.py
+#, python-format
+msgid "%(on)d of %(all)d"
+msgstr "%(on)d z %(all)d"
+
+#: src/es2save/editor/unlock_pages.py
+msgid "None"
+msgstr "Žádné"
+
+#: src/es2save/editor/unlock_pages.py
+msgid "BLUEPRINTS"
+msgstr "PLÁNY"
+
+#: src/es2save/editor/unlock_pages.py
+msgid "SHIP COLOURS AND DECALS"
+msgstr "BARVY A POLEPY LODI"
+
+#: src/es2save/editor/unlock_pages.py
+#, python-format
+msgid "Colours: %s"
+msgstr "Barvy: %s"
+
+#: src/es2save/editor/unlock_pages.py
+msgid "Decals"
+msgstr "Polepy"
+
+#: src/es2save/editor/unlock_pages.py
+msgid "SHIP MODULES"
+msgstr "LODNÍ MODULY"
+
+#. TRANSLATORS: a part of a ship and its name, as in "Body A"
+#: src/es2save/editor/unlock_pages.py
+#, python-format
+msgid "%(part)s %(name)s"
+msgstr "%(part)s %(name)s"
+
+#. TRANSLATORS: a ship model and the name of one of its wings
+#: src/es2save/editor/unlock_pages.py
+#, python-format
+msgid "%(model)s: %(wing)s"
+msgstr "%(model)s: %(wing)s"
+
+#: src/es2save/editor/unlock_pages.py
+#, python-format
+msgid "Tier %s"
+msgstr "Úroveň %s"
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "Loot quality: %+d%%"
+msgstr "Kvalita kořisti: %+d %%"
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "%s is not an attribute the current game gives this item; it may be replaced when the save is loaded."
+msgstr "%s není atribut, který současná verze hry tomuto předmětu dává. Při načtení uložené pozice může být nahrazen."
+
+#: src/es2save/editor/view.py
+msgid "The attributes are stored out of the game's order, which decides the Chaos factors."
+msgstr "Atributy nejsou uloženy v pořadí hry, které určuje koeficienty Chaosu."
+
+#. TRANSLATORS: the rarity is the game's name of the rarity, such as Legendary
+#: src/es2save/editor/view.py
+#, python-format
+msgid "The game does not install %(catalyst)s on items of the rarity %(rarity)s."
+msgstr "Hra neinstaluje %(catalyst)s na předměty vzácnosti %(rarity)s."
+
+#: src/es2save/editor/view.py
+msgid "The game only installs Flawless on Radiant items with legendary attributes."
+msgstr "Hra instaluje Bezchybný jen na zářící předměty s legendárními atributy."
+
+#: src/es2save/editor/view.py
+msgid "The game does not install Evolution on a weapon that does no damage."
+msgstr "Hra neinstaluje Evoluci na zbraň, která nezpůsobuje poškození."
+
+#: src/es2save/editor/view.py
+msgid "The game does not install Mining and Evolution on the same item. When it loads the save, it removes bonus attributes from this item at random."
+msgstr "Hra neinstaluje Těžbu a Evoluci na stejný předmět. Při načtení uložené pozice náhodně odebere bonusové atributy tohoto předmětu."
+
+#: src/es2save/editor/view.py
+msgid "The game expects at most one catalyst per item, besides Hexaspatial. Attempting to install another catalyst on this item within the game could cause a crash. Use the editor instead."
+msgstr "Hra počítá nejvýše s jedním katalyzátorem na předmět kromě Hexamístného. Pokus nainstalovat ve hře na tento předmět další katalyzátor může způsobit pád. Použijte raději editor."
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "The game only makes this item as %s."
+msgstr "Hra vytváří tento předmět jen jako %s."
+
+#. TRANSLATORS: the grade is Prototype, Starforged or Radiant. The rarity is the game's name of the rarity.
+#: src/es2save/editor/view.py
+#, python-format
+msgid "The game never puts %(grade)s on an item of the rarity %(rarity)s."
+msgstr "Hra nikdy nedává stupeň %(grade)s předmětu vzácnosti %(rarity)s."
+
+#: src/es2save/editor/view.py
+msgid "A reliquary is Radiant exactly when it has a radiant blessing."
+msgstr "Relikviář je zářící právě tehdy, když má zářící požehnání."
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "The %s prefix does not apply to this kind of item."
+msgstr "Předpona %s se na tento druh předmětu nevztahuje."
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "The game would give this decoder %(expected)s, not %(actual)s."
+msgstr "Hra by tomuto dekodéru dala %(expected)s, ne %(actual)s."
+
+#: src/es2save/editor/view.py
+msgid "Chaos only works on legendary items."
+msgstr "Chaos funguje jen na legendární předměty."
+
+#: src/es2save/editor/view.py
+msgid "no legendary crafting parts"
+msgstr "žádné legendární výrobní součásti"
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "%d legendary crafting part"
+msgid_plural "%d legendary crafting parts"
+msgstr[0] "%d legendární výrobní součást"
+msgstr[1] "%d legendární výrobní součásti"
+msgstr[2] "%d legendárních výrobních součástí"
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "Current Level Bonus: +%.1f"
+msgstr "Aktuální bonus úrovně: +%.1f"
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "Kills: %d"
+msgstr "Zabití: %d"
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "Bonus attribute: %s"
+msgstr "Bonusový atribut: %s"
+
+#: src/es2save/editor/view.py
+msgid "Kinetic DPS"
+msgstr "Kinetické DPS"
+
+#: src/es2save/editor/view.py
+msgid "Energy DPS"
+msgstr "Energetické DPS"
+
+#. TRANSLATORS: a range of rarities, such as "Common to Legendary"
+#: src/es2save/editor/view.py
+#, python-format
+msgid "%(lowest)s to %(highest)s"
+msgstr "%(lowest)s až %(highest)s"
+
+#: src/es2save/editor/view.py
+msgid "Parts"
+msgstr "Součásti"
+
+#: src/es2save/editor/view.py
+msgid "Gathered by dismantling corresponding equipment"
+msgstr "Získávají se rozebráním odpovídajícího vybavení"
+
+#: src/es2save/editor/view.py
+#: src/es2save/items.py
+msgid "Resources"
+msgstr "Suroviny"
+
+#: src/es2save/editor/view.py
+msgid "Gathered by mining or trading"
+msgstr "Získávají se těžbou nebo obchodem"
+
+#: src/es2save/editor/view.py
+#: src/es2save/unlocks.py
+msgid "Components"
+msgstr "Komponenty"
+
+#: src/es2save/editor/view.py
+msgid "Gathered by crafting or trading"
+msgstr "Získávají se výrobou nebo obchodem"
+
+#: src/es2save/editor/view.py
+msgid "Created by crafting"
+msgstr "Vznikají výrobou"
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "%d resource type"
+msgid_plural "%d resource types"
+msgstr[0] "%d druh suroviny"
+msgstr[1] "%d druhy surovin"
+msgstr[2] "%d druhů surovin"
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "%d quest item"
+msgid_plural "%d quest items"
+msgstr[0] "%d předmět úkolu"
+msgstr[1] "%d předměty úkolů"
+msgstr[2] "%d předmětů úkolů"
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "%(used)d of %(slots)d cargo slot used"
+msgid_plural "%(used)d of %(slots)d cargo slots used"
+msgstr[0] "Použito %(used)d z %(slots)d slotu nákladu"
+msgstr[1] "Použito %(used)d z %(slots)d slotů nákladu"
+msgstr[2] "Použito %(used)d z %(slots)d slotů nákladu"
+
+#: src/es2save/editor/widgets.py
+msgid "Empty slot: click to add an item"
+msgstr "Prázdný slot: kliknutím přidáte předmět"
+
+#: src/es2save/editor/window.py
+msgid "Everspace 2 save editor"
+msgstr "Editor uložených pozic Everspace 2"
+
+#: src/es2save/editor/window.py
+msgid "EVERSPACE 2 SAVE EDITOR"
+msgstr "EDITOR ULOŽENÝCH POZIC EVERSPACE 2"
+
+#: src/es2save/editor/window.py
+msgid "Open…"
+msgstr "Otevřít…"
+
+#: src/es2save/editor/window.py
+msgid "Save as…"
+msgstr "Uložit jako…"
+
+#: src/es2save/editor/window.py
+msgid "Save"
+msgstr "Uložit"
+
+#: src/es2save/editor/window.py
+msgid "About"
+msgstr "O aplikaci"
+
+#: src/es2save/editor/window.py
+msgid "Menu"
+msgstr "Nabídka"
+
+#: src/es2save/editor/window.py
+msgid "No save open"
+msgstr "Není otevřena žádná uložená pozice"
+
+#: src/es2save/editor/window.py
+msgid "unsaved changes"
+msgstr "neuložené změny"
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "Version %s"
+msgstr "Verze %s"
+
+#: src/es2save/editor/window.py
+msgid "Open a save…"
+msgstr "Otevřít uloženou pozici…"
+
+#: src/es2save/editor/window.py
+msgid "Open an Everspace 2 save"
+msgstr "Otevřít uloženou pozici Everspace 2"
+
+#: src/es2save/editor/window.py
+msgid "Everspace 2 saves"
+msgstr "Uložené pozice Everspace 2"
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "Loading %s…"
+msgstr "Načítání %s…"
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "Could not open %(file)s: %(error)s"
+msgstr "Nelze otevřít %(file)s: %(error)s"
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "Opened %s"
+msgstr "Otevřeno: %s"
+
+#: src/es2save/editor/window.py
+msgid "Save as"
+msgstr "Uložit jako"
+
+#. TRANSLATORS: the name that Save as suggests, from the name of the open save
+#: src/es2save/editor/window.py
+#, python-format
+msgid "%s edited"
+msgstr "%s upraveno"
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "Replace %s?"
+msgstr "Nahradit %s?"
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "A file of that name is already in %s. Saving replaces it."
+msgstr "V %s už soubor s tímto názvem je. Uložení ho nahradí."
+
+#: src/es2save/editor/window.py
+msgid "Replace"
+msgstr "Nahradit"
+
+#: src/es2save/editor/window.py
+msgid "Saving…"
+msgstr "Ukládání…"
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "Saving failed: %s"
+msgstr "Uložení selhalo: %s"
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "Saved %(file)s  (previous version kept as %(backup)s)"
+msgstr "%(file)s uloženo  (předchozí verze zachována jako %(backup)s)"
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "Saved %s"
+msgstr "%s uloženo"
+
+#: src/es2save/editor/window.py
+msgid "Discard unsaved changes?"
+msgstr "Zahodit neuložené změny?"
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "%s has changes that have not been saved."
+msgstr "%s obsahuje neuložené změny."
+
+#: src/es2save/editor/window.py
+msgid "Discard"
+msgstr "Zahodit"
+
+#: src/es2save/editor/window.py
+msgid "Everspace 2 Save Editor"
+msgstr "Editor uložených pozic Everspace 2"
+
+#: src/es2save/editor/window.py
+msgid "Credits and level"
+msgstr "Kredity a úroveň"
+
+#: src/es2save/editor/window.py
+msgid "Perks"
+msgstr "Perky"
+
+#: src/es2save/editor/window.py
+#: src/es2save/items.py
+msgid "Devices"
+msgstr "Zařízení"
+
+#: src/es2save/editor/window.py
+msgid "Blueprints"
+msgstr "Plány"
+
+#: src/es2save/editor/window.py
+msgid "Ship colours and decals"
+msgstr "Barvy a polepy lodi"
+
+#: src/es2save/editor/window.py
+msgid "Ship modules"
+msgstr "Lodní moduly"
+
+#: src/es2save/editor/window.py
+msgid "HOME BASE"
+msgstr "DOMOVSKÁ ZÁKLADNA"
+
+#: src/es2save/editor/window.py
+msgid "SHIPS"
+msgstr "LODĚ"
+
+#: src/es2save/items.py
+#: src/es2save/unlocks.py
+msgid "Primary weapons"
+msgstr "Primární zbraně"
+
+#: src/es2save/items.py
+#: src/es2save/unlocks.py
+msgid "Secondary weapons"
+msgstr "Sekundární zbraně"
+
+#: src/es2save/items.py
+msgid "Energy core"
+msgstr "Energetické jádro"
+
+#: src/es2save/items.py
+msgid "Shield"
+msgstr "Štít"
+
+#: src/es2save/items.py
+msgid "Plating"
+msgstr "Pancéřování"
+
+#: src/es2save/items.py
+msgid "Sensor"
+msgstr "Senzor"
+
+#: src/es2save/items.py
+msgid "Booster"
+msgstr "Posilovač"
+
+#: src/es2save/items.py
+msgid "Cargo unit"
+msgstr "Nákladní jednotka"
+
+#. TRANSLATORS: the ship that the pilot flies now
+#: src/es2save/items.py
+#, python-format
+msgid "%s (current)"
+msgstr "%s (aktuální)"
+
+#: src/es2save/items.py
+msgid "Storage"
+msgstr "Sklad"
+
+#: src/es2save/items.py
+msgid "Quest items"
+msgstr "Předměty úkolů"
+
+#: src/es2save/perks.py
+msgid "Home base"
+msgstr "Domovská základna"
+
+#: src/es2save/ships.py
+msgid "Front"
+msgstr "Přední část"
+
+#: src/es2save/ships.py
+#: src/es2save/unlocks.py
+msgid "Rear"
+msgstr "Zadní část"
+
+#: src/es2save/ships.py
+#: src/es2save/unlocks.py
+msgid "Cockpit"
+msgstr "Kokpit"
+
+#: src/es2save/ships.py
+msgid "Wings"
+msgstr "Křídla"
+
+#: src/es2save/ships.py
+#, python-format
+msgid "gained the passive %s"
+msgstr "získán pasivní perk %s"
+
+#: src/es2save/ships.py
+#, python-format
+msgid "lost the passive %s"
+msgstr "ztracen pasivní perk %s"
+
+#: src/es2save/ships.py
+#, python-format
+msgid "%s moved to the hold"
+msgstr "%s přesunuto do nákladového prostoru"
+
+#: src/es2save/ships.py
+#, python-format
+msgid "%d device slot"
+msgid_plural "%d device slots"
+msgstr[0] "%d slot zařízení"
+msgstr[1] "%d sloty zařízení"
+msgstr[2] "%d slotů zařízení"
+
+#: src/es2save/ships.py
+#, python-format
+msgid "%d cargo slot"
+msgid_plural "%d cargo slots"
+msgstr[0] "%d slot nákladu"
+msgstr[1] "%d sloty nákladu"
+msgstr[2] "%d slotů nákladu"
+
+#: src/es2save/ships.py
+#, python-format
+msgid "%d more in the hold than the ship holds"
+msgid_plural "%d more in the hold than the ship holds"
+msgstr[0] "V nákladovém prostoru je o %d víc, než loď pojme"
+msgstr[1] "V nákladovém prostoru je o %d víc, než loď pojme"
+msgstr[2] "V nákladovém prostoru je o %d víc, než loď pojme"
+
+#: src/es2save/ships.py
+#, python-format
+msgid "wings of tier %s"
+msgstr "křídla úrovně %s"
+
+#: src/es2save/unlocks.py
+msgid "Hull"
+msgstr "Trup"
+
+#: src/es2save/unlocks.py
+msgid "Lights"
+msgstr "Světla"
+
+#: src/es2save/unlocks.py
+msgid "Cockpit glass"
+msgstr "Sklo kokpitu"
+
+#: src/es2save/unlocks.py
+msgid "Engine trails"
+msgstr "Stopy motorů"
+
+#: src/es2save/unlocks.py
+msgid "Body"
+msgstr "Tělo"
