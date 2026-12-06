@@ -33,6 +33,7 @@ from collections.abc import Collection, Iterable, Sequence
 from typing import Any
 
 from . import gamepaths, gametexts
+from .i18n import pgettext
 
 GAME_DATA_NAME = 'game_identifiers.json'
 # the sections of the catalogue that GameData reads
@@ -311,15 +312,18 @@ class GameData:
 
     def attribute_name(self, attribute: str) -> str:
         """The name of an attribute. The game names only some attributes. In another language
-        than English, the others get the label that the item card puts next to the value
-        ('{0} Shield Recharge Delay'), where the attribute has such a label."""
+        than English, the others get the editor's own translation (attribute_names.py), else the
+        label that the item card puts next to the value ('{0} Shield Recharge Delay'), where the
+        attribute has such a label."""
         meta = self.attributes.get(attribute, {})
         english = meta.get('name') or attribute.replace('_', ' ')
-        if not self.tr:
-            return english
-        text = self.tr.find(english, 'Attributes', english + ' Name')
+        text = self.tr.find(english, 'Attributes', english + ' Name') if self.tr else None
         if text:
             return gametexts.plain(text).replace('{0}', '').strip(_LABEL_EDGES) or english
+        # the editor's own translation of a name that the game does not translate (attribute_names.py)
+        own = pgettext('attribute', english)
+        if own != english or not self.tr:
+            return own
         for field in ('format', 'short_format'):
             if _LABEL.match(meta.get(field) or ''):
                 local = gametexts.plain(self._format(attribute, field))

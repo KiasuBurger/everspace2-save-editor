@@ -26,6 +26,7 @@ Mark each text that the editor shows:
     ngettext('%d item', '%d items', n) % n     a text that has a plural
     pgettext('menu', 'Open')                   a text that has a context
     N_('Saves')                                a text that is translated where it is used
+    NC_('attribute', 'Armor Repair')           the same, for a text that has a context
 
 The editor selects the language when it starts, before it makes its widgets, and again when
 the settings change it. After a change, the window draws its text again. Thus translate a text
@@ -66,6 +67,12 @@ def pgettext(context: str, message: str) -> str:
 def N_(message: str) -> str:
     """Marks a text for translation, and gives it back unchanged. Use _() on the text where
     the editor shows it."""
+    return message
+
+
+def NC_(context: str, message: str) -> str:
+    """Marks a text that has a context for translation, and gives it back unchanged. Use
+    pgettext() with the same context where the editor shows it."""
     return message
 
 
