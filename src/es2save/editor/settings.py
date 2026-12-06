@@ -20,10 +20,10 @@ import os
 from collections.abc import Callable
 from typing import TYPE_CHECKING
 
-from .. import gamepaths
+from .. import gamepaths, gametexts
 from . import DESKTOP_FILES, config, editor_command, install_desktop
 from .document import default_backup_dir
-from .game_files import installed_game
+from .game_files import installed_game, language
 from .gtk import Gio, GLib, Gtk, Pango
 from .widgets import clear, close_on_escape, label, margins, soon
 
@@ -143,6 +143,21 @@ class SettingsDialog(Gtk.Window):
         page.append(row('Number of backups to keep for each save', keep))
 
     def fill_appearance(self, page: Gtk.Box) -> None:
+        page.append(label('LANGUAGE', 'section-title'))
+        game = self.window.game
+        known = game.languages()
+        codes: list[str | None] = [None, *known]
+        automatic = gametexts.game_language(installed_game())
+        names = ['Same as the game (%s)' % gametexts.LANGUAGES.get(automatic, automatic)]
+        names += [gametexts.LANGUAGES.get(code, code) for code in known]
+        chosen = config.language()
+        languages = Gtk.DropDown.new_from_strings(names)
+        languages.set_selected(codes.index(chosen) if chosen in codes else 0)
+        languages.connect('notify::selected', lambda d, _p: self.set_language(codes[d.get_selected()]))
+        page.append(row('Names and descriptions of items', languages))
+        if len(codes) < 3:
+            page.append(label('Rebuild the cache to read the translations from the game.', 'dim', wrap=True))
+
         page.append(label('COLOURS', 'section-title'))
         theme = config.load().get('theme')
         names = [name for name, _ in THEMES]
@@ -179,6 +194,11 @@ class SettingsDialog(Gtk.Window):
 
         self.change(theme=theme)
         apply_theme()
+
+    def set_language(self, code: str | None) -> None:
+        self.change(language=code)
+        self.window.game.set_language(language())
+        self.window.redraw()
 
     def set_open_mode(self, fixed: bool) -> None:
         if not fixed:

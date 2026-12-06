@@ -113,7 +113,7 @@ class AddItemDialog(Gtk.Window):
         self.level = self.window.open_doc.scalar('PlayerLevel') or 1
         self.amount = 1
         self.options.append(label('Rarity', 'dim'))
-        dd = Gtk.DropDown.new_from_strings(rarities)
+        dd = Gtk.DropDown.new_from_strings([game.rarity_name(r) for r in rarities])
         dd.set_selected(rarities.index(self.rarity))
         dd.connect('notify::selected', lambda d, _p: setattr(self, 'rarity', rarities[d.get_selected()]))
         self.options.append(dd)

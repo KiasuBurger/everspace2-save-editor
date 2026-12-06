@@ -20,7 +20,7 @@ import threading
 from collections.abc import Callable
 from typing import TYPE_CHECKING
 
-from .. import gamedata, gamepaths
+from .. import gamedata, gamepaths, gametexts
 from ..gamedata import GameData
 from . import config, icons
 from .gtk import Gio, GLib, Gtk
@@ -160,6 +160,7 @@ class GameFiles:
             failed = [what for what, _ in errors]
             if data and 'item definitions' not in failed:
                 self.window.game = GameData.load(data)
+                self.window.game.set_language(language())
             if icons_dir and 'icons' not in failed:
                 self.window.icons = type(self.window.icons)(icons_dir)
             if not errors:
@@ -183,3 +184,9 @@ def installed_game() -> str | None:
         if game:
             return game
     return gamepaths.find_game()
+
+
+def language() -> str:
+    """The language of the game's texts: the one chosen in the settings, else the one the
+    game uses."""
+    return config.language() or gametexts.game_language(installed_game())

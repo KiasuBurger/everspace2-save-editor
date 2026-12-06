@@ -129,7 +129,8 @@ def set_module(props: Properties, ship_class: str, module: str, on: bool) -> Non
 def module_name(game: GameData, ship_class: str, module: str) -> str:
     """What the customisation menu calls a part: a wing has a name, a body a letter, a rear
     or cockpit a number."""
-    return game.ship_modules.get(ship_class, {}).get(module, {}).get('name') or module
+    name = game.ship_modules.get(ship_class, {}).get(module, {}).get('name')
+    return game.translate(name, 'ship_modules') if name else module
 
 
 def wing_families(game: GameData, ship_class: str) -> list[tuple[str, list[str]]]:

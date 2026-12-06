@@ -20,6 +20,9 @@ it first runs. It tells the tools what an item is called, which attributes, affi
 have, and the range of every attribute, and lists the ship colours, decals and appearance
 modules there are to unlock. Everything here degrades to "unknown" when the file or an item
 is missing.
+
+The catalogue also has the game's texts in each of its languages. set_language() chooses the
+language of the names and descriptions. Without the texts of a language, they are in English.
 """
 
 import json
@@ -29,7 +32,7 @@ import struct
 from collections.abc import Collection, Iterable, Sequence
 from typing import Any
 
-from . import gamepaths
+from . import gamepaths, gametexts
 
 GAME_DATA_NAME = 'game_identifiers.json'
 # the sections of the catalogue that GameData reads
@@ -43,8 +46,11 @@ SECTIONS = (
     'ship_decals',
     'ship_modules',
     'mutators',
+    'texts',
 )
 _TAGS = re.compile(r'</?[A-Za-z_]*>')  # rich-text markup such as <highlight>10s</>
+_LABEL = re.compile(r'^(\{0\} ?[^.{}<]+|[^.{}<]+ ?\{0\})$')  # a value and a name: '{0} Armor'
+_LABEL_EDGES = ' :.\u00a0\u202f'  # what is left of a label when the value is taken out
 
 EQUIPMENT_CATEGORIES = (
     'cat_weapon',
@@ -145,27 +151,52 @@ class GameData:
         self.ship_colors = data.get('ship_colors', {})
         self.ship_decals = data.get('ship_decals', {})
         self.ship_modules = data.get('ship_modules', {})
-        self._told_apart = self._tell_apart()
+        self.texts = data.get('texts', {})
+        self.tr = gametexts.Texts(self.texts)
+        self._marks = self._tell_apart()
 
-    def _tell_apart(self) -> dict[str, str]:
-        """{catalyst: name}: the game gives some catalysts the same name (Kinetic Damage comes
-        as an uncommon +15% and a rare +30%), so those get what they do after it, or their
-        rarity where the data does not say."""
+    def set_language(self, language: str) -> None:
+        """Shows the names and descriptions in a language of the game. A language that the
+        catalogue has no texts for gives English."""
+        self.tr = gametexts.Texts(self.texts, language)
+
+    @property
+    def language(self) -> str:
+        return self.tr.language
+
+    def languages(self) -> list[str]:
+        """The languages the catalogue has texts in, in the order of gametexts.LANGUAGES."""
+        return [code for code in gametexts.LANGUAGES if code in self.texts] or [gametexts.ENGLISH]
+
+    def _tell_apart(self) -> dict[str, tuple[str, str]]:
+        """{catalyst: (kind, mark)}: the game gives some catalysts the same name (Kinetic Damage
+        comes as an uncommon +15% and a rare +30%). Those get what they do after the name, or
+        their rarity where the data does not say. The kind is 'change' or 'rarity'."""
         named: dict[str, list[str]] = {}
         for cid, info in self.catalysts.items():
             if info.get('is_item') and info.get('name'):
                 named.setdefault(info['name'], []).append(cid)
         out = {}
-        for name, ids in named.items():
+        for ids in named.values():
             for cid in ids if len(ids) > 1 else ():
                 changes = [v for v in self.catalysts[cid].get('modifiers', {}).values() if isinstance(v, (int, float))]
-                mark = (
-                    '%+d%%' % round(changes[0] * 100)
-                    if len(set(changes)) == 1
-                    else '(%s)' % self.item(cid).get('max_rarity', cid)
-                )
-                out[cid] = '%s %s' % (name, mark)
+                if len(set(changes)) == 1:
+                    out[cid] = ('change', '%+d%%' % round(changes[0] * 100))
+                else:
+                    out[cid] = ('rarity', self.item(cid).get('max_rarity', cid))
         return out
+
+    def _told_apart(self, template: str, name: str) -> str:
+        kind, mark = self._marks.get(template, ('', ''))
+        if kind == 'rarity':
+            mark = '(%s)' % self.rarity_name(mark)
+        return '%s %s' % (name, mark) if mark else name
+
+    def _item_text(self, template: str, field: str, suffix: str) -> str:
+        """The raw text of an item's field in the chosen language, as the game has it, with
+        its grammar. The English text of the catalogue if there is no translation."""
+        english = self.item(template).get(field) or ''
+        return self.tr.find(english, 'Items', '%s %s' % (template, suffix)) or english
 
     @classmethod
     def load(cls, explicit: str | None = None, near: str | None = None) -> GameData:
@@ -184,7 +215,31 @@ class GameData:
         return self.items.get(template, {})
 
     def name(self, template: str) -> str:
-        return self._told_apart.get(template) or self.item(template).get('name') or template
+        if not self.item(template).get('name'):
+            return template
+        return self._told_apart(template, gametexts.plain(self._item_text(template, 'name', 'Name')))
+
+    def item_name(self, template: str, affix: str | None = None) -> str:
+        """'Primed Shield': the template's name with the affix, as the game shows it. In some
+        languages the affix comes after the name, or takes the gender of the name."""
+        if not affix or affix not in self.affixes or not self.item(template).get('name'):
+            return self.name(template) if not affix else '%s %s' % (affix, self.name(template))
+        english = self.affixes[affix].get('name') or affix
+        pattern = self._affix(affix)
+        if not pattern:
+            return '%s %s' % (english, self.name(template))
+        return self._told_apart(template, gametexts.with_affix(pattern, self._item_text(template, 'name', 'Name')))
+
+    def item_description(self, template: str) -> str:
+        """A template's description as the catalogue has it, in the chosen language."""
+        return gametexts.plain(self._item_text(template, 'description', 'Description'))
+
+    def legendary_effect(self, template: str) -> str:
+        """The text of a legendary item's effect, in the chosen language."""
+        return gametexts.plain(self._item_text(template, 'legendary_effect', 'Legendary'))
+
+    def rarity_name(self, rarity: str) -> str:
+        return gametexts.plain(self.tr.get('items', 'rarity_' + rarity.lower()) or '') or rarity
 
     def category(self, template: str) -> str:
         return self.item(template).get('main_category', '')
@@ -196,7 +251,12 @@ class GameData:
         """'Shield', or the sub-category where there is one ('Rail Gun')."""
         info = self.item(template)
         cat = self.categories.get(info.get('main_category'), {})
-        return cat.get('sub_categories', {}).get(info.get('sub_category')) or cat.get('name', '')
+        english = cat.get('sub_categories', {}).get(info.get('sub_category')) or cat.get('name', '')
+        return self.translate(english)
+
+    def translate(self, english: str, namespace: str = 'Items') -> str:
+        """Any English text of the catalogue in the chosen language, or as it is."""
+        return gametexts.plain(self.tr.find(english, namespace) or '') or english
 
     def area_mutator(self, attribute: str) -> bool:
         """Whether a mutator can occur in a high-risk area, and thus on a signal decoder. True
@@ -250,7 +310,30 @@ class GameData:
         return [a for a, r in self.ranges(template).items() if r[1] == '-']
 
     def attribute_name(self, attribute: str) -> str:
-        return self.attributes.get(attribute, {}).get('name') or attribute.replace('_', ' ')
+        """The name of an attribute. The game names only some attributes. In another language
+        than English, the others get the label that the item card puts next to the value
+        ('{0} Shield Recharge Delay'), where the attribute has such a label."""
+        meta = self.attributes.get(attribute, {})
+        english = meta.get('name') or attribute.replace('_', ' ')
+        if not self.tr:
+            return english
+        text = self.tr.find(english, 'Attributes', english + ' Name')
+        if text:
+            return gametexts.plain(text).replace('{0}', '').strip(_LABEL_EDGES) or english
+        for field in ('format', 'short_format'):
+            if _LABEL.match(meta.get(field) or ''):
+                local = gametexts.plain(self._format(attribute, field))
+                if local.count('{0}') == 1:
+                    return local.replace('{0}', '').strip(_LABEL_EDGES) or english
+        return english
+
+    def _format(self, attribute: str, field: str) -> str:
+        """An attribute's sentence ('format') or short sentence ('short_format') in the chosen
+        language, with its markup."""
+        meta = self.attributes.get(attribute, {})
+        english = meta.get(field) or ''
+        key = (meta.get('name') or '') + ' Description' if field == 'format' else ''
+        return self.tr.find(english, 'Attributes', key) or english
 
     def range_value(self, template: str, attribute: str, position: float) -> float | None:
         """The unscaled value at a position in the attribute's range, or None."""
@@ -313,7 +396,8 @@ class GameData:
         else the value and the attribute's name."""
         meta = self.attributes.get(attribute, {})
         shown = self.format_value(attribute, value, precise=False)
-        template = meta.get('short_format') or meta.get('format') or ''
+        template = self._format(attribute, 'short_format' if meta.get('short_format') else 'format')
+        template = gametexts.plain(template) if template != '{0}' else template
         if '{0}' in template and template != '{0}':
             return _TAGS.sub('', template.replace('{0}', shown))
         if template and '{0}' not in template:
@@ -347,7 +431,7 @@ class GameData:
     def description(self, template: str) -> str:
         """A template's description with its {placeholders} filled in. They name attributes
         of the template's own definition, each with a single value (catalysts, perks)."""
-        text = self.item(template).get('description', '')
+        text = self.item_description(template)
 
         def value(match: re.Match[str]) -> str:
             v = self.range_value(template, match.group(1), 0.0)
@@ -361,18 +445,38 @@ class GameData:
     def attribute_text(self, attribute: str, value: float | None) -> str:
         """The sentence the game shows for an attribute ('Gains 50% shield and armor
         piercing.'), from its format string, or '' when it has none of its own."""
-        template = self.attributes.get(attribute, {}).get('format', '')
+        template = gametexts.plain(self._format(attribute, 'format'))
         if not template or template == '{0}':
             return ''
         text = template.replace('{0}', self.format_value(attribute, value, precise=False))
         return _TAGS.sub('', text)
 
     def affix_name(self, affix: str) -> str:
-        return self.affixes.get(affix, {}).get('name') or affix
+        """The affix on its own, in the form it takes before a neuter singular noun."""
+        english = self.affixes.get(affix, {}).get('name') or affix
+        pattern = self._affix(affix)
+        return gametexts.plain(pattern.replace('{ItemName}', '')) if pattern else english
+
+    def _affix(self, affix: str) -> str | None:
+        """The text of an affix in the chosen language, with {ItemName} where the item's
+        name goes. None in English, or if the game has no text for the affix."""
+        return self.tr.get('Item Affix Names', affix + ' Name') if self.tr else None
 
     def catalyst_name(self, catalyst: str) -> str:
-        name = self._told_apart.get(catalyst) or self.catalysts.get(catalyst, {}).get('name') or self.name(catalyst)
-        return name.removeprefix('Catalyst: ')
+        """A catalyst's name without the 'Catalyst: ' in front of it."""
+        english = self.catalysts.get(catalyst, {}).get('name') or self.item(catalyst).get('name') or ''
+        if not english:
+            return catalyst
+        name = gametexts.plain(self.tr.find(english, 'Items', catalyst + ' Name') or english)
+        if english.startswith('Catalyst: ') and ': ' in name:
+            name = name.split(': ', 1)[1]
+        return self._told_apart(catalyst, name)
+
+    def ship_color_name(self, color: str) -> str:
+        return self.translate(self.ship_colors.get(color, {}).get('name') or '', 'colors') or color
+
+    def ship_decal_name(self, decal: str) -> str:
+        return self.translate(self.ship_decals.get(decal, {}).get('name') or '', 'decals') or decal
 
 
 def _number(value: float) -> str:

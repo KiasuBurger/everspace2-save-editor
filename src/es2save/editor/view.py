@@ -162,11 +162,8 @@ def type_icon(game: GameData, template: str) -> str:
 
 def display_name(game: GameData, item: Item) -> str:
     """'Primed Shield': the template's name with the affix in front, as the game shows it."""
-    name = game.name(items.template(item))
     affix = effective_affix(game, item)
-    if affix and affix != items.EMPTY:
-        name = '%s %s' % (game.affix_name(affix), name)
-    return name
+    return game.item_name(items.template(item), affix if affix != items.EMPTY else None)
 
 
 def build_card(game: GameData, item: Item) -> Card:
@@ -181,7 +178,7 @@ def build_card(game: GameData, item: Item) -> Card:
     card.level = items.get(item, 'ItemLevel', 0)
     card.amount = items.get(item, 'Amount', 0)
     card.affix = effective_affix(game, item)
-    card.description = info.get('description', '')
+    card.description = game.item_description(tpl)
     card.group = info.get('group', '')
     card.catalysts = [describe_catalyst(game, item, c) for c in items.catalysts(item)]
     card.chaos = items.has_chaos(item)
@@ -253,7 +250,7 @@ def build_card(game: GameData, item: Item) -> Card:
     if full is not None and 'Ammo' in item:
         card.ammo, card.max_ammo = items.get(item, 'Ammo', 0), round(full)
 
-    effect = info.get('legendary_effect', '')
+    effect = game.legendary_effect(tpl) if info.get('legendary_effect') else ''
     card.dps = weapon_dps(card)
     count = items.ascendant_count(item)
     if count is not None and card.equipment:

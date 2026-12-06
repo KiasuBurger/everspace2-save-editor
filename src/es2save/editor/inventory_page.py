@@ -19,6 +19,7 @@ from collections.abc import Callable, Iterable
 from typing import TYPE_CHECKING, Any
 
 from .. import itemrules, items, perks, ships, unlocks
+from ..gamedata import EQUIPMENT_CATEGORIES
 from ..items import Inventory, Item
 from . import view
 from .add_item import AddItemDialog
@@ -57,7 +58,7 @@ class InventoryPage:
         model = ships.model_name(self.window.game, inventory.ship) if inventory.ship and self.window.game else None
         if model:
             top.append(label(model, 'page-model'))
-        equipment = {array: (name, lst) for array, name, lst in inventory.equipment()}
+        equipment = {array: (self.slot_name(array, name), lst) for array, name, lst in inventory.equipment()}
         if not equipment:
             # nothing comes between the title and the cargo, so its tools can sit on the title's line
             self.cargo_tools(inventory, top)
@@ -120,6 +121,14 @@ class InventoryPage:
             self.window.select(self.window.selection)
         else:
             self.window.select(None)
+
+    def slot_name(self, array: str, english: str) -> str:
+        """The heading of an equipment slot. A module slot has the name of its kind of module,
+        in the language of the game's texts."""
+        category = items.SLOT_CATEGORY.get(array, '')
+        if category not in EQUIPMENT_CATEGORIES[2:] or not self.window.game.tr:
+            return english
+        return self.window.game.translate(self.window.game.categories.get(category, {}).get('name') or english)
 
     def cargo_tools(self, inventory: Inventory, box: Gtk.Box) -> None:
         """How full the cargo is, the filter of its grid, and the button that adds to it, at

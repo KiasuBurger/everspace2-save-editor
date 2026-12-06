@@ -22,6 +22,8 @@ separator.
 The ship colours, decals and appearance modules a player can unlock are not in those files
 but in data tables among the assets in the game's containers (see gameicons.py).
 
+The texts of the game in each of its languages come from its .locres files (see gametexts.py).
+
     write(game, path)       writes the catalogue of the game installed at `game`
 
 gamedata.py is what reads the catalogue; the editor writes it to the cache when it first
@@ -36,7 +38,7 @@ import struct
 from collections.abc import Sequence
 from typing import Any
 
-from . import gameicons, pak
+from . import gameicons, gametexts, pak
 
 Number = float | str  # a cell of a data file: a number where it is one
 Table = dict[str, dict[str, Any]]  # the rows of a table by their IDs
@@ -428,6 +430,7 @@ def build(game: str, saves: dict[str, Any] | None = None) -> dict[str, Any]:
     except IndexError, KeyError, UnicodeDecodeError:
         raise ValueError("the game's data files are not as expected") from None
     catalogue.update(build_tables(dict(gameicons.read_assets(game, DATA_TABLES, TABLE_NAMES.__contains__))))
+    catalogue['texts'] = gametexts.read(game)
     return catalogue
 
 

@@ -112,7 +112,7 @@ class ItemPanel:
 
         tags = Gtk.Box(spacing=6)
         if card.rarity != 'None':
-            tags.append(label(card.rarity.upper(), 'tag'))
+            tags.append(label(self.window.game.rarity_name(card.rarity).upper(), 'tag'))
         if card.grade != 'None':
             tags.append(label(card.grade.upper(), 'tag grade'))
         if card.group:

@@ -113,12 +113,10 @@ class UnlockPages:
                 have = unlocks.unlocked_rarities(props, template)
                 offered = unlocks.blueprint_rarities(game, template)
                 rarities = offered + [r for r in items.RARITIES if r in have and r not in offered]
-                name = game.name(template)
-                if title == 'Catalysts' and name.startswith('Catalyst: '):
-                    name = name[len('Catalyst: ') :]
+                name = game.catalyst_name(template) if title == 'Catalysts' else game.name(template)
                 made = [
                     self.chip(
-                        name if len(rarities) == 1 else rarity,
+                        name if len(rarities) == 1 else game.rarity_name(rarity),
                         rarity in have,
                         lambda on, t=template, r=rarity: self.unlock(unlocks.set_blueprint, t, r, on),
                         texture=self.window.icons.item(game, template) if len(rarities) == 1 else None,
@@ -155,7 +153,7 @@ class UnlockPages:
             for kind, title in unlocks.COLOR_TYPES:
                 chips = [
                     self.chip(
-                        game.ship_colors[c].get('name') or c,
+                        game.ship_color_name(c),
                         c in have,
                         lambda on, c=c: self.unlock(unlocks.set_name, unlocks.COLORS, c, on),
                         texture=swatch(game.ship_colors[c]['color']),
@@ -168,7 +166,7 @@ class UnlockPages:
             have = set(unlocks.names(props, unlocks.DECALS))
             chips = [
                 self.chip(
-                    game.ship_decals[d].get('name') or d,
+                    game.ship_decal_name(d),
                     d in have,
                     lambda on, d=d: self.unlock(unlocks.set_name, unlocks.DECALS, d, on),
                     texture=self.window.icons.named(game.ship_decals[d].get('icon')),

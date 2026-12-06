@@ -37,6 +37,12 @@ unusual configuration, you might have to specify it manually. This does mean
 you cannot really run the editor on a system that doesn't have the game
 installed, but why would you do that?
 
+## Languages
+
+The editor shows the names and descriptions of items, catalysts, attributes and ship parts in the language that
+the game uses. You can choose another of the game's languages in the Settings. The editor's own
+labels and buttons stay in English.
+
 ## Installation
 
 ### Windows

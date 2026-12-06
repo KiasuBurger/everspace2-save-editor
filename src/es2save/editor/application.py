@@ -23,6 +23,7 @@ import gi
 from .. import gamedata, items
 from ..gamedata import GameData
 from . import APP_ID, config, find_icons
+from .game_files import language
 from .gtk import Gdk, Gio, GLib, Gtk
 from .widgets import IconStore
 from .window import EditorWindow
@@ -125,6 +126,7 @@ class EditorApp(Gtk.Application):
         adwaita = use_libadwaita()
         apply_theme()
         game = GameData.load(self.game_data, near=self.path)
+        game.set_language(language())
         window = EditorWindow(self, game, IconStore(find_icons(self.icons_dir)))
         window.command_line = {
             option
