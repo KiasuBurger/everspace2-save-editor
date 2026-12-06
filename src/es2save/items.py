@@ -723,17 +723,34 @@ def slot_count(game: GameData, item: Item, attribute: str) -> int | None:
 class Inventory:
     """One InventoryState in the save: station storage, a ship, or a resource store.
 
+    name   the ship's name, or the English name of the store
     slots  {array name: list of items}; the lists are the save's own, so changes land in it"""
 
     def __init__(
-        self, key: str, label: str, kind: str, state: Properties, path: str, ship: Properties | None = None
+        self,
+        key: str,
+        name: str,
+        kind: str,
+        state: Properties,
+        path: str,
+        ship: Properties | None = None,
+        current: bool = False,
     ) -> None:
         self.key = key
-        self.label = label
+        self.name = name
+        self.current = current  # the ship that the pilot flies now
         self.kind = kind  # 'station', 'ship', 'resources' or 'quest'
         self.path = path  # dotted path of the InventoryState in the save tree
         self.ship = ship  # the ShipDataState property list, for ships
         self.slots = {name: prop['value'] for name, prop in state.items() if isinstance(prop['value'], list)}
+
+    @property
+    def label(self) -> str:
+        """The name to show, in the language of the editor at the time of the call."""
+        if self.kind != 'ship':
+            return _(self.name)
+        # TRANSLATORS: the ship that the pilot flies now
+        return _('%s (current)') % self.name if self.current else self.name
 
     @property
     def cargo(self) -> list[Item]:
@@ -859,11 +876,8 @@ def inventories(save: Save) -> list[Inventory]:
         if 'Inventory' not in ship or ship_template == EMPTY:
             continue  # an unused ship slot
         name = text_source(get(ship, 'Name')) or ship_template
-        # TRANSLATORS: the ship that the pilot flies now
-        label = _('%s (current)') % name if i == current else name
-        out.append(
-            Inventory('ship%d' % i, label, 'ship', ship['Inventory']['value'], 'ShipsSaveState[%d].Inventory' % i, ship)
-        )
+        path = 'ShipsSaveState[%d].Inventory' % i
+        out.append(Inventory('ship%d' % i, name, 'ship', ship['Inventory']['value'], path, ship, i == current))
     out.sort(key=lambda inv: 0 if inv.key == 'ship%s' % current else 1)
     for key, label, kind in (
         ('StationCargoSaveState', N_('Storage'), 'station'),
@@ -871,7 +885,7 @@ def inventories(save: Save) -> list[Inventory]:
         ('QuestItemsSaveState', N_('Quest items'), 'quest'),
     ):
         if key in props:
-            out.append(Inventory(key, _(label), kind, props[key]['value'], key))
+            out.append(Inventory(key, label, kind, props[key]['value'], key))
     return out
 
 
