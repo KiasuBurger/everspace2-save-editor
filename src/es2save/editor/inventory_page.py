@@ -20,6 +20,7 @@ from typing import TYPE_CHECKING, Any
 
 from .. import itemrules, items, perks, ships, unlocks
 from ..gamedata import EQUIPMENT_CATEGORIES
+from ..i18n import N_, _, ngettext
 from ..items import Inventory, Item
 from . import view
 from .add_item import AddItemDialog
@@ -31,12 +32,12 @@ if TYPE_CHECKING:
 
 
 FILTERS = [
-    ('all', 'All'),
-    ('weapons', 'Weapons'),
-    ('modules', 'Modules'),
-    ('consumables', 'Consumables'),
-    ('catalysts', 'Catalysts'),
-    ('other', 'Other'),
+    ('all', N_('All')),
+    ('weapons', N_('Weapons')),
+    ('modules', N_('Modules')),
+    ('consumables', N_('Consumables')),
+    ('catalysts', N_('Catalysts')),
+    ('other', N_('Other')),
 ]
 
 
@@ -68,7 +69,7 @@ class InventoryPage:
             self.build_ship(inventory)
             self.build_passives(inventory)
         if equipment:
-            self.window.page.append(label('EQUIPPED', 'section-title'))
+            self.window.page.append(label(_('EQUIPPED'), 'section-title'))
             # three rows, grouped as in the game: weapons, modules, then devices and consumables
             for arrays in (
                 ('PrimaryWeapons', 'SecondaryWeapons'),
@@ -91,7 +92,7 @@ class InventoryPage:
                     self.window.page.append(line)
             head = Gtk.Box(spacing=10)
             head.add_css_class('cargo-head')
-            title = label('CARGO', 'section-title')
+            title = label(_('CARGO'), 'section-title')
             title.set_valign(Gtk.Align.CENTER)
             head.append(title)
             self.cargo_tools(inventory, head)
@@ -122,13 +123,14 @@ class InventoryPage:
         else:
             self.window.select(None)
 
-    def slot_name(self, array: str, english: str) -> str:
+    def slot_name(self, array: str, name: str) -> str:
         """The heading of an equipment slot. A module slot has the name of its kind of module,
         in the language of the game's texts."""
         category = items.SLOT_CATEGORY.get(array, '')
-        if category not in EQUIPMENT_CATEGORIES[2:] or not self.window.game.tr:
-            return english
-        return self.window.game.translate(self.window.game.categories.get(category, {}).get('name') or english)
+        english = self.window.game.categories.get(category, {}).get('name')
+        if category not in EQUIPMENT_CATEGORIES[2:] or not self.window.game.tr or not english:
+            return name
+        return self.window.game.translate(english)
 
     def cargo_tools(self, inventory: Inventory, box: Gtk.Box) -> None:
         """How full the cargo is, the filter of its grid, and the button that adds to it, at
@@ -138,20 +140,20 @@ class InventoryPage:
         count.set_valign(Gtk.Align.CENTER)
         box.append(count)
         if inventory.limited:
-            search = Gtk.SearchEntry(placeholder_text='Filter by name, type or rarity')
+            search = Gtk.SearchEntry(placeholder_text=_('Filter by name, type or rarity'))
             search.set_text(self.filter_text)
             search.set_size_request(240, -1)
             search.connect('search-changed', self.on_search)
             box.append(search)
-            dropdown = Gtk.DropDown.new_from_strings([name for _, name in FILTERS])
-            dropdown.set_selected([k for k, _ in FILTERS].index(self.filter_category))
+            dropdown = Gtk.DropDown.new_from_strings([_(name) for _key, name in FILTERS])
+            dropdown.set_selected([k for k, _name in FILTERS].index(self.filter_category))
             dropdown.connect('notify::selected', self.on_filter)
             box.append(dropdown)
-        add = Gtk.Button(label='Add item…')
+        add = Gtk.Button(label=_('Add item…'))
         add.connect('clicked', lambda _b: self.add_item_dialog(inventory, items.CARGO))
         if inventory.is_full():
             add.set_sensitive(False)
-            add.set_tooltip_text('Every cargo slot is taken')
+            add.set_tooltip_text(_('Every cargo slot is taken'))
         box.append(add)
 
     def build_ship(self, inventory: Inventory) -> None:
@@ -161,19 +163,19 @@ class InventoryPage:
         game, ship = self.window.game, inventory.ship
         if not ship or not ships.ship_item(ship):
             return
-        self.window.page.append(label('MODEL', 'section-title'))
+        self.window.page.append(label(_('MODEL'), 'section-title'))
         line = Gtk.Box(spacing=24)
         self.window.page.append(line)
         current = ships.level(ship)
         if ships.fixed(game, ship):
-            line.append(self.ship_field('Level', label(ships.level_name(current), 'perk-name')))
+            line.append(self.ship_field(_('Level'), label(ships.level_name(current), 'perk-name')))
             return
         levels = list(range(1, ships.MAX_LEVEL + 1))
         pick = self.window.dropdown(
             levels, [ships.level_name(v) for v in levels], current, lambda v: self.change_level(inventory, v)
         )
         pick.set_hexpand(False)
-        line.append(self.ship_field('Level', pick))
+        line.append(self.ship_field(_('Level'), pick))
         cls = ships.ship_class(game, ship)
         if not cls:
             return
@@ -189,7 +191,7 @@ class InventoryPage:
                 lambda new, k=kind: self.change_part(inventory, k, new),
             )
             pick.set_hexpand(False)
-            line.append(self.ship_field(title, pick))
+            line.append(self.ship_field(_(title), pick))
 
     @staticmethod
     def ship_field(title: str, widget: Gtk.Widget) -> Gtk.Box:
@@ -205,7 +207,7 @@ class InventoryPage:
         if not inventory.ship or value == ships.level(inventory.ship):
             return
         notes = ships.set_level(self.window.game, inventory.ship, inventory, value)
-        self.window.set_status('Ship level %s%s' % (ships.level_name(value), ''.join(', ' + n for n in notes)))
+        self.window.set_status(_('Ship level %s') % ships.level_name(value) + ''.join(', ' + n for n in notes))
         # the page is rebuilt, which must not happen inside the handler of one of its widgets
         soon(lambda: self.reload_page())
 
@@ -213,7 +215,7 @@ class InventoryPage:
         if not inventory.ship:
             return
         ships.set_part(self.window.game, inventory.ship, kind, module)
-        self.window.set_status('Ship model %s' % (ships.model_name(self.window.game, inventory.ship) or ''))
+        self.window.set_status(_('Ship model %s') % (ships.model_name(self.window.game, inventory.ship) or ''))
         self.window.mark_dirty()
         soon(lambda: self.show(self.window.open_doc.inventory(inventory.key)))
 
@@ -227,11 +229,16 @@ class InventoryPage:
             return
         fixed = ships.fixed(game, inventory.ship or {})
         head = Gtk.Box(spacing=10)
-        head.append(label('PASSIVES', 'section-title'))
+        head.append(label(_('PASSIVES'), 'section-title'))
         have, usual = perks.passives(game, ship), perks.passive_count(ship)
         head.append(
             label(
-                '%d, where the game gives a ship of this tier %d' % (len(have), usual)
+                ngettext(
+                    '%(have)d, where the game gives a ship of this tier %(usual)d',
+                    '%(have)d, where the game gives a ship of this tier %(usual)d',
+                    usual,
+                )
+                % {'have': len(have), 'usual': usual}
                 if len(have) != usual and not fixed
                 else '',
                 'dim',
@@ -255,7 +262,7 @@ class InventoryPage:
             )
             remove = Gtk.Button(label='×')
             remove.add_css_class('danger')
-            remove.set_tooltip_text('Remove this passive')
+            remove.set_tooltip_text(_('Remove this passive'))
             remove.connect('clicked', lambda _b, n=name: self.change_passive(inventory, items.remove_attribute, n))
             self.perk_line(grid, pick, self.passive_text(ship, name), remove)
         spare = itemrules.addable_stats(game, ship)
@@ -264,7 +271,7 @@ class InventoryPage:
                 spare, [game.attribute_name(a) for a in spare], spare[0], lambda v: setattr(self, 'new_passive', v)
             )
             self.new_passive = spare[0]
-            add = Gtk.Button(label='Add passive')
+            add = Gtk.Button(label=_('Add passive'))
             add.connect(
                 'clicked',
                 lambda _b: self.change_passive(
@@ -368,13 +375,18 @@ class InventoryPage:
         before = len(inventory.cargo)
         if not inventory.fit_cargo(self.window.game):
             return ''
-        note = 'Cargo hold resized from %d to %d slots' % (before, len(inventory.cargo))
+        after = len(inventory.cargo)
+        note = ngettext(
+            'Cargo hold resized from %(before)d to %(after)d slot',
+            'Cargo hold resized from %(before)d to %(after)d slots',
+            after,
+        ) % {'before': before, 'after': after}
         capacity = inventory.cargo_capacity(self.window.game)
-        if capacity is not None and len(inventory.cargo) > capacity:
-            note += ' (%d too many: the ship holds %d, and nothing was removed)' % (
-                len(inventory.cargo) - capacity,
-                capacity,
-            )
+        if capacity is not None and after > capacity:
+            note += ' ' + _('(%(extra)d too many: the ship holds %(capacity)d, and nothing was removed)') % {
+                'extra': after - capacity,
+                'capacity': capacity,
+            }
         self.window.set_status(note)
         return note
 
@@ -386,10 +398,10 @@ class InventoryPage:
 
     def add_item_dialog(self, inventory: Inventory, array: str, index: int | None = None) -> None:
         if not self.window.game:
-            self.window.set_status('Adding items needs game_identifiers.json.', error=True)
+            self.window.set_status(_('Adding items needs game_identifiers.json.'), error=True)
             return
         if array == items.CARGO and index is None and inventory.is_full():
-            self.window.set_status('%s has no free cargo slot' % inventory.label, error=True)
+            self.window.set_status(_('%s has no free cargo slot') % inventory.label, error=True)
             return
         AddItemDialog(self.window, inventory, array, index).present()
 

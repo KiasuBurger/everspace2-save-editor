@@ -32,6 +32,7 @@ from collections.abc import Sequence
 from typing import Any
 
 from .gamedata import RARITIES, GameData, level_scale
+from .i18n import N_, _
 from .savegame import Properties, Save, text_source
 
 # the property list of an ItemState struct
@@ -115,16 +116,17 @@ UNSET_SEED = 2147483647
 EMPTY = 'None'
 
 SLOT_NAMES = {
-    'PrimaryWeapons': 'Primary weapons',
-    'SecondaryWeapons': 'Secondary weapons',
-    'EnergyCores': 'Energy core',
-    'Shields': 'Shield',
-    'Platings': 'Plating',
-    'Sensors': 'Sensor',
-    'thrusters': 'Booster',
-    'CargoUnits': 'Cargo unit',
-    'Devices': 'Devices',
-    'Consumables': 'Consumables',
+    # the English names: N_() marks them for translation
+    'PrimaryWeapons': N_('Primary weapons'),
+    'SecondaryWeapons': N_('Secondary weapons'),
+    'EnergyCores': N_('Energy core'),
+    'Shields': N_('Shield'),
+    'Platings': N_('Plating'),
+    'Sensors': N_('Sensor'),
+    'thrusters': N_('Booster'),
+    'CargoUnits': N_('Cargo unit'),
+    'Devices': N_('Devices'),
+    'Consumables': N_('Consumables'),
 }
 # the main category an equipment slot accepts
 SLOT_CATEGORY = {
@@ -406,7 +408,7 @@ def is_radiant_blessing(name: str) -> bool:
 
 def radiant_blessing(item: Item) -> str | None:
     """The radiant blessing of a reliquary, or None."""
-    for name, _ in attributes(item):
+    for name, _position in attributes(item):
         if is_radiant_blessing(name):
             return name
     return None
@@ -423,7 +425,7 @@ def set_radiant_blessing(item: Item, blessing: str | None, order: Sequence[str] 
         if blessing != current:
             replace_attribute(item, current, blessing, order)
         return
-    for name, _ in attributes(item):
+    for name, _position in attributes(item):
         if is_radiant_blessing(name):
             remove_attribute(item, name)
     if blessing:
@@ -742,7 +744,7 @@ class Inventory:
         game's order. Station and resource stores carry unused one-slot arrays; skipped."""
         if self.kind != 'ship':
             return []
-        return [(name, SLOT_NAMES[name], self.slots[name]) for name in SLOT_NAMES if self.slots.get(name)]
+        return [(name, _(SLOT_NAMES[name]), self.slots[name]) for name in SLOT_NAMES if self.slots.get(name)]
 
     def items(self) -> list[tuple[str, int, Item]]:
         """[(array name, index, item)] for every filled slot."""
@@ -857,18 +859,19 @@ def inventories(save: Save) -> list[Inventory]:
         if 'Inventory' not in ship or ship_template == EMPTY:
             continue  # an unused ship slot
         name = text_source(get(ship, 'Name')) or ship_template
-        label = name + (' (current)' if i == current else '')
+        # TRANSLATORS: the ship that the pilot flies now
+        label = _('%s (current)') % name if i == current else name
         out.append(
             Inventory('ship%d' % i, label, 'ship', ship['Inventory']['value'], 'ShipsSaveState[%d].Inventory' % i, ship)
         )
-    out.sort(key=lambda inv: 0 if inv.label.endswith('(current)') else 1)
+    out.sort(key=lambda inv: 0 if inv.key == 'ship%s' % current else 1)
     for key, label, kind in (
-        ('StationCargoSaveState', 'Storage', 'station'),
-        ('CraftingResourcesSaveState', 'Resources', 'resources'),
-        ('QuestItemsSaveState', 'Quest items', 'quest'),
+        ('StationCargoSaveState', N_('Storage'), 'station'),
+        ('CraftingResourcesSaveState', N_('Resources'), 'resources'),
+        ('QuestItemsSaveState', N_('Quest items'), 'quest'),
     ):
         if key in props:
-            out.append(Inventory(key, label, kind, props[key]['value'], key))
+            out.append(Inventory(key, _(label), kind, props[key]['value'], key))
     return out
 
 

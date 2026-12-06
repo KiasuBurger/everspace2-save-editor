@@ -23,6 +23,7 @@ save tree in place, like items.py.
 
 from . import items
 from .gamedata import GameData
+from .i18n import N_, _
 from .savegame import Properties
 
 UNLOCKED = 'UnlockedDevices'
@@ -33,13 +34,13 @@ TOKENS = 'DeviceUpgradeTokens'  # left out of the save while there are none
 MAX_LEVEL = 5  # UItemLib::GetDeviceMasteryMaxLevel; the level that masters a device and opens its modes
 # the devices a pilot can unlock, as the ship menu groups them; the others are built into a
 # ship class or replace one of those
-SECTIONS = [('cat_device_support', 'Support devices'), ('cat_device_warfare', 'Warfare devices')]
+SECTIONS = [('cat_device_support', N_('Support devices')), ('cat_device_warfare', N_('Warfare devices'))]
 
 
 def sections(game: GameData) -> list[tuple[str, list[str]]]:
     """[(title, [device, ...]), ...] for the devices a pilot can unlock, in the game's order."""
     return [
-        (title, [t for t in game.items if game.category(t) == 'cat_device' and game.sub_category(t) == sub])
+        (_(title), [t for t in game.items if game.category(t) == 'cat_device' and game.sub_category(t) == sub])
         for sub, title in SECTIONS
     ]
 

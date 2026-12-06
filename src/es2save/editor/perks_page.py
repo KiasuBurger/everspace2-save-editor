@@ -18,6 +18,7 @@
 from typing import TYPE_CHECKING
 
 from .. import perks
+from ..i18n import _
 from .gtk import Gtk
 from .widgets import label, picture
 
@@ -30,16 +31,16 @@ class PerksPage:
         self.window = window
 
     def show(self) -> None:
-        self.window.start_page('perks', 'PERKS')
+        self.window.start_page('perks', _('PERKS'))
         game, props = self.window.game, self.window.open_doc.properties
         with self.window.filling():
             if perks.PLAYER_PERKS in props and game:
-                self.window.page.append(label('PLAYER PERKS', 'section-title'))
+                self.window.page.append(label(_('PLAYER PERKS'), 'section-title'))
                 chosen, unlocked = set(perks.selected(props)), perks.unlocked_sets(props)
                 self.perk_notes = {}
                 grid = Gtk.Grid(column_spacing=10, row_spacing=6)
                 for n, choices in enumerate(perks.player_sets(game)):
-                    grid.attach(label('Level %d' % ((n + 1) * perks.LEVELS_PER_SET), 'key'), 0, 2 * n, 1, 1)
+                    grid.attach(label(_('Level %d') % ((n + 1) * perks.LEVELS_PER_SET), 'key'), 0, 2 * n, 1, 1)
                     group = None
                     for column, perk in enumerate(choices):
                         button = Gtk.ToggleButton()
@@ -63,9 +64,9 @@ class PerksPage:
                     text = (
                         game.description(picked)
                         if picked
-                        else 'Not chosen yet.'
+                        else _('Not chosen yet.')
                         if n < unlocked
-                        else 'Opens at player level %d.' % ((n + 1) * 5)
+                        else _('Opens at player level %d.') % ((n + 1) * 5)
                     )
                     note = label(text, 'perk-text', wrap=True)
                     note.set_max_width_chars(90)
@@ -75,7 +76,7 @@ class PerksPage:
 
             groups = perks.by_companion(game, props) if game else []
             if groups:
-                self.window.page.append(label('COMPANION PERKS', 'section-title'))
+                self.window.page.append(label(_('COMPANION PERKS'), 'section-title'))
                 grid = Gtk.Grid(column_spacing=12, row_spacing=6)
                 row = 0
                 self.companion_notes = {}
@@ -94,7 +95,8 @@ class PerksPage:
                     )
                     spin.set_hexpand(False)
                     grid.attach(spin, 1, row, 1, 1)
-                    grid.attach(label('of %d' % len(entry.levels), 'dim'), 2, row, 1, 1)
+                    # TRANSLATORS: after the level of a perk, as in "2 of 3"
+                    grid.attach(label(_('of %d') % len(entry.levels), 'dim'), 2, row, 1, 1)
                     note = label(self.companion_text(entry), 'perk-text', wrap=True)
                     note.set_max_width_chars(70)
                     self.companion_notes[entry.id] = note
@@ -109,12 +111,14 @@ class PerksPage:
         if perk.level and game:
             parts.append(game.description(perk.level_ids[perk.level - 1]))
         owed = [
-            '%d of %d %s' % (have, need, game.name(what) if game else what)
+            # TRANSLATORS: progress towards the next level of a perk, as in "3 of 5 Titanium"
+            _('%(have)d of %(need)d %(thing)s')
+            % {'have': have, 'need': need, 'thing': game.name(what) if game else what}
             for what, have, need in perk.progress()
             if have and have < need
         ]
         if owed:
-            parts.append('Towards the next level: %s.' % ', '.join(owed))
+            parts.append(_('Towards the next level: %s.') % ', '.join(owed))
         return '  '.join(parts)
 
     def on_perk_toggled(self, button: Gtk.ToggleButton, perk: str, row: int) -> None:

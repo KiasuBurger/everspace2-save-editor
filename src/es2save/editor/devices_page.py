@@ -19,6 +19,7 @@ to upgrade them with."""
 from typing import TYPE_CHECKING
 
 from .. import devices, items
+from ..i18n import _
 from .gtk import Gtk
 from .widgets import INT_MAX, label, picture
 
@@ -35,8 +36,8 @@ class DevicesPage:
         equipped stays unlocked."""
         self.window.start_page(
             'devices',
-            'DEVICES',
-            'Mastery modes can be chosen in the game.',
+            _('DEVICES'),
+            _('Mastery modes can be chosen in the game.'),
         )
         game, props = self.window.game, self.window.open_doc.properties
         have = set(devices.unlocked(props))
@@ -48,14 +49,14 @@ class DevicesPage:
             if not items.is_empty(it)
         }
         levels = list(range(1, devices.MAX_LEVEL + 1))
-        names = [str(n) for n in levels[:-1]] + ['%d (mastered)' % devices.MAX_LEVEL]
+        names = [str(n) for n in levels[:-1]] + [_('%d (mastered)') % devices.MAX_LEVEL]
         grid = Gtk.Grid(column_spacing=10, row_spacing=6)
         row = 0
         with self.window.filling():
             tokens = self.window.spin(devices.tokens(props), 0, INT_MAX, self.set_tokens)
             tokens.set_size_request(220, -1)
             tokens.set_hexpand(False)
-            self.window.page.append(self.window.row('Upgrade tokens', tokens))
+            self.window.page.append(self.window.row(_('Upgrade tokens'), tokens))
             for title, members in devices.sections(game):
                 grid.attach(label(title.upper(), 'slot-label'), 0, row, 2, 1)
                 row += 1
@@ -91,7 +92,9 @@ class DevicesPage:
             with self.window.filling():
                 chip.set_active(True)
             self.window.set_status(
-                '%s is equipped on the %s and must stay unlocked' % (self.window.game.name(device), ship), error=True
+                _('%(device)s is equipped on the %(ship)s and must stay unlocked')
+                % {'device': self.window.game.name(device), 'ship': ship},
+                error=True,
             )
             return
         devices.set_unlocked(self.window.open_doc.properties, device, on)

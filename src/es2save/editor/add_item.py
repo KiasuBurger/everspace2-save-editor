@@ -18,6 +18,7 @@
 from typing import TYPE_CHECKING
 
 from .. import itemrules, items
+from ..i18n import _
 from ..items import Inventory
 from .gtk import Gtk
 from .widgets import clear, close_on_escape, label, margins, picture, soon
@@ -30,7 +31,7 @@ class AddItemDialog(Gtk.Window):
     """Pick an item template to put into a slot."""
 
     def __init__(self, window: EditorWindow, inventory: Inventory, array: str, index: int | None) -> None:
-        super().__init__(transient_for=window, modal=True, title='Add an item')
+        super().__init__(transient_for=window, modal=True, title=_('Add an item'))
         self.add_css_class('es2')
         close_on_escape(self)
         self.window = window
@@ -44,9 +45,12 @@ class AddItemDialog(Gtk.Window):
 
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
         margins(box, 14)
-        where = inventory.label if array == items.CARGO else '%s, %s' % (inventory.label, items.SLOT_NAMES[array])
-        box.append(label('ADD TO %s' % where.upper(), 'section-title'))
-        self.search = Gtk.SearchEntry(placeholder_text='Search by name, type or ID')
+        where = inventory.label
+        if array != items.CARGO:
+            # TRANSLATORS: an inventory and one of its equipment slots, such as "Storage, Shield"
+            where = _('%(inventory)s, %(slot)s') % {'inventory': inventory.label, 'slot': _(items.SLOT_NAMES[array])}
+        box.append(label(_('ADD TO %s') % where.upper(), 'section-title'))
+        self.search = Gtk.SearchEntry(placeholder_text=_('Search by name, type or ID'))
         box.append(self.search)
 
         self.listbox = Gtk.ListBox(selection_mode=Gtk.SelectionMode.SINGLE)
@@ -60,7 +64,7 @@ class AddItemDialog(Gtk.Window):
             row.append(picture(texture, 34) if texture else Gtk.Box(width_request=34))
             text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
             text.append(label(game.name(t)))
-            text.append(label('%s  •  %s' % (game.category_name(t) or 'Item', t), 'dim'))
+            text.append(label('%s  •  %s' % (game.category_name(t) or _('Item'), t), 'dim'))
             row.append(text)
             line = Gtk.ListBoxRow()
             line.set_child(row)
@@ -75,9 +79,9 @@ class AddItemDialog(Gtk.Window):
         self.options = Gtk.Box(spacing=8)
         box.append(self.options)
         buttons = Gtk.Box(spacing=8, halign=Gtk.Align.END)
-        cancel = Gtk.Button(label='Cancel')
+        cancel = Gtk.Button(label=_('Cancel'))
         cancel.connect('clicked', lambda _b: self.close())
-        self.add_button = Gtk.Button(label='Add', sensitive=False)
+        self.add_button = Gtk.Button(label=_('Add'), sensitive=False)
         self.add_button.add_css_class('accent')
         self.add_button.add_css_class('suggested-action')
         self.add_button.connect('clicked', lambda _b: self.add())
@@ -112,7 +116,7 @@ class AddItemDialog(Gtk.Window):
             self.rarity = rarities[0]
         self.level = self.window.open_doc.scalar('PlayerLevel') or 1
         self.amount = 1
-        self.options.append(label('Rarity', 'dim'))
+        self.options.append(label(_('Rarity'), 'dim'))
         dd = Gtk.DropDown.new_from_strings([game.rarity_name(r) for r in rarities])
         dd.set_selected(rarities.index(self.rarity))
         dd.connect('notify::selected', lambda d, _p: setattr(self, 'rarity', rarities[d.get_selected()]))
@@ -120,13 +124,13 @@ class AddItemDialog(Gtk.Window):
         if itemrules.is_device(game, chosen):
             pass  # at the player's level, as the game keeps every device
         elif not itemrules.stacks(game, chosen):
-            self.options.append(label('Level', 'dim'))
+            self.options.append(label(_('Level'), 'dim'))
             sb = Gtk.SpinButton.new_with_range(1, 99, 1)
             sb.set_value(self.level)
             sb.connect('value-changed', lambda s: setattr(self, 'level', int(s.get_value())))
             self.options.append(sb)
         else:
-            self.options.append(label('Amount', 'dim'))
+            self.options.append(label(_('Amount'), 'dim'))
             sb = Gtk.SpinButton.new_with_range(1, 99999999, 1)
             sb.set_value(1)
             sb.connect('value-changed', lambda s: setattr(self, 'amount', int(s.get_value())))
@@ -149,5 +153,5 @@ class AddItemDialog(Gtk.Window):
         )
         itemrules.sync_legendary_parts(game, item)
         note = window.inventory_page.place_new_item(self.inventory, self.array, self.index, item)
-        window.set_status('Added %s' % game.name(chosen) + ('. ' + note if note else ''))
+        window.set_status(_('Added %s') % game.name(chosen) + ('. ' + note if note else ''))
         self.close()

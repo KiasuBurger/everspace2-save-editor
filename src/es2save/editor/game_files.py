@@ -20,9 +20,11 @@ import threading
 from collections.abc import Callable
 from typing import TYPE_CHECKING
 
-from .. import gamedata, gamepaths, gametexts
+from .. import gamedata, gamepaths
 from ..gamedata import GameData
+from ..i18n import _
 from . import config, icons
+from .config import installed_game, language
 from .gtk import Gio, GLib, Gtk
 from .widgets import label, margins
 
@@ -54,24 +56,24 @@ class GameFiles:
         """Says what the editor is doing without, and goes on."""
         missing = []
         if not self.window.game:
-            missing.append('there are no item definitions, so no names, ranges or checks')
+            missing.append(_('There are no item definitions, so no names, ranges or checks.'))
         if not self.window.icons.directory:
-            missing.append('there are no icons, so the tiles are plain')
+            missing.append(_('There are no icons, so the tiles are plain.'))
         if missing:
             self.window.set_status(
-                "The game's files have not been read: %s." % '; '.join(missing), error=not self.window.game
+                ' '.join([_("The game's files have not been read."), *missing]), error=not self.window.game
             )
         then()
 
     def ask_for_game(self, then: Callable[[], object], data: str | None, problem: str | None = None) -> None:
-        detail = (
+        detail = _(
             'The editor takes the item definitions and the icons it shows from the installed game, and '
             'the game is not in any of the usual places.'
         )
         dialog = Gtk.AlertDialog(
-            message='Where is Everspace 2 installed?',
+            message=_('Where is Everspace 2 installed?'),
             detail='%s\n\n%s' % (problem, detail) if problem else detail,
-            buttons=['Continue without', 'Choose folder…'],
+            buttons=[_('Continue without'), _('Choose folder…')],
         )
         dialog.set_cancel_button(0)
         dialog.set_default_button(1)
@@ -87,7 +89,7 @@ class GameFiles:
                 config.update(game_directory=game)
                 self.read_game(game, then, data)
             else:
-                self.ask_for_game(then, data, '%s is not an Everspace 2 installation.' % path)
+                self.ask_for_game(then, data, _('%s is not an Everspace 2 installation.') % path)
 
         def done(dlg: Gtk.AlertDialog, result: Gio.AsyncResult) -> None:
             try:
@@ -95,7 +97,7 @@ class GameFiles:
             except GLib.Error:
                 choose = False
             if choose:
-                Gtk.FileDialog(title='Choose the folder Everspace 2 is installed in').select_folder(
+                Gtk.FileDialog(title=_('Choose the folder Everspace 2 is installed in')).select_folder(
                     self.window, None, picked
                 )
             else:
@@ -114,13 +116,13 @@ class GameFiles:
         icons_too is set."""
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         margins(box, 20)
-        box.append(label("Reading the game's files", 'section-title'))
-        box.append(label('From %s' % game, 'dim', wrap=True))
-        bar = Gtk.ProgressBar(show_text=True, text='Item definitions')
+        box.append(label(_("Reading the game's files"), 'section-title'))
+        box.append(label(_('From %s') % game, 'dim', wrap=True))
+        bar = Gtk.ProgressBar(show_text=True, text=_('Item definitions'))
         bar.set_size_request(380, -1)
         box.append(bar)
         dialog = Gtk.Window(
-            transient_for=self.window, modal=True, title='Game files', resizable=False, deletable=False, child=box
+            transient_for=self.window, modal=True, title=_('Game files'), resizable=False, deletable=False, child=box
         )
         dialog.add_css_class('es2')
         dialog.connect('close-request', lambda _w: True)  # it goes when the reading is over
@@ -130,7 +132,7 @@ class GameFiles:
 
         def progress(done: int, total: int) -> bool:
             bar.set_fraction(done / total)
-            bar.set_text('Icon %d of %d' % (done, total))
+            bar.set_text(_('Icon %(done)d of %(total)d') % {'done': done, 'total': total})
             return False
 
         def work() -> None:
@@ -138,7 +140,7 @@ class GameFiles:
 
             errors = []
             for what, step in (
-                ('item definitions', data and (lambda: gameidentifiers.write(game, data))),
+                ('data', data and (lambda: gameidentifiers.write(game, data))),
                 (
                     'icons',
                     icons_dir
@@ -157,36 +159,20 @@ class GameFiles:
         def finish(errors: list[tuple[str, Exception]]) -> bool:
             dialog.destroy()
             self.window.set_sensitive(True)
-            failed = [what for what, _ in errors]
-            if data and 'item definitions' not in failed:
+            failed = [what for what, _error in errors]
+            if data and 'data' not in failed:
                 self.window.game = GameData.load(data)
                 self.window.game.set_language(language())
             if icons_dir and 'icons' not in failed:
                 self.window.icons = type(self.window.icons)(icons_dir)
             if not errors:
-                self.window.set_status("Read the game's files into %s" % os.path.dirname(icons_dir or data or ''))
+                self.window.set_status(_("Read the game's files into %s") % os.path.dirname(icons_dir or data or ''))
                 then()
                 return False
-            detail = '\n\n'.join('The %s: %s.' % (what, str(e).rstrip('.')) for what, e in errors)
-            alert = Gtk.AlertDialog(message="Some of the game's files could not be read", detail=detail)
+            titles = {'data': _('The item definitions: %s.'), 'icons': _('The icons: %s.')}
+            detail = '\n\n'.join(titles[what] % str(e).rstrip('.') for what, e in errors)
+            alert = Gtk.AlertDialog(message=_("Some of the game's files could not be read"), detail=detail)
             alert.choose(self.window, None, lambda *_: self.without_game(then))
             return False
 
         threading.Thread(target=work, daemon=True).start()
-
-
-def installed_game() -> str | None:
-    """The game's installation: the one chosen in the settings or when the editor asked for
-    it, while it is still there, else one found in the usual places."""
-    chosen = config.load().get('game_directory')
-    if isinstance(chosen, str):
-        game = gamepaths.game_root(chosen)
-        if game:
-            return game
-    return gamepaths.find_game()
-
-
-def language() -> str:
-    """The language of the game's texts: the one chosen in the settings, else the one the
-    game uses."""
-    return config.language() or gametexts.game_language(installed_game())

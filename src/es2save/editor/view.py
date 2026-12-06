@@ -24,6 +24,7 @@ from collections.abc import Iterable, Sequence
 
 from .. import chaos, items
 from ..gamedata import GameData
+from ..i18n import N_, _, ngettext
 from ..itemrules import (
     EXCLUSIVE,
     catalyst_fits_rarity,
@@ -259,7 +260,7 @@ def build_card(game: GameData, item: Item) -> Card:
         card.loot_quality = game.loot_quality(name for name, _ in items.attributes(item))
     if card.loot_quality is not None:
         # WG_LootQualityBox shows a whole percentage with a sign. It rounds half to even.
-        card.loot_quality_text = 'Loot quality: %+d%%' % round(card.loot_quality * 100)
+        card.loot_quality_text = _('Loot quality: %+d%%') % round(card.loot_quality * 100)
         card.legendary_parts = items.legendary_parts(item)
     card.effect = re.sub(r'\{(\w+)\}', lambda m: values.get(m.group(1), m.group(0)), effect)
 
@@ -269,55 +270,68 @@ def build_card(game: GameData, item: Item) -> Card:
     # those are flagged, correctly: they are no longer valid.
     for a in analysis.rejected:
         card.warnings.append(
-            '%s is not an attribute the current game gives this item; it may be '
-            'replaced when the save is loaded.' % game.attribute_name(a.name)
+            _('%s is not an attribute the current game gives this item; it may be replaced when the save is loaded.')
+            % game.attribute_name(a.name)
         )
     if analysis.reordered and card.chaos:
-        card.warnings.append("The attributes are stored out of the game's order, which decides the Chaos factors.")
+        card.warnings.append(_("The attributes are stored out of the game's order, which decides the Chaos factors."))
     for c in catalyst_ids:
         if c in game.catalysts and not catalyst_fits_rarity(game, c, card.rarity):
             card.warnings.append(
-                'The game does not install %s on %s items.' % (game.catalyst_name(c), card.rarity.lower())
+                # TRANSLATORS: the rarity is the game's name of the rarity, such as Legendary
+                _('The game does not install %(catalyst)s on items of the rarity %(rarity)s.')
+                % {'catalyst': game.catalyst_name(c), 'rarity': game.rarity_name(card.rarity)}
             )
         elif not flawless_fits(item, c):
-            card.warnings.append('The game only installs Flawless on Radiant items with legendary attributes.')
+            card.warnings.append(_('The game only installs Flawless on Radiant items with legendary attributes.'))
         elif not evolution_fits(game, item, c):
-            card.warnings.append('The game does not install Evolution on a weapon that does no damage.')
+            card.warnings.append(_('The game does not install Evolution on a weapon that does no damage.'))
     if set(EXCLUSIVE) <= set(catalyst_ids):
         card.warnings.append(
-            'The game does not install Mining and Evolution on the same item. When it loads the '
-            'save, it removes bonus attributes from this item at random.'
+            _(
+                'The game does not install Mining and Evolution on the same item. When it loads the '
+                'save, it removes bonus attributes from this item at random.'
+            )
         )
     # The game keeps one catalyst on an item besides Hexaspatial, and its own installing
     # goes wrong on more: it undoes all of them but takes out one, and re-applying what is
     # left has crashed it on an equipped item.
     if len([c for c in catalyst_ids if c != items.HEXASPATIAL]) > 1:
         card.warnings.append(
-            'The game expects at most one catalyst per item, besides Hexaspatial. Attempting to '
-            'install another catalyst on this item within the game could cause a crash. Use the '
-            'editor instead.'
+            _(
+                'The game expects at most one catalyst per item, besides Hexaspatial. Attempting to '
+                'install another catalyst on this item within the game could cause a crash. Use the '
+                'editor instead.'
+            )
         )
     allowed = game.rarities(tpl)
     if card.equipment and card.rarity not in allowed:
-        card.warnings.append('The game only makes this item as %s.' % _span(allowed))
+        card.warnings.append(_('The game only makes this item as %s.') % _span([game.rarity_name(r) for r in allowed]))
     if card.equipment and card.grade != 'None' and card.grade not in items.grades_for(card.rarity):
-        card.warnings.append('The game never puts %s on a %s item.' % (card.grade, card.rarity))
+        card.warnings.append(
+            # TRANSLATORS: the grade is Prototype, Starforged or Radiant. The rarity is the game's name of the rarity.
+            _('The game never puts %(grade)s on an item of the rarity %(rarity)s.')
+            % {'grade': card.grade, 'rarity': game.rarity_name(card.rarity)}
+        )
     if radiant_blessings(game, tpl) and (card.grade == 'Radiant') != bool(items.radiant_blessing(item)):
-        card.warnings.append('A reliquary is Radiant exactly when it has a radiant blessing.')
+        card.warnings.append(_('A reliquary is Radiant exactly when it has a radiant blessing.'))
     if card.affix in game.affixes and card.affix not in game.affixes_for(tpl):
-        card.warnings.append('The %s prefix does not apply to this kind of item.' % game.affix_name(card.affix))
+        card.warnings.append(_('The %s prefix does not apply to this kind of item.') % game.affix_name(card.affix))
     expected = legendary_parts(game, item)
     if card.loot_quality is not None and card.legendary_parts != expected:
         card.warnings.append(
-            'The game would give this decoder %s, not %s.' % (_parts(expected), _parts(card.legendary_parts))
+            _('The game would give this decoder %(expected)s, not %(actual)s.')
+            % {'expected': _parts(expected), 'actual': _parts(card.legendary_parts)}
         )
     if card.chaos and card.rarity != 'Legendary':
-        card.warnings.append('Chaos only works on legendary items.')
+        card.warnings.append(_('Chaos only works on legendary items.'))
     return card
 
 
 def _parts(count: int | None) -> str:
-    return 'no legendary crafting parts' if count is None else '%d legendary crafting parts' % count
+    if count is None:
+        return _('no legendary crafting parts')
+    return ngettext('%d legendary crafting part', '%d legendary crafting parts', count) % count
 
 
 def describe_catalyst(game: GameData, item: Item, catalyst: str) -> Catalyst:
@@ -335,19 +349,19 @@ def describe_catalyst(game: GameData, item: Item, catalyst: str) -> Catalyst:
     if catalyst == items.SOVEREIGN:
         bonus = items.sovereign_bonus(item)
         out.effects.append(
-            game.attribute_text(items.SOVEREIGN_ATTRIBUTE, bonus) or 'Current Level Bonus: +%.1f' % bonus
+            game.attribute_text(items.SOVEREIGN_ATTRIBUTE, bonus) or _('Current Level Bonus: +%.1f') % bonus
         )
     if catalyst == items.EVOLUTION:
         kills = items.custom(item, items.EVOLUTION_KILLS)
         if kills is not None:
-            out.effects.append(game.attribute_text(items.EVOLUTION_KILL_COUNT, kills) or 'Kills: %d' % kills)
+            out.effects.append(game.attribute_text(items.EVOLUTION_KILL_COUNT, kills) or _('Kills: %d') % kills)
         reached = items.position(item, items.EVOLUTION_BONUS)
         if reached:
             # stored directly as a fraction: 0.2 after the two thresholds of 10% each
             out.effects.append(game.attribute_text(items.EVOLUTION_BONUS, reached))
         extra = items.custom(item, items.EVOLUTION)
         if extra and extra != items.EMPTY:
-            out.effects.append('Bonus attribute: %s' % game.attribute_name(extra))
+            out.effects.append(_('Bonus attribute: %s') % game.attribute_name(extra))
     return out
 
 
@@ -359,22 +373,29 @@ def weapon_dps(card: Card) -> list[tuple[str, str]]:
     if not rate or any(k in stats and stats[k] for k in ('weapon_charge_duration', 'weapon_shots_per_burst')):
         return []
     out = []
-    for name, title in (('weapon_hull_damage', 'Kinetic DPS'), ('weapon_shield_damage', 'Energy DPS')):
+    for name, title in (('weapon_hull_damage', N_('Kinetic DPS')), ('weapon_shield_damage', N_('Energy DPS'))):
         if stats.get(name):
-            out.append((title, '%d' % round(stats[name] * rate)))
+            out.append((_(title), '%d' % round(stats[name] * rate)))
     return out
 
 
 def _span(values: Sequence[str]) -> str:
-    return values[0] if len(values) == 1 else '%s to %s' % (values[0], values[-1])
+    if len(values) == 1:
+        return values[0]
+    # TRANSLATORS: a range of rarities, such as "Common to Legendary"
+    return _('%(lowest)s to %(highest)s') % {'lowest': values[0], 'highest': values[-1]}
 
 
 # The game's Resources page: (title, how the things are come by, sub-categories).
 RESOURCE_SECTIONS = (
-    ('Parts', 'Gathered by dismantling corresponding equipment', ('cat_crafting_resource',)),
-    ('Resources', 'Gathered by mining or trading', ('cat_resource_ore', 'cat_resource_crystal', 'cat_resource_misc')),
-    ('Components', 'Gathered by crafting or trading', ('cat_resource_tec',)),
-    ('Catalysts', 'Created by crafting', ('cat_crafting_catalyst',)),
+    (N_('Parts'), N_('Gathered by dismantling corresponding equipment'), ('cat_crafting_resource',)),
+    (
+        N_('Resources'),
+        N_('Gathered by mining or trading'),
+        ('cat_resource_ore', 'cat_resource_crystal', 'cat_resource_misc'),
+    ),
+    (N_('Components'), N_('Gathered by crafting or trading'), ('cat_resource_tec',)),
+    (N_('Catalysts'), N_('Created by crafting'), ('cat_crafting_catalyst',)),
 )
 
 
@@ -384,7 +405,7 @@ def resource_sections(game: GameData, inventory: Inventory) -> list[tuple[str, s
     game's item list. Empty slots are left out, and what the game data does not know (or
     files elsewhere) comes last under 'Other'."""
     order = {t: n for n, t in enumerate(game.items)}
-    by_sub = {sub: n for n, (_, _, subs) in enumerate(RESOURCE_SECTIONS) for sub in subs}
+    by_sub = {sub: n for n, (_title, _note, subs) in enumerate(RESOURCE_SECTIONS) for sub in subs}
     found: list[list[tuple[int, int, int]]] = [[] for _ in range(len(RESOURCE_SECTIONS) + 1)]
     for index, item in enumerate(inventory.cargo):
         if items.is_empty(item):
@@ -394,9 +415,12 @@ def resource_sections(game: GameData, inventory: Inventory) -> list[tuple[str, s
         rarity = items.rarity(item)
         rank = items.RARITIES.index(rarity) if rarity in items.RARITIES else 0
         found[section].append((-rank, order.get(tpl, len(order)), index))
-    out = [(title, note, [i for _, _, i in sorted(found[n])]) for n, (title, note, _) in enumerate(RESOURCE_SECTIONS)]
+    out = [
+        (_(title), _(note), [i for _rank, _order, i in sorted(found[n])])
+        for n, (title, note, _subs) in enumerate(RESOURCE_SECTIONS)
+    ]
     if found[-1]:
-        out.append(('Other', '', [i for _, _, i in sorted(found[-1])]))
+        out.append((_('Other'), '', [i for _rank, _order, i in sorted(found[-1])]))
     return out
 
 
@@ -406,10 +430,14 @@ def cargo_summary(inventory: Inventory) -> str:
     what is there is counted."""
     used = len([i for i in inventory.cargo if not items.is_empty(i)])
     if inventory.kind == 'resources':
-        return '%d resource type%s' % (used, '' if used == 1 else 's')
+        return ngettext('%d resource type', '%d resource types', used) % used
     if inventory.kind == 'quest':
-        return '%d quest item%s' % (used, '' if used == 1 else 's')
-    return '%d of %d cargo slots used' % (used, len(inventory.cargo))
+        return ngettext('%d quest item', '%d quest items', used) % used
+    slots = len(inventory.cargo)
+    return ngettext('%(used)d of %(slots)d cargo slot used', '%(used)d of %(slots)d cargo slots used', slots) % {
+        'used': used,
+        'slots': slots,
+    }
 
 
 def filter_group(game: GameData, tpl: str) -> str:

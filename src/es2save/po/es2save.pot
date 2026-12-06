@@ -1,0 +1,1357 @@
+# The texts of the es2save editor, for translation. scripts/translations.py makes this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: es2save\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: src/es2save/devices.py
+msgid "Support devices"
+msgstr ""
+
+#: src/es2save/devices.py
+msgid "Warfare devices"
+msgstr ""
+
+#: src/es2save/editor/__init__.py
+msgid "Free software under the GNU General Public License, version 3 or later."
+msgstr ""
+
+#: src/es2save/editor/add_item.py
+msgid "Add an item"
+msgstr ""
+
+#. TRANSLATORS: an inventory and one of its equipment slots, such as "Storage, Shield"
+#: src/es2save/editor/add_item.py
+#, python-format
+msgid "%(inventory)s, %(slot)s"
+msgstr ""
+
+#: src/es2save/editor/add_item.py
+#, python-format
+msgid "ADD TO %s"
+msgstr ""
+
+#: src/es2save/editor/add_item.py
+msgid "Search by name, type or ID"
+msgstr ""
+
+#: src/es2save/editor/add_item.py
+msgid "Item"
+msgstr ""
+
+#: src/es2save/editor/add_item.py
+#: src/es2save/editor/item_panel.py
+#: src/es2save/editor/window.py
+msgid "Cancel"
+msgstr ""
+
+#: src/es2save/editor/add_item.py
+msgid "Add"
+msgstr ""
+
+#: src/es2save/editor/add_item.py
+#: src/es2save/editor/item_panel.py
+msgid "Rarity"
+msgstr ""
+
+#: src/es2save/editor/add_item.py
+#: src/es2save/editor/inventory_page.py
+#: src/es2save/editor/item_panel.py
+#: src/es2save/editor/pilot_page.py
+msgid "Level"
+msgstr ""
+
+#: src/es2save/editor/add_item.py
+#: src/es2save/editor/item_panel.py
+msgid "Amount"
+msgstr ""
+
+#: src/es2save/editor/add_item.py
+#, python-format
+msgid "Added %s"
+msgstr ""
+
+#: src/es2save/editor/devices_page.py
+msgid "DEVICES"
+msgstr ""
+
+#: src/es2save/editor/devices_page.py
+msgid "Mastery modes can be chosen in the game."
+msgstr ""
+
+#: src/es2save/editor/devices_page.py
+#, python-format
+msgid "%d (mastered)"
+msgstr ""
+
+#: src/es2save/editor/devices_page.py
+msgid "Upgrade tokens"
+msgstr ""
+
+#: src/es2save/editor/devices_page.py
+#, python-format
+msgid "%(device)s is equipped on the %(ship)s and must stay unlocked"
+msgstr ""
+
+#: src/es2save/editor/document.py
+#, python-format
+msgid "%(file)s is not a main save (it holds %(kind)s)"
+msgstr ""
+
+#: src/es2save/editor/game_files.py
+msgid "There are no item definitions, so no names, ranges or checks."
+msgstr ""
+
+#: src/es2save/editor/game_files.py
+msgid "There are no icons, so the tiles are plain."
+msgstr ""
+
+#: src/es2save/editor/game_files.py
+msgid "The game's files have not been read."
+msgstr ""
+
+#: src/es2save/editor/game_files.py
+msgid "The editor takes the item definitions and the icons it shows from the installed game, and the game is not in any of the usual places."
+msgstr ""
+
+#: src/es2save/editor/game_files.py
+msgid "Where is Everspace 2 installed?"
+msgstr ""
+
+#: src/es2save/editor/game_files.py
+msgid "Continue without"
+msgstr ""
+
+#: src/es2save/editor/game_files.py
+msgid "Choose folder…"
+msgstr ""
+
+#: src/es2save/editor/game_files.py
+#, python-format
+msgid "%s is not an Everspace 2 installation."
+msgstr ""
+
+#: src/es2save/editor/game_files.py
+#: src/es2save/editor/settings.py
+msgid "Choose the folder Everspace 2 is installed in"
+msgstr ""
+
+#: src/es2save/editor/game_files.py
+msgid "Reading the game's files"
+msgstr ""
+
+#: src/es2save/editor/game_files.py
+#, python-format
+msgid "From %s"
+msgstr ""
+
+#: src/es2save/editor/game_files.py
+msgid "Item definitions"
+msgstr ""
+
+#: src/es2save/editor/game_files.py
+msgid "Game files"
+msgstr ""
+
+#: src/es2save/editor/game_files.py
+#, python-format
+msgid "Icon %(done)d of %(total)d"
+msgstr ""
+
+#: src/es2save/editor/game_files.py
+#, python-format
+msgid "Read the game's files into %s"
+msgstr ""
+
+#: src/es2save/editor/game_files.py
+#, python-format
+msgid "The item definitions: %s."
+msgstr ""
+
+#: src/es2save/editor/game_files.py
+#, python-format
+msgid "The icons: %s."
+msgstr ""
+
+#: src/es2save/editor/game_files.py
+msgid "Some of the game's files could not be read"
+msgstr ""
+
+#: src/es2save/editor/inventory_page.py
+#: src/es2save/editor/unlock_pages.py
+msgid "All"
+msgstr ""
+
+#: src/es2save/editor/inventory_page.py
+msgid "Weapons"
+msgstr ""
+
+#: src/es2save/editor/inventory_page.py
+#: src/es2save/unlocks.py
+msgid "Modules"
+msgstr ""
+
+#: src/es2save/editor/inventory_page.py
+#: src/es2save/items.py
+#: src/es2save/unlocks.py
+msgid "Consumables"
+msgstr ""
+
+#: src/es2save/editor/inventory_page.py
+#: src/es2save/editor/unlock_pages.py
+#: src/es2save/editor/view.py
+#: src/es2save/unlocks.py
+msgid "Catalysts"
+msgstr ""
+
+#: src/es2save/editor/inventory_page.py
+#: src/es2save/editor/view.py
+#: src/es2save/perks.py
+#: src/es2save/unlocks.py
+msgid "Other"
+msgstr ""
+
+#: src/es2save/editor/inventory_page.py
+msgid "EQUIPPED"
+msgstr ""
+
+#: src/es2save/editor/inventory_page.py
+msgid "CARGO"
+msgstr ""
+
+#: src/es2save/editor/inventory_page.py
+msgid "Filter by name, type or rarity"
+msgstr ""
+
+#: src/es2save/editor/inventory_page.py
+msgid "Add item…"
+msgstr ""
+
+#: src/es2save/editor/inventory_page.py
+msgid "Every cargo slot is taken"
+msgstr ""
+
+#: src/es2save/editor/inventory_page.py
+msgid "MODEL"
+msgstr ""
+
+#: src/es2save/editor/inventory_page.py
+#, python-format
+msgid "Ship level %s"
+msgstr ""
+
+#: src/es2save/editor/inventory_page.py
+#, python-format
+msgid "Ship model %s"
+msgstr ""
+
+#: src/es2save/editor/inventory_page.py
+msgid "PASSIVES"
+msgstr ""
+
+#: src/es2save/editor/inventory_page.py
+#, python-format
+msgid "%(have)d, where the game gives a ship of this tier %(usual)d"
+msgid_plural "%(have)d, where the game gives a ship of this tier %(usual)d"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/es2save/editor/inventory_page.py
+msgid "Remove this passive"
+msgstr ""
+
+#: src/es2save/editor/inventory_page.py
+msgid "Add passive"
+msgstr ""
+
+#: src/es2save/editor/inventory_page.py
+#, python-format
+msgid "Cargo hold resized from %(before)d to %(after)d slot"
+msgid_plural "Cargo hold resized from %(before)d to %(after)d slots"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/es2save/editor/inventory_page.py
+#, python-format
+msgid "(%(extra)d too many: the ship holds %(capacity)d, and nothing was removed)"
+msgstr ""
+
+#: src/es2save/editor/inventory_page.py
+msgid "Adding items needs game_identifiers.json."
+msgstr ""
+
+#: src/es2save/editor/inventory_page.py
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "%s has no free cargo slot"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid ""
+"Select an item to see and change it.\n"
+"Click an empty slot to add one."
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "%(percent)d%% %(attribute)s"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "Legendary crafting parts: %d"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "Catalyst: %s"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "ITEM"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "%d when full"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "Ammo"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "Rank"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgctxt "grade"
+msgid "None"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "Grade"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "Radiant"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgctxt "prefix"
+msgid "None"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "Set by the prefix catalyst"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "Prefix"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "ATTRIBUTES"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "Max all"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "Fixed attributes (%d)"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "CATALYSTS"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgctxt "catalyst"
+msgid "None"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "Prefix catalyst"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "Remove"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "Install"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "CHAOS SEED"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "Find best"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "Each attribute is multiplied by a factor between 0.8 and 1.2 that the seed decides. \"Find best\" tries every seed for the highest worst-case factor."
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "ACTIONS"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "Move"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "Move to"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "Duplicate"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "Put a copy into a free cargo slot of %s"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "Delete"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "%(template)s  •  seed %(seed)s"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "Remove this stat"
+msgstr ""
+
+#. TRANSLATORS: the lowest and the highest value of an attribute
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "%(low)s – %(high)s"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "fixed"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "Held at its maximum by the item's prefix or a catalyst"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "Add stat"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "An item of the rarity %(rarity)s at rank %(rank)d has %(count)d bonus attribute."
+msgid_plural "An item of the rarity %(rarity)s at rank %(rank)d has %(count)d bonus attributes."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "An item of the rarity %(rarity)s has %(count)d bonus attribute."
+msgid_plural "An item of the rarity %(rarity)s has %(count)d bonus attributes."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/es2save/editor/item_panel.py
+msgid "The evolution catalyst grants an additional attribute."
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "The game removes %d at random when it loads the save."
+msgid_plural "The game removes %d at random when it loads the save."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "The game rolls %d more at random when it loads the save."
+msgid_plural "The game rolls %d more at random when it loads the save."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/es2save/editor/item_panel.py
+msgid "Type a value within the range and press Enter"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "%d%% of range"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "This item has nothing for Chaos to improve."
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "Trying every Chaos seed"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "For %s"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "Chaos seed"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "Seed search failed: %s"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "Seed search cancelled"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "Best seed %(seed)d: every scored attribute gets at least ×%(worst).3f (average ×%(mean).3f)"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "Duplicated into cargo slot %d"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+msgid "Slot emptied"
+msgstr ""
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "Moved to %(inventory)s, cargo slot %(slot)d"
+msgstr ""
+
+#: src/es2save/editor/perks_page.py
+msgid "PERKS"
+msgstr ""
+
+#: src/es2save/editor/perks_page.py
+msgid "PLAYER PERKS"
+msgstr ""
+
+#: src/es2save/editor/perks_page.py
+#, python-format
+msgid "Level %d"
+msgstr ""
+
+#: src/es2save/editor/perks_page.py
+msgid "Not chosen yet."
+msgstr ""
+
+#: src/es2save/editor/perks_page.py
+#, python-format
+msgid "Opens at player level %d."
+msgstr ""
+
+#: src/es2save/editor/perks_page.py
+msgid "COMPANION PERKS"
+msgstr ""
+
+#. TRANSLATORS: after the level of a perk, as in "2 of 3"
+#: src/es2save/editor/perks_page.py
+#, python-format
+msgid "of %d"
+msgstr ""
+
+#. TRANSLATORS: progress towards the next level of a perk, as in "3 of 5 Titanium"
+#: src/es2save/editor/perks_page.py
+#, python-format
+msgid "%(have)d of %(need)d %(thing)s"
+msgstr ""
+
+#: src/es2save/editor/perks_page.py
+#, python-format
+msgid "Towards the next level: %s."
+msgstr ""
+
+#: src/es2save/editor/pilot_page.py
+msgid "Credits"
+msgstr ""
+
+#: src/es2save/editor/pilot_page.py
+msgid "Experience"
+msgstr ""
+
+#: src/es2save/editor/pilot_page.py
+msgid "Saved by game version"
+msgstr ""
+
+#: src/es2save/editor/pilot_page.py
+msgid "Started on version"
+msgstr ""
+
+#: src/es2save/editor/pilot_page.py
+msgid "Location"
+msgstr ""
+
+#: src/es2save/editor/pilot_page.py
+msgid "System"
+msgstr ""
+
+#: src/es2save/editor/pilot_page.py
+msgid "Playing time"
+msgstr ""
+
+#: src/es2save/editor/pilot_page.py
+#, python-format
+msgid "%(hours)d h %(minutes)02d min"
+msgstr ""
+
+#: src/es2save/editor/pilot_page.py
+#: src/es2save/editor/window.py
+msgid "PILOT"
+msgstr ""
+
+#: src/es2save/editor/pilot_page.py
+msgid "Name in the load menu"
+msgstr ""
+
+#: src/es2save/editor/pilot_page.py
+msgid "The information shown in the game's Load menu comes from a separate preview file next to the main save file. The editor will keep the files in sync."
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "Game"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "Saves"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "Appearance"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "Everspace-esque"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "System Theme"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+#: src/es2save/editor/window.py
+msgid "Settings"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "GAME FOLDER"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "Not found"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "Manually selected"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "Autodetected"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "Unable to detect game folder"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "Choose…"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "Detect"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "GAME DATA CACHE"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "The item definitions and the icons are extracted from the game files. After the game has been updated, rebuild the cache to get the latest version."
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "Rebuild cache"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+#, python-format
+msgid "The editor was started with %s instead."
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "CACHE LOCATION"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "Open folder"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "OPENING SAVES"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "Last Used Folder"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "Selected Folder"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "Open Dialog Location"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "Detect Game Saves"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "BACKUPS"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "Back up a save before replacing it"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "Backup copies will be placed in this folder."
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "Default folder"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "Every copy"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+#, python-format
+msgid "The newest %d"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "Number of backups to keep for each save"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "LANGUAGE"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+#, python-format
+msgid "Same as the game (%s)"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "Language"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "Rebuild the cache to read the translations from the game."
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "The editor's own text changes when the editor starts again."
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "COLOURS"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "Theme"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "APPLICATIONS MENU"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "Create a desktop file for the editor, which will add it to most desktops' applications menu. It is required to show a window icon in GNOME Shell."
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "Create desktop file"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "Only the editor started as the es2save-editor command can be added"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "Choose a folder"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "That is not Everspace 2"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+#, python-format
+msgid "%s is not an Everspace 2 installation, nor inside one."
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "Everspace 2 was not found"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "It is not in any of the places Steam and GOG put it."
+msgstr ""
+
+#: src/es2save/editor/settings.py
+msgid "The folder chosen is kept."
+msgstr ""
+
+#: src/es2save/editor/settings.py
+#, python-format
+msgid "Could not open %(folder)s: %(error)s"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+#, python-format
+msgid "Could not add it: %s"
+msgstr ""
+
+#: src/es2save/editor/settings.py
+#, python-format
+msgid "Added as %s."
+msgstr ""
+
+#: src/es2save/editor/settings.py
+#, python-format
+msgid "Added as %s, without an icon: the game's icons have not been read."
+msgstr ""
+
+#: src/es2save/editor/unlock_pages.py
+msgid "Light ship modules"
+msgstr ""
+
+#: src/es2save/editor/unlock_pages.py
+msgid "Medium ship modules"
+msgstr ""
+
+#: src/es2save/editor/unlock_pages.py
+msgid "Heavy ship modules"
+msgstr ""
+
+#. TRANSLATORS: how many of the things in a section are unlocked, as in "3 of 20"
+#: src/es2save/editor/unlock_pages.py
+#, python-format
+msgid "%(on)d of %(all)d"
+msgstr ""
+
+#: src/es2save/editor/unlock_pages.py
+msgid "None"
+msgstr ""
+
+#: src/es2save/editor/unlock_pages.py
+msgid "BLUEPRINTS"
+msgstr ""
+
+#: src/es2save/editor/unlock_pages.py
+msgid "SHIP COLOURS AND DECALS"
+msgstr ""
+
+#: src/es2save/editor/unlock_pages.py
+#, python-format
+msgid "Colours: %s"
+msgstr ""
+
+#: src/es2save/editor/unlock_pages.py
+msgid "Decals"
+msgstr ""
+
+#: src/es2save/editor/unlock_pages.py
+msgid "SHIP MODULES"
+msgstr ""
+
+#. TRANSLATORS: a part of a ship and its name, as in "Body A"
+#: src/es2save/editor/unlock_pages.py
+#, python-format
+msgid "%(part)s %(name)s"
+msgstr ""
+
+#. TRANSLATORS: a ship model and the name of one of its wings
+#: src/es2save/editor/unlock_pages.py
+#, python-format
+msgid "%(model)s: %(wing)s"
+msgstr ""
+
+#: src/es2save/editor/unlock_pages.py
+#, python-format
+msgid "Tier %s"
+msgstr ""
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "Loot quality: %+d%%"
+msgstr ""
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "%s is not an attribute the current game gives this item; it may be replaced when the save is loaded."
+msgstr ""
+
+#: src/es2save/editor/view.py
+msgid "The attributes are stored out of the game's order, which decides the Chaos factors."
+msgstr ""
+
+#. TRANSLATORS: the rarity is the game's name of the rarity, such as Legendary
+#: src/es2save/editor/view.py
+#, python-format
+msgid "The game does not install %(catalyst)s on items of the rarity %(rarity)s."
+msgstr ""
+
+#: src/es2save/editor/view.py
+msgid "The game only installs Flawless on Radiant items with legendary attributes."
+msgstr ""
+
+#: src/es2save/editor/view.py
+msgid "The game does not install Evolution on a weapon that does no damage."
+msgstr ""
+
+#: src/es2save/editor/view.py
+msgid "The game does not install Mining and Evolution on the same item. When it loads the save, it removes bonus attributes from this item at random."
+msgstr ""
+
+#: src/es2save/editor/view.py
+msgid "The game expects at most one catalyst per item, besides Hexaspatial. Attempting to install another catalyst on this item within the game could cause a crash. Use the editor instead."
+msgstr ""
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "The game only makes this item as %s."
+msgstr ""
+
+#. TRANSLATORS: the grade is Prototype, Starforged or Radiant. The rarity is the game's name of the rarity.
+#: src/es2save/editor/view.py
+#, python-format
+msgid "The game never puts %(grade)s on an item of the rarity %(rarity)s."
+msgstr ""
+
+#: src/es2save/editor/view.py
+msgid "A reliquary is Radiant exactly when it has a radiant blessing."
+msgstr ""
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "The %s prefix does not apply to this kind of item."
+msgstr ""
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "The game would give this decoder %(expected)s, not %(actual)s."
+msgstr ""
+
+#: src/es2save/editor/view.py
+msgid "Chaos only works on legendary items."
+msgstr ""
+
+#: src/es2save/editor/view.py
+msgid "no legendary crafting parts"
+msgstr ""
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "%d legendary crafting part"
+msgid_plural "%d legendary crafting parts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "Current Level Bonus: +%.1f"
+msgstr ""
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "Kills: %d"
+msgstr ""
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "Bonus attribute: %s"
+msgstr ""
+
+#: src/es2save/editor/view.py
+msgid "Kinetic DPS"
+msgstr ""
+
+#: src/es2save/editor/view.py
+msgid "Energy DPS"
+msgstr ""
+
+#. TRANSLATORS: a range of rarities, such as "Common to Legendary"
+#: src/es2save/editor/view.py
+#, python-format
+msgid "%(lowest)s to %(highest)s"
+msgstr ""
+
+#: src/es2save/editor/view.py
+msgid "Parts"
+msgstr ""
+
+#: src/es2save/editor/view.py
+msgid "Gathered by dismantling corresponding equipment"
+msgstr ""
+
+#: src/es2save/editor/view.py
+#: src/es2save/items.py
+msgid "Resources"
+msgstr ""
+
+#: src/es2save/editor/view.py
+msgid "Gathered by mining or trading"
+msgstr ""
+
+#: src/es2save/editor/view.py
+#: src/es2save/unlocks.py
+msgid "Components"
+msgstr ""
+
+#: src/es2save/editor/view.py
+msgid "Gathered by crafting or trading"
+msgstr ""
+
+#: src/es2save/editor/view.py
+msgid "Created by crafting"
+msgstr ""
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "%d resource type"
+msgid_plural "%d resource types"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "%d quest item"
+msgid_plural "%d quest items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "%(used)d of %(slots)d cargo slot used"
+msgid_plural "%(used)d of %(slots)d cargo slots used"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/es2save/editor/widgets.py
+msgid "Empty slot: click to add an item"
+msgstr ""
+
+#: src/es2save/editor/window.py
+msgid "Everspace 2 save editor"
+msgstr ""
+
+#: src/es2save/editor/window.py
+msgid "EVERSPACE 2 SAVE EDITOR"
+msgstr ""
+
+#: src/es2save/editor/window.py
+msgid "No save open"
+msgstr ""
+
+#: src/es2save/editor/window.py
+msgid "Open…"
+msgstr ""
+
+#: src/es2save/editor/window.py
+msgid "Save as…"
+msgstr ""
+
+#: src/es2save/editor/window.py
+msgid "Save"
+msgstr ""
+
+#: src/es2save/editor/window.py
+msgid "About"
+msgstr ""
+
+#: src/es2save/editor/window.py
+msgid "Menu"
+msgstr ""
+
+#: src/es2save/editor/window.py
+msgid "unsaved changes"
+msgstr ""
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "Version %s"
+msgstr ""
+
+#: src/es2save/editor/window.py
+msgid "Open a save…"
+msgstr ""
+
+#: src/es2save/editor/window.py
+msgid "Open an Everspace 2 save"
+msgstr ""
+
+#: src/es2save/editor/window.py
+msgid "Everspace 2 saves"
+msgstr ""
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "Loading %s…"
+msgstr ""
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "Could not open %(file)s: %(error)s"
+msgstr ""
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "Opened %s"
+msgstr ""
+
+#: src/es2save/editor/window.py
+msgid "Save as"
+msgstr ""
+
+#. TRANSLATORS: the name that Save as suggests, from the name of the open save
+#: src/es2save/editor/window.py
+#, python-format
+msgid "%s edited"
+msgstr ""
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "Replace %s?"
+msgstr ""
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "A file of that name is already in %s. Saving replaces it."
+msgstr ""
+
+#: src/es2save/editor/window.py
+msgid "Replace"
+msgstr ""
+
+#: src/es2save/editor/window.py
+msgid "Saving…"
+msgstr ""
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "Saving failed: %s"
+msgstr ""
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "Saved %(file)s  (previous version kept as %(backup)s)"
+msgstr ""
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "Saved %s"
+msgstr ""
+
+#: src/es2save/editor/window.py
+msgid "Discard unsaved changes?"
+msgstr ""
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "%s has changes that have not been saved."
+msgstr ""
+
+#: src/es2save/editor/window.py
+msgid "Discard"
+msgstr ""
+
+#: src/es2save/editor/window.py
+msgid "Everspace 2 Save Editor"
+msgstr ""
+
+#: src/es2save/editor/window.py
+msgid "Credits and level"
+msgstr ""
+
+#: src/es2save/editor/window.py
+msgid "Perks"
+msgstr ""
+
+#: src/es2save/editor/window.py
+#: src/es2save/items.py
+msgid "Devices"
+msgstr ""
+
+#: src/es2save/editor/window.py
+msgid "Blueprints"
+msgstr ""
+
+#: src/es2save/editor/window.py
+msgid "Ship colours and decals"
+msgstr ""
+
+#: src/es2save/editor/window.py
+msgid "Ship modules"
+msgstr ""
+
+#: src/es2save/editor/window.py
+msgid "HOME BASE"
+msgstr ""
+
+#: src/es2save/editor/window.py
+msgid "SHIPS"
+msgstr ""
+
+#: src/es2save/items.py
+#: src/es2save/unlocks.py
+msgid "Primary weapons"
+msgstr ""
+
+#: src/es2save/items.py
+#: src/es2save/unlocks.py
+msgid "Secondary weapons"
+msgstr ""
+
+#: src/es2save/items.py
+msgid "Energy core"
+msgstr ""
+
+#: src/es2save/items.py
+msgid "Shield"
+msgstr ""
+
+#: src/es2save/items.py
+msgid "Plating"
+msgstr ""
+
+#: src/es2save/items.py
+msgid "Sensor"
+msgstr ""
+
+#: src/es2save/items.py
+msgid "Booster"
+msgstr ""
+
+#: src/es2save/items.py
+msgid "Cargo unit"
+msgstr ""
+
+#. TRANSLATORS: the ship that the pilot flies now
+#: src/es2save/items.py
+#, python-format
+msgid "%s (current)"
+msgstr ""
+
+#: src/es2save/items.py
+msgid "Storage"
+msgstr ""
+
+#: src/es2save/items.py
+msgid "Quest items"
+msgstr ""
+
+#: src/es2save/perks.py
+msgid "Home base"
+msgstr ""
+
+#: src/es2save/ships.py
+msgid "Front"
+msgstr ""
+
+#: src/es2save/ships.py
+#: src/es2save/unlocks.py
+msgid "Rear"
+msgstr ""
+
+#: src/es2save/ships.py
+#: src/es2save/unlocks.py
+msgid "Cockpit"
+msgstr ""
+
+#: src/es2save/ships.py
+msgid "Wings"
+msgstr ""
+
+#: src/es2save/ships.py
+#, python-format
+msgid "gained the passive %s"
+msgstr ""
+
+#: src/es2save/ships.py
+#, python-format
+msgid "lost the passive %s"
+msgstr ""
+
+#: src/es2save/ships.py
+#, python-format
+msgid "%s moved to the hold"
+msgstr ""
+
+#: src/es2save/ships.py
+#, python-format
+msgid "%d device slot"
+msgid_plural "%d device slots"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/es2save/ships.py
+#, python-format
+msgid "%d cargo slot"
+msgid_plural "%d cargo slots"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/es2save/ships.py
+#, python-format
+msgid "%d more in the hold than the ship holds"
+msgid_plural "%d more in the hold than the ship holds"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/es2save/ships.py
+#, python-format
+msgid "wings of tier %s"
+msgstr ""
+
+#: src/es2save/unlocks.py
+msgid "Hull"
+msgstr ""
+
+#: src/es2save/unlocks.py
+msgid "Lights"
+msgstr ""
+
+#: src/es2save/unlocks.py
+msgid "Cockpit glass"
+msgstr ""
+
+#: src/es2save/unlocks.py
+msgid "Engine trails"
+msgstr ""
+
+#: src/es2save/unlocks.py
+msgid "Body"
+msgstr ""

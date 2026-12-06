@@ -27,6 +27,7 @@ import time
 from typing import Any
 
 from .. import items, savegame
+from ..i18n import _
 from ..savegame import Properties, Save
 
 PREVIEW_SUFFIX = '_PREVIEW_'
@@ -48,7 +49,8 @@ class Document:
         save = savegame.load(path, UNREAD)
         if 'PlayerData' not in save['header'].get('save_game_class', ''):
             raise ValueError(
-                '%s is not a main save (it holds %s)' % (os.path.basename(path), save['header'].get('save_game_class'))
+                _('%(file)s is not a main save (it holds %(kind)s)')
+                % {'file': os.path.basename(path), 'kind': save['header'].get('save_game_class')}
             )
         doc = cls(path, save)
         doc.save_name = read_save_name(path)

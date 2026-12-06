@@ -16,11 +16,13 @@
 """The selected item: its card as the game draws it, and the controls that change it."""
 
 import math
+import re
 import threading
 from collections.abc import Iterable
 from typing import TYPE_CHECKING, Any
 
 from .. import chaos, itemrules, items
+from ..i18n import _, ngettext, pgettext
 from ..items import Item
 from . import view
 from .gtk import GLib, Gtk, Pango
@@ -80,7 +82,7 @@ class ItemPanel:
         clear(self.window.card_box)
         item = self.window.selected_item()
         if item is None:
-            hint = label('Select an item to see and change it.\nClick an empty slot to add one.', 'dim', wrap=True)
+            hint = label(_('Select an item to see and change it.\nClick an empty slot to add one.'), 'dim', wrap=True)
             self.window.card_box.append(hint)
             self.card = None
             return
@@ -135,18 +137,26 @@ class ItemPanel:
             for s in shown:
                 if s.name.startswith('legendary_'):
                     continue  # already part of the effect text
-                stats.append(label(s.text or '%d%% %s' % (round(s.position * 100), s.label), 'stat-line', wrap=True))
+                stats.append(
+                    label(
+                        s.text
+                        or _('%(percent)d%% %(attribute)s')
+                        % {'percent': round(s.position * 100), 'attribute': s.label},
+                        'stat-line',
+                        wrap=True,
+                    )
+                )
             inner.append(stats)
         if card.loot_quality_text:
             tone = 'good' if (card.loot_quality or 0) > 0 else 'bad' if (card.loot_quality or 0) < 0 else ''
             inner.append(label(card.loot_quality_text, ('loot-quality ' + tone).strip()))
         if card.legendary_parts is not None:
-            inner.append(label('Legendary crafting parts: %d' % card.legendary_parts, 'legendary-parts'))
+            inner.append(label(_('Legendary crafting parts: %d') % card.legendary_parts, 'legendary-parts'))
         if card.rank:
             inner.append(label('★ ' + card.rank, 'rank'))
         for c in card.catalysts:
             block = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1)
-            block.append(label('◆ Catalyst: %s' % c.name, 'catalyst rarity-' + c.rarity))
+            block.append(label('◆ ' + _('Catalyst: %s') % c.name, 'catalyst rarity-' + c.rarity))
             if c.description:
                 block.append(label(c.description, 'catalyst-text', wrap=True))
             for line in c.effects:
@@ -187,35 +197,40 @@ class ItemPanel:
         game, card, box = self.window.game, self.shown_card, self.window.edit_box
         tpl = card.template
 
-        box.append(label('ITEM', 'section-title'))
+        box.append(label(_('ITEM'), 'section-title'))
         if card.stackable:
             box.append(
                 self.window.row(
-                    'Amount', self.window.spin(card.amount, 1, 99999999, lambda v: self.set_field('Amount', v))
+                    _('Amount'), self.window.spin(card.amount, 1, 99999999, lambda v: self.set_field('Amount', v))
                 )
             )
         if itemrules.is_device(game, tpl):
             # the game holds every device at the player's level, whatever the save says
-            box.append(self.window.row('Level', label(str(card.level), 'value')))
+            box.append(self.window.row(_('Level'), label(str(card.level), 'value')))
         elif 'ItemLevel' in item and not card.stackable:
             box.append(
-                self.window.row('Level', self.window.spin(card.level, 1, 99, lambda v: self.set_field('ItemLevel', v)))
+                self.window.row(
+                    _('Level'), self.window.spin(card.level, 1, 99, lambda v: self.set_field('ItemLevel', v))
+                )
             )
         if card.max_ammo is not None:
             # a save can hold more ammo than the weapon's capacity. The control keeps that
             # amount until the user changes it.
             top = max(card.max_ammo, card.ammo or 0)
             ammo = self.window.spin(card.ammo or 0, 0, top, lambda v: self.set_field('Ammo', v))
-            ammo.set_tooltip_text('%d when full' % card.max_ammo)
-            box.append(self.window.row('Ammo', ammo))
+            ammo.set_tooltip_text(_('%d when full') % card.max_ammo)
+            box.append(self.window.row(_('Ammo'), ammo))
         if card.equipment or card.rarity != 'None':
             allowed = game.rarities(tpl)
-            box.append(self.window.row('Rarity', self.window.dropdown(allowed, allowed, card.rarity, self.set_rarity)))
+            rarities = self.window.dropdown(
+                allowed, [game.rarity_name(r) for r in allowed], card.rarity, self.set_rarity
+            )
+            box.append(self.window.row(_('Rarity'), rarities))
         if card.rarity == 'Ascendant' and card.equipment:  # only equipment has a rank
             count = items.ascendant_count(item)
             box.append(
                 self.window.row(
-                    'Rank',
+                    _('Rank'),
                     self.window.spin(
                         (count or 0) + 1, 1, items.ASCENDANT_MAX_COUNT + 1, lambda v: self.set_ascendant(v - 1)
                     ),
@@ -223,18 +238,19 @@ class ItemPanel:
             )
         if card.equipment and 'Grade' in item:
             grades = items.grades_for(card.rarity)
-            box.append(self.window.row('Grade', self.window.dropdown(grades, grades, card.grade, self.set_grade)))
+            names = [pgettext('grade', 'None') if g == 'None' else g for g in grades]
+            box.append(self.window.row(_('Grade'), self.window.dropdown(grades, names, card.grade, self.set_grade)))
         if 'Grade' in item and itemrules.radiant_blessings(game, tpl):
-            box.append(self.window.row('Radiant', self.window.switch(card.grade == 'Radiant', self.set_radiant)))
+            box.append(self.window.row(_('Radiant'), self.window.switch(card.grade == 'Radiant', self.set_radiant)))
         if card.equipment:
             affixes = [items.EMPTY] + game.affixes_for(tpl)
-            names = ['None'] + [game.affix_name(a) for a in affixes[1:]]
+            names = [pgettext('prefix', 'None')] + [game.affix_name(a) for a in affixes[1:]]
             prefix = self.window.dropdown(affixes, names, card.affix, self.set_affix)
             if itemrules.catalyst_affix(game, item):
                 # the game takes the prefix from the catalyst, whatever the save says
                 prefix.set_sensitive(False)
-                prefix.set_tooltip_text('Set by the prefix catalyst')
-            box.append(self.window.row('Prefix', prefix))
+                prefix.set_tooltip_text(_('Set by the prefix catalyst'))
+            box.append(self.window.row(_('Prefix'), prefix))
 
     def fill_lower_controls(self, item: Item, box: Gtk.Box) -> None:
         """Fills in the sections below the ITEM section: attributes, catalysts, the chaos seed and the actions."""
@@ -248,11 +264,11 @@ class ItemPanel:
         folded = [s for s in card.stats if s not in editable]
         if editable or folded:
             head = Gtk.Box(spacing=8)
-            title = label('ATTRIBUTES', 'section-title')
+            title = label(_('ATTRIBUTES'), 'section-title')
             title.set_hexpand(True)
             head.append(title)
             if self.maxable(card.stats):
-                best = Gtk.Button(label='Max all')
+                best = Gtk.Button(label=_('Max all'))
                 best.connect('clicked', lambda _b: self.max_all())
                 head.append(best)
             box.append(head)
@@ -272,7 +288,7 @@ class ItemPanel:
                 if add and i == after:
                     box.append(add)
             if folded:
-                expander = Gtk.Expander(label='Fixed attributes (%d)' % len(folded))
+                expander = Gtk.Expander(label=_('Fixed attributes (%d)') % len(folded))
                 inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
                 for s in folded:
                     inner.append(self.stat_row(item, s))
@@ -280,17 +296,17 @@ class ItemPanel:
                 box.append(expander)
 
         if card.equipment and 'Catalysts' in item:
-            box.append(label('CATALYSTS', 'section-title'))
+            box.append(label(_('CATALYSTS'), 'section-title'))
             # one prefix catalyst or none, picked like the prefix; the others are listed and
             # added to, and those that can go on again stay on offer
             prefixes = itemrules.prefix_catalysts(game, item)
             if prefixes:
                 choices = [items.EMPTY] + prefixes
-                names = ['None'] + [game.catalyst_name(c) for c in prefixes]
+                names = [pgettext('catalyst', 'None')] + [game.catalyst_name(c) for c in prefixes]
                 current = itemrules.prefix_catalyst(game, item) or items.EMPTY
                 box.append(
                     self.window.row(
-                        'Prefix catalyst', self.window.dropdown(choices, names, current, self.set_prefix_catalyst)
+                        _('Prefix catalyst'), self.window.dropdown(choices, names, current, self.set_prefix_catalyst)
                     )
                 )
             for c in card.catalysts:
@@ -301,7 +317,7 @@ class ItemPanel:
                 lab = label(c.name, 'catalyst rarity-' + c.rarity)
                 lab.set_hexpand(True)
                 row.append(lab)
-                remove = Gtk.Button(label='Remove')
+                remove = Gtk.Button(label=_('Remove'))
                 remove.add_css_class('danger')
                 remove.connect('clicked', lambda _b, c=cid: self.remove_catalyst(c))
                 row.append(remove)
@@ -318,16 +334,16 @@ class ItemPanel:
                         lambda v: setattr(self, 'new_catalyst', v),
                     )
                 )
-                button = Gtk.Button(label='Install')
+                button = Gtk.Button(label=_('Install'))
                 button.connect('clicked', lambda _b: self.add_catalyst())
                 add.append(button)
                 box.append(add)
 
         if card.chaos:
-            box.append(label('CHAOS SEED', 'section-title'))
+            box.append(label(_('CHAOS SEED'), 'section-title'))
             seed_row = Gtk.Box(spacing=8)
             seed_row.append(self.window.spin(card.seed or 1, -INT_MAX - 1, INT_MAX, self.set_seed))
-            search = Gtk.Button(label='Find best')
+            search = Gtk.Button(label=_('Find best'))
             search.add_css_class('accent')
             search.add_css_class('suggested-action')
             search.connect('clicked', lambda _b: self.search_seed())
@@ -335,15 +351,17 @@ class ItemPanel:
             box.append(seed_row)
             box.append(
                 label(
-                    'Each attribute is multiplied by a factor between 0.8 and 1.2 that the seed '
-                    'decides. "Find best" tries every seed for the highest worst-case factor.',
+                    _(
+                        'Each attribute is multiplied by a factor between 0.8 and 1.2 that the seed '
+                        'decides. "Find best" tries every seed for the highest worst-case factor.'
+                    ),
                     'dim',
                     wrap=True,
                 )
             )
 
         # Moving has a destination, so it gets a line of its own; the other two act on this slot.
-        box.append(label('ACTIONS', 'section-title'))
+        box.append(label(_('ACTIONS'), 'section-title'))
         source = self.window.selected_inventory
         others = [
             inv for inv in self.window.open_doc.inventories if inv.key != self.window.selected_slot[0] and inv.limited
@@ -356,27 +374,33 @@ class ItemPanel:
                     others, [inv.label for inv in others], others[0], lambda v: setattr(self, 'move_target', v)
                 )
             )
-            move = Gtk.Button(label='Move')
+            move = Gtk.Button(label=_('Move'))
             move.connect('clicked', lambda _b: self.move_item())
             line.append(move)
-            box.append(self.window.row('Move to', line))
+            box.append(self.window.row(_('Move to'), line))
         actions = Gtk.Box(spacing=8)
         if source.limited:  # resources and quest items are one stack per kind
-            dup = Gtk.Button(label='Duplicate')
-            dup.set_tooltip_text('Put a copy into a free cargo slot of %s' % source.label)
+            dup = Gtk.Button(label=_('Duplicate'))
+            dup.set_tooltip_text(_('Put a copy into a free cargo slot of %s') % source.label)
             dup.connect('clicked', lambda _b: self.duplicate_item())
             if source.is_full():
                 dup.set_sensitive(False)
-                dup.set_tooltip_text('%s has no free cargo slot' % source.label)
+                dup.set_tooltip_text(_('%s has no free cargo slot') % source.label)
             actions.append(dup)
-        delete = Gtk.Button(label='Delete')
+        delete = Gtk.Button(label=_('Delete'))
         delete.add_css_class('danger')
         delete.set_halign(Gtk.Align.END)
         delete.set_hexpand(True)
         delete.connect('clicked', lambda _b: self.delete_item())
         actions.append(delete)
         box.append(actions)
-        box.append(label('%s  •  seed %s' % (tpl, items.get(item, 'Seed', '?')), 'dim', selectable=True))
+        box.append(
+            label(
+                _('%(template)s  •  seed %(seed)s') % {'template': tpl, 'seed': items.get(item, 'Seed', '?')},
+                'dim',
+                selectable=True,
+            )
+        )
 
     def stat_row(self, item: Item, s: view.Stat) -> Gtk.Box:
         game = self.window.game
@@ -401,7 +425,7 @@ class ItemPanel:
             if removable and not itemrules.radiant_blessings(game, items.template(item)):
                 remove = Gtk.Button(label='×')
                 remove.add_css_class('danger')
-                remove.set_tooltip_text('Remove this stat')
+                remove.set_tooltip_text(_('Remove this stat'))
                 remove.connect('clicked', lambda _b, n=s.name: self.remove_stat(n))
                 top.append(remove)
         else:
@@ -412,7 +436,8 @@ class ItemPanel:
             name.set_tooltip_text(s.label)
             top.append(name)
             if s.low:
-                top.append(label('%s – %s' % (s.low, s.high), 'range'))
+                # TRANSLATORS: the lowest and the highest value of an attribute
+                top.append(label(_('%(low)s – %(high)s') % {'low': s.low, 'high': s.high}, 'range'))
         if s.kind == 'count':
             # set as a number; it goes with its catalyst, so there is nothing to remove it by
             top.append(self.window.spin(s.shown or 0, 0, 1000000, self.set_kills))
@@ -425,7 +450,7 @@ class ItemPanel:
             # nothing to slide: the game gives every item of this kind the same value, and a
             # bonus stat of one value has it whatever its position
             if s.kind == 'fixed':
-                top.append(label('fixed', 'range'))
+                top.append(label(_('fixed'), 'range'))
         else:
             line = Gtk.Box(spacing=8)
             outer.append(line)
@@ -435,7 +460,7 @@ class ItemPanel:
             scale.set_value(max(0.0, min(1.0, s.position)))
             if s.locked:
                 scale.set_sensitive(False)
-                scale.set_tooltip_text("Held at its maximum by the item's prefix or a catalyst")
+                scale.set_tooltip_text(_("Held at its maximum by the item's prefix or a catalyst"))
             scale.connect('value-changed', lambda sc, n=s.name: self.set_position(n, sc.get_value()))
             line.append(scale)
             if not s.locked:
@@ -467,7 +492,7 @@ class ItemPanel:
                 lambda v: setattr(self, 'new_stat', v),
             )
         )
-        button = Gtk.Button(label='Add stat')
+        button = Gtk.Button(label=_('Add stat'))
         button.connect('clicked', lambda _b: self.add_stat())
         add.append(button)
         return add
@@ -483,19 +508,43 @@ class ItemPanel:
         if not limit or not (chosen or spare):
             return None  # the game sets no number, or the pool of the template is empty
         rarity = items.rarity(item)
+        values = {'rarity': game.rarity_name(rarity), 'count': limit, 'rank': items.ASCENDANT_MAX_COUNT + 1}
         if rarity == 'Ascendant' and limit > items.BONUS_STATS[rarity]:
-            rarity += ' item at rank %d' % (items.ASCENDANT_MAX_COUNT + 1)
+            text = ngettext(
+                'An item of the rarity %(rarity)s at rank %(rank)d has %(count)d bonus attribute.',
+                'An item of the rarity %(rarity)s at rank %(rank)d has %(count)d bonus attributes.',
+                limit,
+            )
         else:
-            rarity += ' item'
-        article = 'An' if rarity[0] in 'AEIOU' else 'A'
-        text = '%s %s has %d bonus attributes.' % (article, rarity, limit)
+            text = ngettext(
+                'An item of the rarity %(rarity)s has %(count)d bonus attribute.',
+                'An item of the rarity %(rarity)s has %(count)d bonus attributes.',
+                limit,
+            )
+        parts = [text % values]
         if items.evolution_earned(item):
-            text += ' The evolution catalyst grants an additional attribute.'
+            parts.append(_('The evolution catalyst grants an additional attribute.'))
         if chosen > limit:
-            text += ' The game removes %d at random when it loads the save.' % (chosen - limit)
+            extra = chosen - limit
+            parts.append(
+                ngettext(
+                    'The game removes %d at random when it loads the save.',
+                    'The game removes %d at random when it loads the save.',
+                    extra,
+                )
+                % extra
+            )
         elif chosen < limit and spare:
-            text += ' The game rolls %d more at random when it loads the save.' % min(limit - chosen, spare)
-        return text
+            more = min(limit - chosen, spare)
+            parts.append(
+                ngettext(
+                    'The game rolls %d more at random when it loads the save.',
+                    'The game rolls %d more at random when it loads the save.',
+                    more,
+                )
+                % more
+            )
+        return ' '.join(parts)
 
     def value_entry(self, item: Item, name: str, scale: Gtk.Scale) -> Gtk.Entry:
         """The value beside a slider, in an entry. The user can type a value instead of using the
@@ -503,7 +552,7 @@ class ItemPanel:
         A value outside the range moves the slider to the nearest end."""
         entry = Gtk.Entry(xalign=1.0, width_chars=9, max_width_chars=9)
         entry.add_css_class('value')
-        entry.set_tooltip_text('Type a value within the range and press Enter')
+        entry.set_tooltip_text(_('Type a value within the range and press Enter'))
 
         def commit(*_args: object) -> None:
             # the entry also loses focus when the panel rebuilds the controls for a different
@@ -535,18 +584,18 @@ class ItemPanel:
                 return None
             pos = (value - low) / (high - low)
         else:
-            text = text.strip().removesuffix('of range').strip().removesuffix('%')
-            try:
-                pos = float(text) / 100
-            except ValueError:
+            # the number at the start: the rest is the text that fill_stat_row adds to it
+            number = re.match(r'\s*([-+]?(?:\d+(?:\.\d*)?|\.\d+))', text)
+            if not number:
                 return None
+            pos = float(number.group(1)) / 100
         if math.isnan(pos):
             return None
         return max(0.0, min(1.0, pos))
 
     def fill_stat_row(self, s: view.Stat) -> None:
         value, factor = self.stat_rows[s.name]
-        text = s.value or '%d%% of range' % round(s.position * 100)
+        text = s.value or _('%d%% of range') % round(s.position * 100)
         if isinstance(value, Gtk.Entry):
             value.set_text(text)
         else:
@@ -675,21 +724,21 @@ class ItemPanel:
         item = self.edited_item()
         kinds = chaos.analyse(item, self.window.game.items, attribute_order=self.window.game.attributes).kinds()
         if not any(d for _, _, d in kinds):
-            self.window.set_status('This item has nothing for Chaos to improve.')
+            self.window.set_status(_('This item has nothing for Chaos to improve.'))
             return
         cancel = self.search_cancel = threading.Event()
 
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         margins(box, 20)
-        box.append(label('Trying every Chaos seed', 'section-title'))
-        box.append(label('For %s' % self.shown_card.name, 'dim', wrap=True))
+        box.append(label(_('Trying every Chaos seed'), 'section-title'))
+        box.append(label(_('For %s') % self.shown_card.name, 'dim', wrap=True))
         bar = Gtk.ProgressBar(show_text=True)
         bar.set_size_request(380, -1)
         box.append(bar)
-        stop = Gtk.Button(label='Cancel', halign=Gtk.Align.END)
+        stop = Gtk.Button(label=_('Cancel'), halign=Gtk.Align.END)
         stop.connect('clicked', lambda _b: self.cancel_search())
         box.append(stop)
-        dialog = Gtk.Window(transient_for=self.window, modal=True, title='Chaos seed', resizable=False, child=box)
+        dialog = Gtk.Window(transient_for=self.window, modal=True, title=_('Chaos seed'), resizable=False, child=box)
         dialog.add_css_class('es2')
         close_on_escape(dialog)
         self.window.set_sensitive(False)
@@ -723,15 +772,16 @@ class ItemPanel:
             dialog.destroy()
             self.window.set_sensitive(True)
             if error:
-                self.window.set_status('Seed search failed: %s' % error, error=True)
+                self.window.set_status(_('Seed search failed: %s') % error, error=True)
             elif cancel.is_set() or not result:
-                self.window.set_status('Seed search cancelled')
+                self.window.set_status(_('Seed search cancelled'))
             else:
                 seed, worst, mean = result[0]
                 items.set_catalyst_seed(item, seed)
                 self.changed(rebuild_controls=True)
                 self.window.set_status(
-                    'Best seed %d: every scored attribute gets at least ×%.3f (average ×%.3f)' % (seed, worst, mean)
+                    _('Best seed %(seed)d: every scored attribute gets at least ×%(worst).3f (average ×%(mean).3f)')
+                    % {'seed': seed, 'worst': worst, 'mean': mean}
                 )
             return False
 
@@ -754,27 +804,30 @@ class ItemPanel:
     def duplicate_item(self) -> None:
         inv = self.window.selected_inventory
         if inv.is_full():
-            self.window.set_status('%s has no free cargo slot' % inv.label, error=True)
+            self.window.set_status(_('%s has no free cargo slot') % inv.label, error=True)
             return
         index = inv.add(items.duplicate(self.edited_item()))
         self.reload_page_soon((inv.key, items.CARGO, index))
-        self.window.set_status('Duplicated into cargo slot %d' % (index + 1))
+        self.window.set_status(_('Duplicated into cargo slot %d') % (index + 1))
 
     def delete_item(self) -> None:
         inv = self.window.selected_inventory
         inv.remove(self.window.selected_slot[1], self.window.selected_slot[2])
         note = self.window.inventory_page.fit_hold(inv, self.window.selected_slot[1])
         self.reload_page_soon(None)
-        self.window.set_status('Slot emptied' + ('. ' + note if note else ''))
+        self.window.set_status(_('Slot emptied') + ('. ' + note if note else ''))
 
     def move_item(self) -> None:
         inv = self.window.selected_inventory
         target = self.move_target
         if target.is_full():
-            self.window.set_status('%s has no free cargo slot' % target.label, error=True)
+            self.window.set_status(_('%s has no free cargo slot') % target.label, error=True)
             return
         item = inv.remove(self.window.selected_slot[1], self.window.selected_slot[2])
         index = target.add(item)
         note = self.window.inventory_page.fit_hold(inv, self.window.selected_slot[1])
         self.reload_page_soon(None)
-        self.window.set_status('Moved to %s, cargo slot %d' % (target.label, index + 1) + ('. ' + note if note else ''))
+        self.window.set_status(
+            _('Moved to %(inventory)s, cargo slot %(slot)d') % {'inventory': target.label, 'slot': index + 1}
+            + ('. ' + note if note else '')
+        )

@@ -30,6 +30,7 @@ from collections.abc import Iterable
 
 from . import items
 from .gamedata import GameData
+from .i18n import N_, _
 from .savegame import Properties
 
 COLORS = 'UnlockedShipColors'
@@ -37,10 +38,16 @@ DECALS = 'UnlockedDecals'
 MODULES = 'UnlockedShipModules'
 BLUEPRINTS = 'BlueprintStats'
 
-COLOR_TYPES = [('hull', 'Hull'), ('emissive', 'Lights'), ('window', 'Cockpit glass'), ('trail', 'Engine trails')]
+# the English names: N_() marks them for translation
+COLOR_TYPES = [
+    ('hull', N_('Hull')),
+    ('emissive', N_('Lights')),
+    ('window', N_('Cockpit glass')),
+    ('trail', N_('Engine trails')),
+]
 SHIP_CLASSES = ['Light', 'Medium', 'Heavy']
 # the parts a ship is given a choice of; its base and cockpit interior are fixed
-MODULE_TYPES = [('Body', 'Body'), ('Rear', 'Rear'), ('Cockpit_Exterior', 'Cockpit')]
+MODULE_TYPES = [('Body', N_('Body')), ('Rear', N_('Rear')), ('Cockpit_Exterior', N_('Cockpit'))]
 WINGS = 'Wings'
 # the game's names for the ship models in its tables, and the ones it shows
 SHIP_MODELS = {
@@ -191,21 +198,29 @@ def blueprint_rarities(game: GameData, template: str) -> list[str]:
 def blueprint_sections(game: GameData) -> list[tuple[str, list[str]]]:
     """[(title, [template, ...]), ...]: the blueprints as the crafting menu sorts them."""
     titles = {
-        'cat_weapon': 'Primary weapons',
-        'cat_launcher': 'Secondary weapons',
-        'cat_consumable': 'Consumables',
-        'cat_resource_tec': 'Components',
-        'cat_crafting_catalyst': 'Catalysts',
+        'cat_weapon': _('Primary weapons'),
+        'cat_launcher': _('Secondary weapons'),
+        'cat_consumable': _('Consumables'),
+        'cat_resource_tec': _('Components'),
+        'cat_crafting_catalyst': _('Catalysts'),
     }
+    modules = _('Modules')
     sections: dict[str, list[str]] = {
         title: []
-        for title in ['Primary weapons', 'Secondary weapons', 'Modules', 'Consumables', 'Components', 'Catalysts']
+        for title in [
+            titles['cat_weapon'],
+            titles['cat_launcher'],
+            modules,
+            titles['cat_consumable'],
+            titles['cat_resource_tec'],
+            titles['cat_crafting_catalyst'],
+        ]
     }
     for template in blueprint_items(game):
         info = game.item(template)
         title = titles.get(info.get('main_category', '')) or titles.get(info.get('sub_category', ''))
         if not title:
-            title = 'Modules' if game.is_equipment(template) else game.category_name(template) or 'Other'
+            title = modules if game.is_equipment(template) else game.category_name(template) or _('Other')
         sections.setdefault(title, []).append(template)
     return [(title, members) for title, members in sections.items() if members]
 

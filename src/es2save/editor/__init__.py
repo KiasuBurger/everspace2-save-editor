@@ -25,11 +25,12 @@ import sys
 from collections.abc import Sequence
 
 from .. import __version__
+from ..i18n import N_
 from .icons import find_icons
 
 APP_ID = 'de.rockfishgames.es2save.editor'
 COPYRIGHT = 'Copyright © 2026 KiasuBurger'
-LICENCE = 'Free software under the GNU General Public License, version 3 or later.'
+LICENCE = N_('Free software under the GNU General Public License, version 3 or later.')
 # the game's inventory menu icon, below the directory of extracted icons
 APP_ICON = os.path.join('Icons', 'Menu', 'icon_menu_inventory_active_60x60_2x.png')
 # whether the desktop lists its applications from .desktop files: Windows and macOS do not
@@ -118,6 +119,11 @@ def main(argv: Sequence[str] | None = None) -> int:
                 file=sys.stderr,
             )
         return 0
+    from .. import i18n
+    from .config import language
+
+    # before the editor's modules make any text
+    i18n.set_language(language())
     try:
         from .application import EditorApp
     except (ImportError, ValueError) as e:

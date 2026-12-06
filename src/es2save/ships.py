@@ -32,17 +32,18 @@ import random
 
 from . import itemrules, items, perks, unlocks
 from .gamedata import GameData
+from .i18n import N_, _, ngettext
 from .items import Inventory, Item
 from .savegame import Properties
 
 MAX_LEVEL = 7
 # the kinds of part in a ShipModules list that can be changed, as (EShipModule, the kind of
-# row in DT_ShipModules_<class>_EA, what the customisation menu calls it)
+# row in DT_ShipModules_<class>_EA, what the customisation menu calls it in English)
 PARTS = [
-    ('Body', 'Body', 'Front'),
-    ('Rear', 'Rear', 'Rear'),
-    ('Cockpit', 'Cockpit_Exterior', 'Cockpit'),
-    ('Wings', unlocks.WINGS, 'Wings'),
+    ('Body', 'Body', N_('Front')),
+    ('Rear', 'Rear', N_('Rear')),
+    ('Cockpit', 'Cockpit_Exterior', N_('Cockpit')),
+    ('Wings', unlocks.WINGS, N_('Wings')),
 ]
 WINGS = 'Wings'
 EXTENSION = 'Extension'
@@ -207,31 +208,35 @@ def set_level(game: GameData, ship: Properties, inventory: Inventory, new: int) 
     items.put(item, 'ItemLevel', new)
     notes = []
     change = perks.passive_count(item) - before
-    for _ in range(change):
+    for _gained in range(change):
         spare = itemrules.addable_stats(game, item)
         if spare:
             passive = random.choice(spare)
             items.add_attribute(item, passive, 0.5, list(game.attributes))
-            notes.append('gained the passive %s' % game.attribute_name(passive))
-    for _ in range(-change):
+            notes.append(_('gained the passive %s') % game.attribute_name(passive))
+    for _lost in range(-change):
         have = perks.passives(game, item)
         if have:
             items.remove_attribute(item, have[-1])
-            notes.append('lost the passive %s' % game.attribute_name(have[-1]))
+            notes.append(_('lost the passive %s') % game.attribute_name(have[-1]))
     cls = ship_class(game, ship)
     if cls:
         notes += _fit_wings(game, ship, cls, tier(new))
     before_devices = len(inventory.slots.get(items.DEVICES, []))
     for moved in inventory.fit_devices(game):
-        notes.append('%s moved to the hold' % game.name(items.template(moved)))
+        notes.append(_('%s moved to the hold') % game.name(items.template(moved)))
     after_devices = len(inventory.slots.get(items.DEVICES, []))
     if after_devices != before_devices:
-        notes.append('%d device slots' % after_devices)
+        notes.append(ngettext('%d device slot', '%d device slots', after_devices) % after_devices)
     capacity = inventory.cargo_capacity(game)
     if inventory.fit_cargo(game):
-        notes.append('%d cargo slots' % len(inventory.cargo))
+        notes.append(ngettext('%d cargo slot', '%d cargo slots', len(inventory.cargo)) % len(inventory.cargo))
     if capacity is not None and len(inventory.cargo) > capacity:
-        notes.append('%d more in the hold than the ship holds' % (len(inventory.cargo) - capacity))
+        extra = len(inventory.cargo) - capacity
+        notes.append(
+            ngettext('%d more in the hold than the ship holds', '%d more in the hold than the ship holds', extra)
+            % extra
+        )
     return notes
 
 
@@ -249,4 +254,4 @@ def _fit_wings(game: GameData, ship: Properties, cls: str, new: int) -> list[str
         if fitting:
             _put(lst, EXTENSION, fitting)
     after = wing_tier(ship)
-    return ['wings of tier %s' % unlocks.TIERS[after - 1]] if after and after != before else []
+    return [_('wings of tier %s') % unlocks.TIERS[after - 1]] if after and after != before else []

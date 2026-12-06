@@ -17,6 +17,7 @@
 
 from typing import TYPE_CHECKING
 
+from ..i18n import N_, _
 from .gtk import Gtk
 from .widgets import INT_MAX, label
 
@@ -25,20 +26,20 @@ if TYPE_CHECKING:
 
 
 PILOT_FIELDS = [  # (property, label, editable)
-    ('credits', 'Credits', True),
-    ('PlayerLevel', 'Level', True),
-    ('XP', 'Experience', True),
-    ('SaveGameVersion', 'Saved by game version', False),
-    ('GameVersionOfStart', 'Started on version', False),
-    ('CurrentLocation', 'Location', False),
-    ('CurrentSystem', 'System', False),
-    ('PlayingTimeSecondsDouble', 'Playing time', False),
+    ('credits', N_('Credits'), True),
+    ('PlayerLevel', N_('Level'), True),
+    ('XP', N_('Experience'), True),
+    ('SaveGameVersion', N_('Saved by game version'), False),
+    ('GameVersionOfStart', N_('Started on version'), False),
+    ('CurrentLocation', N_('Location'), False),
+    ('CurrentSystem', N_('System'), False),
+    ('PlayingTimeSecondsDouble', N_('Playing time'), False),
 ]
 
 
 def _duration(seconds: float) -> str:
     seconds = int(seconds)
-    return '%d h %02d min' % (seconds // 3600, seconds % 3600 // 60)
+    return _('%(hours)d h %(minutes)02d min') % {'hours': seconds // 3600, 'minutes': seconds % 3600 // 60}
 
 
 class PilotPage:
@@ -46,13 +47,13 @@ class PilotPage:
         self.window = window
 
     def show(self) -> None:
-        self.window.start_page('pilot', 'PILOT')
+        self.window.start_page('pilot', _('PILOT'))
         grid = Gtk.Grid(column_spacing=16, row_spacing=8)
         grid.add_css_class('pilot-grid')
         row = 0
         with self.window.filling():
             if self.window.open_doc.save_name is not None:
-                grid.attach(label('Name in the load menu', 'key'), 0, row, 1, 1)
+                grid.attach(label(_('Name in the load menu'), 'key'), 0, row, 1, 1)
                 entry = Gtk.Entry(text=self.window.open_doc.save_name, max_length=100)
                 entry.set_size_request(220, -1)
                 entry.connect('changed', lambda e: self.set_save_name(e.get_text()))
@@ -62,7 +63,7 @@ class PilotPage:
                 if key not in self.window.open_doc.properties:
                     continue
                 value = self.window.open_doc.scalar(key)
-                grid.attach(label(title, 'key'), 0, row, 1, 1)
+                grid.attach(label(_(title), 'key'), 0, row, 1, 1)
                 if editable and isinstance(value, bool) is False and isinstance(value, (int, float)):
                     is_float = isinstance(value, float)
                     widget = self.window.spin(
@@ -83,8 +84,10 @@ class PilotPage:
         self.window.page.append(grid)
         self.window.page.append(
             label(
-                "The information shown in the game's Load menu comes from a separate preview "
-                'file next to the main save file. The editor will keep the files in sync.',
+                _(
+                    "The information shown in the game's Load menu comes from a separate preview "
+                    'file next to the main save file. The editor will keep the files in sync.'
+                ),
                 'dim',
                 wrap=True,
             )

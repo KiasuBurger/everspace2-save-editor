@@ -19,11 +19,20 @@ from collections.abc import Callable, Iterable, Sequence
 from typing import TYPE_CHECKING, Any
 
 from .. import items, unlocks
+from ..i18n import N_, _
 from .gtk import Gdk, Gtk
 from .widgets import label, picture, swatch
 
 if TYPE_CHECKING:
     from .window import EditorWindow
+
+
+# the headings of the ship classes' modules
+CLASS_TITLES = {
+    'Light': N_('Light ship modules'),
+    'Medium': N_('Medium ship modules'),
+    'Heavy': N_('Heavy ship modules'),
+}
 
 
 class UnlockPages:
@@ -61,7 +70,8 @@ class UnlockPages:
         count = label('', 'dim')
 
         def recount(*_args: object) -> None:
-            count.set_label('%d of %d' % (sum(c.get_active() for c in chips), len(chips)))
+            # TRANSLATORS: how many of the things in a section are unlocked, as in "3 of 20"
+            count.set_label(_('%(on)d of %(all)d') % {'on': sum(c.get_active() for c in chips), 'all': len(chips)})
 
         def set_all(on: bool) -> None:
             for c in chips:
@@ -70,7 +80,7 @@ class UnlockPages:
         head = Gtk.Box(spacing=10)
         head.append(label(title.upper(), css))
         head.append(count)
-        for text, on in (('All', True), ('None', False)):
+        for text, on in ((_('All'), True), (_('None'), False)):
             button = Gtk.Button(label=text)
             button.add_css_class('flat')
             button.connect('clicked', lambda _b, on=on: set_all(on))
@@ -105,7 +115,7 @@ class UnlockPages:
         self.window.mark_dirty()
 
     def show_blueprints(self) -> None:
-        self.window.start_page('blueprints', 'BLUEPRINTS')
+        self.window.start_page('blueprints', _('BLUEPRINTS'))
         game, props = self.window.game, self.window.open_doc.properties
         for title, members in unlocks.blueprint_sections(game):
             rows, singles, chips = [], [], []
@@ -113,7 +123,7 @@ class UnlockPages:
                 have = unlocks.unlocked_rarities(props, template)
                 offered = unlocks.blueprint_rarities(game, template)
                 rarities = offered + [r for r in items.RARITIES if r in have and r not in offered]
-                name = game.catalyst_name(template) if title == 'Catalysts' else game.name(template)
+                name = game.catalyst_name(template) if title == _('Catalysts') else game.name(template)
                 made = [
                     self.chip(
                         name if len(rarities) == 1 else game.rarity_name(rarity),
@@ -146,7 +156,7 @@ class UnlockPages:
                 self.flow(singles)
 
     def show_colours(self) -> None:
-        self.window.start_page('colours', 'SHIP COLOURS AND DECALS')
+        self.window.start_page('colours', _('SHIP COLOURS AND DECALS'))
         game, props = self.window.game, self.window.open_doc.properties
         if unlocks.COLORS in props:
             have = set(unlocks.names(props, unlocks.COLORS))
@@ -160,7 +170,7 @@ class UnlockPages:
                     )
                     for c in unlocks.colors(game, kind)
                 ]
-                self.unlock_section('Colours: ' + title, chips)
+                self.unlock_section(_('Colours: %s') % _(title), chips)
                 self.flow(chips)
         if unlocks.DECALS in props:
             have = set(unlocks.names(props, unlocks.DECALS))
@@ -174,11 +184,11 @@ class UnlockPages:
                 )
                 for d in unlocks.decals(game)
             ]
-            self.unlock_section('Decals', chips)
+            self.unlock_section(_('Decals'), chips)
             self.flow(chips)
 
     def show_modules(self) -> None:
-        self.window.start_page('modules', 'SHIP MODULES')
+        self.window.start_page('modules', _('SHIP MODULES'))
         game, props = self.window.game, self.window.open_doc.properties
         if unlocks.MODULES in props:
             for ship_class in unlocks.SHIP_CLASSES:
@@ -188,7 +198,9 @@ class UnlockPages:
                     groups.append(
                         [
                             self.chip(
-                                '%s %s' % (title, unlocks.module_name(game, ship_class, module)),
+                                # TRANSLATORS: a part of a ship and its name, as in "Body A"
+                                _('%(part)s %(name)s')
+                                % {'part': _(title), 'name': unlocks.module_name(game, ship_class, module)},
                                 module in have,
                                 lambda on, c=ship_class, m=module: self.unlock(unlocks.set_module, c, m, on),
                                 tooltip=module,
@@ -200,10 +212,12 @@ class UnlockPages:
                     for wing in wings:
                         rows.append(
                             (
-                                '%s: %s' % (model, unlocks.module_name(game, ship_class, wing)),
+                                # TRANSLATORS: a ship model and the name of one of its wings
+                                _('%(model)s: %(wing)s')
+                                % {'model': model, 'wing': unlocks.module_name(game, ship_class, wing)},
                                 [
                                     self.chip(
-                                        'Tier ' + tier,
+                                        _('Tier %s') % tier,
                                         extension in have,
                                         lambda on, c=ship_class, w=wing, e=extension: self.unlock(
                                             unlocks.set_wing, self.window.game, c, w, e, on
@@ -215,7 +229,7 @@ class UnlockPages:
                             )
                         )
                 self.unlock_section(
-                    '%s ship modules' % ship_class,
+                    _(CLASS_TITLES[ship_class]) if ship_class in CLASS_TITLES else ship_class,
                     [c for made in groups for c in made] + [c for _name, made in rows for c in made],
                 )
                 for made in groups:

@@ -41,7 +41,8 @@ installed, but why would you do that?
 
 The editor shows the names and descriptions of items, catalysts, attributes and ship parts in the language that
 the game uses. You can choose another of the game's languages in the Settings. The editor's own
-labels and buttons stay in English.
+labels and buttons use the same language if the editor has a translation for it, and English
+otherwise. A change of language changes the editor's own text when the editor starts again.
 
 ## Installation
 

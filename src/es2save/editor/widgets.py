@@ -21,6 +21,7 @@ from typing import TYPE_CHECKING
 
 from .. import itemrules, items
 from ..gamedata import GameData
+from ..i18n import _
 from ..items import Inventory, Item
 from . import APP_ICON, view
 from .gtk import Gdk, GLib, Gtk, Pango
@@ -194,7 +195,7 @@ class Tile(Gtk.Button):
         if items.is_empty(item):
             self.add_css_class('empty')
             self.set_child(None)
-            self.set_tooltip_text('Empty slot: click to add an item')
+            self.set_tooltip_text(_('Empty slot: click to add an item'))
             return
         tpl = items.template(item)
         self.add_css_class('rarity-' + items.rarity(item))
@@ -235,5 +236,10 @@ class Tile(Gtk.Button):
         overlay.add_overlay(marks)
         self.set_child(overlay)
         self.set_tooltip_text(
-            '%s\n%s%s' % (view.display_name(game, item), items.rarity(item), ', ' + items.grade(item) if grade else '')
+            '%s\n%s%s'
+            % (
+                view.display_name(game, item),
+                game.rarity_name(items.rarity(item)),
+                ', ' + items.grade(item) if grade else '',
+            )
         )
