@@ -1,0 +1,2578 @@
+# The texts of the es2save editor, in Traditional Chinese.
+msgid ""
+msgstr ""
+"Project-Id-Version: es2save\n"
+"Language: zh-Hant\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. TRANSLATORS: the item card says "ARC-9000 damage increases by {0} every second after being fired."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "ARC-9000 Damage Increase"
+msgstr "ARC-9000 傷害提高"
+
+#. TRANSLATORS: the item card says "When ARC-9000 is manually detonated, gain {0} increased ARC-9000 shockwave damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "ARC-9000 Damage Increase Shockwave"
+msgstr "ARC-9000 衝擊波傷害提高"
+
+#. TRANSLATORS: the item card says "Take {0} reduced damage from ARC-9000 explosion."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "ARC-9000 Protection"
+msgstr "ARC-9000 防護"
+
+#. TRANSLATORS: the item card says "Activating ARC-9000 fully restores secondary weapon energy."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "ARC-9000 Use Restores Secondary"
+msgstr "使用 ARC-9000 恢復次要武器"
+
+#. TRANSLATORS: the item card says "+{0} armor damage reduction."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "All Modules Armor Damage Reduction"
+msgstr "護甲受到的傷害降低"
+
+#. TRANSLATORS: the item card says "+{0} hull damage reduction."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "All Modules Hull Damage Reduction"
+msgstr "船體受到的傷害降低"
+
+#. TRANSLATORS: the item card says "+{0} shield damage reduction."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "All Modules Shield Damage Reduction"
+msgstr "防護罩受到的傷害降低"
+
+#. TRANSLATORS: the item card says "Annihilator Virus deals {0} increased damage per infected target."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Annihilator Virus Damage Increase"
+msgstr "殲滅者病毒傷害提高"
+
+#. TRANSLATORS: the item card says "{0} increased damage against armor."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Anti Armor"
+msgstr "反護甲"
+
+#. TRANSLATORS: the item card says "Enemy missiles only deal half of their energy damage to the shield."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Anti Missile Shield"
+msgstr "反飛彈防護罩"
+
+#. TRANSLATORS: the item card says "{0} of energy damage bypasses the armor."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Armor Piercing"
+msgstr "護甲穿透"
+
+#. TRANSLATORS: the item card says "After 10s of not being hit, gain {0} armor recovery every second, up to half total armor."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Armor Recovery while not hit"
+msgstr "未被擊中時恢復護甲"
+
+#. TRANSLATORS: the item card says "{0} of armor regeneration on kill also applies to hull."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Armor Regeneration on kill also restores hull"
+msgstr "擊殺時的護甲再生也恢復船體"
+
+#. TRANSLATORS: the item card says "Activating Quantum Tether instantly repairs {0} of armor."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Armor Repair"
+msgstr "護甲修復"
+
+#. TRANSLATORS: the item card says "{0} increased armor repair per kill."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Armor Repair Increase"
+msgstr "護甲修復提高"
+
+#. TRANSLATORS: the item card says "Killing an enemy temporarily increases this weapon's damage by {0} up to 25% for 8 seconds."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Bonus Damage On Kill"
+msgstr "擊殺時額外傷害"
+
+#. TRANSLATORS: the item card says "Deals {0} bonus damage against Ancients and Ancient-controlled units."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Bonus Damage vs Ancients"
+msgstr "對遠古者額外傷害"
+
+#. TRANSLATORS: the item card says "Deals {0} bonus damage against Capital Ships."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Bonus Damage vs Capital Ships"
+msgstr "對主力艦額外傷害"
+
+#. TRANSLATORS: the item card says "Deals {0} bonus damage against G&B."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Bonus Damage vs G&B"
+msgstr "對 G&B 額外傷害"
+
+#. TRANSLATORS: the item card says "Deals {0} bonus damage against Okkar."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Bonus Damage vs Okkar"
+msgstr "對奧卡人額外傷害"
+
+#. TRANSLATORS: the item card says "Deals {0} bonus damage against Outlaws."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Bonus Damage vs Outlaws"
+msgstr "對亡命之徒額外傷害"
+
+#. TRANSLATORS: the item card says "Deals {0} bonus damage against Turrets."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Bonus Damage vs Turrets"
+msgstr "對砲塔額外傷害"
+
+#. TRANSLATORS: the item card says "The last shot before running out of energy deals {0} more damage, can only occur once every 5 seconds."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Bonus damage on last shot"
+msgstr "最後一發額外傷害"
+
+#. TRANSLATORS: the item card says "{0} increased boost energy regeneration during Shadow Strike."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Boost Energy Regeneration"
+msgstr "加速能量再生"
+
+#. TRANSLATORS: the item card says "When entering a location, gain {0} increased boost and fire rate for 60s."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Buff on enter location"
+msgstr "進入地點時獲得增益"
+
+#. TRANSLATORS: the item card says "Consumables have a {0} chance not to be spent upon use."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Chance not spend consumable"
+msgstr "不消耗消耗品的機率"
+
+#. TRANSLATORS: the item card says "{0} chance for each hit to deal its damage as area damage in a 200m radius."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Chance to deal AOE damage on-hit"
+msgstr "命中時造成範圍傷害的機率"
+
+#. TRANSLATORS: the item card says "Hull damage has a {0} chance to be ignored."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Chance to ignore hull damage"
+msgstr "無視船體傷害的機率"
+
+#. TRANSLATORS: the item card says "Devices have a {0} chance to instantly reset their cooldown when used."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Chrono Battery Effect"
+msgstr "時間電池效果"
+
+#. TRANSLATORS: the item card says "Become cloaked for {0} after shield is depleted."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Cloak After Shield Down"
+msgstr "防護罩耗盡後隱形"
+
+#. TRANSLATORS: the item card says "{0} increased cloaking duration."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Cloak Duration"
+msgstr "隱形持續時間"
+
+#. TRANSLATORS: the item card says "{0} Collision Damage"
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Collision Damage"
+msgstr "碰撞傷害"
+
+#. TRANSLATORS: the item card says "Convert mines instead of triggering them when flying close without boosting."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Convert Mines"
+msgstr "轉化浮雷"
+
+#. TRANSLATORS: the item card says "{0} chance with each hit to deal corrosion damage for 3 seconds."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Corrosion"
+msgstr "腐蝕"
+
+#. TRANSLATORS: the item card says "Non-critical hits increase the chance of a critical hit by {0} until a critical hit is made."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Critical Hit Chain"
+msgstr "暴擊連鎖"
+
+#. TRANSLATORS: the item card says "Critical hits have a {0} chance to recharge Weapon Overdrive by 1%."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Crits increase ULT"
+msgstr "暴擊充能大絕"
+
+#. TRANSLATORS: the item card says "Can activate cruise drive with enemies nearby."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Cruise Drive Override"
+msgstr "強制巡航驅動"
+
+#. TRANSLATORS: the item card says "{0} increased primary weapon damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Damage Increase"
+msgstr "傷害提高"
+
+#. TRANSLATORS: the item card says "{0} damage reduction while boost energy is at 100%."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Damage Reduction on full boost energy"
+msgstr "加速能量滿時傷害降低"
+
+#. TRANSLATORS: the item card says "{0} chance for each shot to increase all damage dealt to the target's hull by 100% for 5s."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Destabilizer"
+msgstr "失穩器"
+
+#. TRANSLATORS: the item card says "{0} reduced enemy detection range."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Detection Range"
+msgstr "偵測範圍"
+
+#. TRANSLATORS: the item card says "Using a device restores {0} shields."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Device Powers Shield"
+msgstr "裝置為防護罩充能"
+
+#. TRANSLATORS: the item card says "{0} increased device activation range."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Device Range Passive"
+msgstr "裝置範圍"
+
+#. TRANSLATORS: the item card says "Using a device restores {0} boost energy."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Device restores boost"
+msgstr "裝置恢復加速"
+
+#. TRANSLATORS: the item card says "Enemy support drones within {0} range have passive abilities disrupted and disabled."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Disable Passive from Enemy drones"
+msgstr "停用敵方無人機的被動"
+
+#. TRANSLATORS: the item card says "When a drone is destroyed, gain {0} increased weapon damage for 6s."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Drone Death Damage Bonus"
+msgstr "無人機損毀時額外傷害"
+
+#. TRANSLATORS: the item card says "Drones are immune to all debuff conditions."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Drone Debuff Immunity"
+msgstr "無人機免疫減益"
+
+#. TRANSLATORS: the item card says "Drones violently explode on death, damaging and slowing nearby enemies."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Drone Explosion"
+msgstr "無人機爆炸"
+
+#. TRANSLATORS: the item card says "Drones regenerate {0} hull per second."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Drone Regeneration"
+msgstr "無人機再生"
+
+#. TRANSLATORS: the item card says "When a drone is destroyed, the drone has a {0} chance to be reconstructed instantly."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Drone instant revive chance"
+msgstr "無人機立即復活的機率"
+
+#. TRANSLATORS: the item card says "When colliding with an enemy, the enemy becomes EMP'd for {0}."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "EMP on collision"
+msgstr "碰撞時 EMP"
+
+#. TRANSLATORS: the item card says "{0} Output at stop"
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Energy Core Stand Still Recharge Bonus"
+msgstr "靜止時充能加成"
+
+#. TRANSLATORS: the item card says "{0} increased energy recharge rate for each enemy within 500m."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Energy Recharge Increase for Enemy in Range"
+msgstr "每個附近敵人提高能量充能"
+
+#. TRANSLATORS: the item card says "{0} experience per kill."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Experience per kill"
+msgstr "每次擊殺的經驗值"
+
+#. TRANSLATORS: the item card says "{0} reduced damage from enemy explosives."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Explosive Damage Reduction"
+msgstr "爆炸傷害降低"
+
+#. TRANSLATORS: the item card says "On primary weapon critical hit: {0} chance to fire a free missile at the locked target. 1.5s cooldown. 60% reduced damage / effect."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Fire Missile Critical"
+msgstr "暴擊時發射飛彈"
+
+#. TRANSLATORS: the item card says "Damage is increased by {0} every second fire is held up to a maximum of 100%."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Full Auto"
+msgstr "全自動"
+
+#. TRANSLATORS: the item card says "While shields are fully charged, gain {0} reduced boost energy and weapon energy consumption."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Full Charged Shields less consumption"
+msgstr "防護罩滿時消耗降低"
+
+#. TRANSLATORS: the item card says "Weapon damage increases by {0} when standing still."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Full Stop"
+msgstr "完全停止"
+
+#. TRANSLATORS: the item card says "Fully charged shots destabilize the target for {0}."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Fully charged shots destabilize target"
+msgstr "滿蓄力射擊使目標失穩"
+
+#. TRANSLATORS: the item card says "Within 200m range, primary weapons gain {0} shield and armor piercing."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Gain Piercing at range"
+msgstr "近距離獲得穿透"
+
+#. TRANSLATORS: the item card says "Can grab and throw drones."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Grab Drones"
+msgstr "抓取無人機"
+
+#. TRANSLATORS: the item card says "{0} increased boost speed."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Gunship Boost Bonus"
+msgstr "加速加成"
+
+#. TRANSLATORS: the item card says "When using a consumable, restore {0} armor."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Gunship Consumable gains Armor"
+msgstr "消耗品恢復護甲"
+
+#. TRANSLATORS: the item card says "{0} bonus damage against drones."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Gunship Drone Damage"
+msgstr "對無人機傷害"
+
+#. TRANSLATORS: the item card says "Repair 30% of the kinetic damage dealt as hull hitpoints with each hit."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Heal on Hit"
+msgstr "命中時修復"
+
+#. TRANSLATORS: the item card says "{0} chance to regenerate 20% of hull hitpoints with each kill."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Heal on Kill"
+msgstr "擊殺時修復"
+
+#. TRANSLATORS: the item card says "Primary weapon hits refund {0} of their energy cost."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Hit Refund"
+msgstr "命中時返還能量"
+
+#. TRANSLATORS: the item card says "{0} reduced damage from enemy drones."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Hostile Drone Damage"
+msgstr "敵方無人機傷害"
+
+#. TRANSLATORS: the item card says "{0} increased cruise mode speed."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increase Cruise Mode Speed"
+msgstr "巡航模式速度"
+
+#. TRANSLATORS: the item card says "{0} increased lateral boost speed."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increase Lateral Boost Speed"
+msgstr "側向加速速度"
+
+#. TRANSLATORS: the item card says "{0} increased armor hitpoints."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Armor Hitpoints"
+msgstr "護甲耐久提高"
+
+#. TRANSLATORS: the item card says "{0} increased armor repair."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Armor Repair"
+msgstr "護甲修復提高"
+
+#. TRANSLATORS: the item card says "{0} increased boost speed while depleted."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Boost Speed while Shield depleted"
+msgstr "防護罩耗盡時加速速度提高"
+
+#. TRANSLATORS: the item card says "{0} increased corrosion damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Corrosion Damage"
+msgstr "腐蝕傷害提高"
+
+#. TRANSLATORS: the item card says "While firing primary weapons, gain {0} increased critical hit damage every second, to a maximum of 20%."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Crit Damage while"
+msgstr "射擊時暴擊傷害提高"
+
+#. TRANSLATORS: the item card says "{0} critical hit chance."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Critical Hit Chance Direct"
+msgstr "暴擊機率提高"
+
+#. TRANSLATORS: the item card says "{0} increased critical hit damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Critical Hit Damage"
+msgstr "暴擊傷害提高"
+
+#. TRANSLATORS: the item card says "{0} increased damage while cloaked."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Damage cloaked"
+msgstr "隱形時傷害提高"
+
+#. TRANSLATORS: the item card says "{0} increased destabilized damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Destabilized Damage"
+msgstr "失穩傷害提高"
+
+#. TRANSLATORS: the item card says "{0} increased device damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Device Damage"
+msgstr "裝置傷害提高"
+
+#. TRANSLATORS: the item card says "{0} increased device range."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Device Range"
+msgstr "裝置範圍提高"
+
+#. TRANSLATORS: the item card says "{0} increased EMP duration."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased EMP Duration"
+msgstr "EMP 持續時間延長"
+
+#. TRANSLATORS: the item card says "{0} increased EMP duration."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased EMP duration"
+msgstr "EMP 持續時間延長"
+
+#. TRANSLATORS: the item card says "{0} increased energy damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Energy Damage"
+msgstr "能量傷害提高"
+
+#. TRANSLATORS: the item card says "{0} increased hull hitpoints."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Hull Hitpoints"
+msgstr "船體耐久提高"
+
+#. TRANSLATORS: the item card says "{0} increased hull repair."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Hull Repair"
+msgstr "船體修復提高"
+
+#. TRANSLATORS: the item card says "{0} increased hull hitpoints for Bomber."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Hull for Bomber"
+msgstr "轟炸機船體提高"
+
+#. TRANSLATORS: the item card says "{0} increased hull hitpoints for Gunship."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Hull for Gunship"
+msgstr "砲艇船體提高"
+
+#. TRANSLATORS: the item card says "{0} increased hull hitpoints for Interceptor."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Hull for Interceptor"
+msgstr "攔截機船體提高"
+
+#. TRANSLATORS: the item card says "{0} increased hull hitpoints for Scout."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Hull for Scout"
+msgstr "偵察機船體提高"
+
+#. TRANSLATORS: the item card says "{0} increased hull hitpoints for Sentinel."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Hull for Sentinel"
+msgstr "哨衛機船體提高"
+
+#. TRANSLATORS: the item card says "{0} increased hull hitpoints for Stinger."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Hull for Stinger"
+msgstr "刺針機船體提高"
+
+#. TRANSLATORS: the item card says "{0} increased hull hitpoints for Striker."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Hull for Striker"
+msgstr "攻擊機船體提高"
+
+#. TRANSLATORS: the item card says "{0} increased hull hitpoints for Vanguard."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Hull for Vanguard"
+msgstr "前鋒機船體提高"
+
+#. TRANSLATORS: the item card says "{0} increased hull hitpoints for Vindicator."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Hull for Vindicator"
+msgstr "維安機船體提高"
+
+#. TRANSLATORS: the item card says "{0} increased kinetic damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Kinetic Damage"
+msgstr "動能傷害提高"
+
+#. TRANSLATORS: the item card says "{0} increased primary weapon damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Primary Weapon Damage"
+msgstr "主要武器傷害提高"
+
+#. TRANSLATORS: the item card says "{0} increased primary weapon range."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Primary Weapon Range"
+msgstr "主要武器射程提高"
+
+#. TRANSLATORS: the item card says "{0} increased secondary weapon damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Secondary Weapon Damage"
+msgstr "次要武器傷害提高"
+
+#. TRANSLATORS: the item card says "{0} increased secondary weapon range."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Secondary Weapon Range"
+msgstr "次要武器射程提高"
+
+#. TRANSLATORS: the item card says "{0} increased shield hitpoints."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Shield Hitpoints"
+msgstr "防護罩耐久提高"
+
+#. TRANSLATORS: the item card says "{0} increased ULT damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Ult Damage"
+msgstr "大絕傷害提高"
+
+#. TRANSLATORS: the item card says "{0} increased ULT duration."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Ult Duration"
+msgstr "大絕持續時間延長"
+
+#. TRANSLATORS: the item card says "{0} increased ULT generation."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased Ult Generation"
+msgstr "大絕充能加快"
+
+#. TRANSLATORS: the item card says "{0} increased armor hitpoints for each equipped warfare device."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased armor capacity for each support device"
+msgstr "每個戰爭性裝置提高護甲"
+
+#. TRANSLATORS: the item card says "Corrosion Injector deals {0} increased damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased corrosion injector damage"
+msgstr "腐蝕注射器傷害提高"
+
+#. TRANSLATORS: the item card says "{0} increased shield capacity for each equipped support device."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Increased shield capacity for each support device"
+msgstr "每個支援裝置提高防護罩"
+
+#. TRANSLATORS: the item card says "Instantly starts recharging when depleted. Can only occur once every 20s."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Instant Shield Recharge"
+msgstr "防護罩立即充能"
+
+#. TRANSLATORS: the item card says "When flying toward a locked enemy target beyond 1500m range, gain {0} increased speed."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Interceptor Speed Increase Lockon"
+msgstr "朝鎖定目標的速度提高"
+
+#. TRANSLATORS: the item card says "Gain {0} of invincibility after Shadow Strike ends."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Invincible After ULT"
+msgstr "大絕後無敵"
+
+#. TRANSLATORS: the item card says "Drones are invulnerable during Phalanx."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Invulnerable Drones"
+msgstr "無敵無人機"
+
+#. TRANSLATORS: the item card says "{0} chance to jam the target's weapon system with each hit for 2 seconds."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Jamming"
+msgstr "干擾"
+
+#. TRANSLATORS: the item card says "Pulse Laser Turret."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Laser Turret"
+msgstr "雷射砲塔"
+
+#. TRANSLATORS: the item card says "The last 3 missiles do {0} damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Last Missiles Damage Increase"
+msgstr "最後幾枚飛彈傷害提高"
+
+#. TRANSLATORS: the item card says "{0} increased damage against units with a higher level than your own."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Level Dependence"
+msgstr "對更高等級的傷害"
+
+#. TRANSLATORS: the item card says "Target lock-on duration reduced by {0}."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Lock Duration"
+msgstr "鎖定時間"
+
+#. TRANSLATORS: the item card says "Locked enemy targets suffer {0} speed reduction."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Locked Target Speed"
+msgstr "被鎖定目標的速度"
+
+#. TRANSLATORS: the item card says "Locked enemy targets suffer {0} increased damage from drones."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Locked target Drone damage buff"
+msgstr "無人機對鎖定目標的傷害"
+
+#. TRANSLATORS: the item card says "Going below {0} armor fully recharges weapon energy, can only occur once every 10 seconds."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Low Armor Recharges Weapon Energy"
+msgstr "護甲低時為武器能量充能"
+
+#. TRANSLATORS: the item card says "When hull is 50% or lower, gain {0} hull damage reduction."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Low Hull Damage Reduction"
+msgstr "船體低時傷害降低"
+
+#. TRANSLATORS: the item card says "Going below {0} hull fully recharges shield energy, can only occur once every 60 seconds."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Low Hull Recharges Shield Energy"
+msgstr "船體低時為防護罩能量充能"
+
+#. TRANSLATORS: the item card says "Going below {0} shield fully recharges boost energy, can only occur once every 10 seconds."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Low Shield Recharges Boost Energy"
+msgstr "防護罩低時為加速能量充能"
+
+#. TRANSLATORS: the item card says "Mines are magnetic and will fly towards enemies in a {0} radius."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Magnetic Mines"
+msgstr "磁性浮雷"
+
+#. TRANSLATORS: the item card says "Can't be detected by mines during Shadow Strike."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Mine Detection"
+msgstr "浮雷偵測"
+
+#. TRANSLATORS: the item card says "Tag mines at {0} range."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Mines On Radar"
+msgstr "雷達顯示浮雷"
+
+#. TRANSLATORS: the item card says "{0} chance to mine an additional resource with every resource mined."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Mining Bonus"
+msgstr "採礦加成"
+
+#. TRANSLATORS: the item card says "Gain {0} additional higher rarity resource when finishing a resource node."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Mining Quality"
+msgstr "採礦品質"
+
+#. TRANSLATORS: the item card says "Gain {0} additional resources when finishing a resource node."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Mining Quantity"
+msgstr "採礦數量"
+
+#. TRANSLATORS: the item card says "Refund {0} weapon energy when mining."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Mining Refund"
+msgstr "採礦時返還能量"
+
+#. TRANSLATORS: the item card says "{0} chance to refund ammo when firing."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Missile Ammo Refund"
+msgstr "返還彈藥"
+
+#. TRANSLATORS: the item card says "{0} damage for each second the missile flies."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Missile Damage Flytime"
+msgstr "飛彈傷害隨飛行時間提高"
+
+#. TRANSLATORS: the item card says "Missile Defense System increases the damage of your secondary weapons by {0} while active."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Missile Defense System Increase Secondary Weapon Damage"
+msgstr "飛彈防禦系統提高次要武器傷害"
+
+#. TRANSLATORS: the item card says "Lock duration is decreased by {0}."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Missile Lock Duration Halfed"
+msgstr "飛彈鎖定時間縮短"
+
+#. TRANSLATORS: the item card says "{0} increased boost speed while under missile lock."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Missile Lock Speed"
+msgstr "被飛彈鎖定時的速度"
+
+#. TRANSLATORS: the item card says "Maximum number of active drones increased by {0}."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "More Drones Buff"
+msgstr "更多無人機"
+
+#. TRANSLATORS: the item card says "Cannot be damaged."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "No Damage"
+msgstr "無傷害"
+
+#. TRANSLATORS: the item card says "Cannot be intercepted."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "No Interception"
+msgstr "無攔截"
+
+#. TRANSLATORS: the item card says "While depleted, {0} increase in speed and handling."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "On Shield depleted gain handling and speed"
+msgstr "防護罩耗盡時提高操控和速度"
+
+#. TRANSLATORS: the item card says "While Weapon Overdrive is active, gain {0} increased energy orb collection range."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Orb Collection Increase"
+msgstr "能量球收集範圍"
+
+#. TRANSLATORS: the item card says "Collecting an energy orb grants {0} increased critical hit chance for 6s, up to 20%."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Orb Focus"
+msgstr "能量球聚焦"
+
+#. TRANSLATORS: the item card says "Collecting an energy orb deploys an energy shield for {0}."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Orb shield deploy"
+msgstr "能量球展開防護罩"
+
+#. TRANSLATORS: the item card says "Overcharge is gained {0} faster."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Overcharge faster"
+msgstr "超載更快"
+
+#. TRANSLATORS: the item card says "Overcharge never deflates."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Overcharge never deflates"
+msgstr "超載不會衰減"
+
+#. TRANSLATORS: the item card says "{0} reduced spread to all primary weapons."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Projectile Spread"
+msgstr "彈丸散布"
+
+#. TRANSLATORS: the item card says "{0} increased velocity to all primary weapon projectiles."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Projectile Velocity Passive"
+msgstr "彈丸速度"
+
+#. TRANSLATORS: the item card says "Flying closely behind an enemy grants {0} increased weapon damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Rear Damage Bonus"
+msgstr "背後額外傷害"
+
+#. TRANSLATORS: the item card says "Regenerates {0} weapon, shield and boost energy for each enemy stunned by EMP."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Recharge Energy on EMP stun"
+msgstr "EMP 暈眩時充能"
+
+#. TRANSLATORS: the item card says "When picking up loot, immediately start to recharge the shield."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Recharge Shield on Loot"
+msgstr "拾取戰利品時為防護罩充能"
+
+#. TRANSLATORS: the item card says "Critical hits have a 40% chance to recharge weapon energy by {0}."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Recharge Weapon Energy on Critical Hit"
+msgstr "暴擊時為武器能量充能"
+
+#. TRANSLATORS: the item card says "Each stack of “Ethereal Resonance” reduces the hull decay during Spectral Form by {0}."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Reduce hull decay for Etheral Resonance stacks"
+msgstr "減少乙太共鳴造成的船體衰減"
+
+#. TRANSLATORS: the item card says "{0} reduced boost energy consumption."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Reduced Boost Consumption"
+msgstr "加速消耗降低"
+
+#. TRANSLATORS: the item card says "{0} debuff duration reduction."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Reduced Debuff Duration"
+msgstr "減益持續時間縮短"
+
+#. TRANSLATORS: the item card says "{0} reduced device cooldowns."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Reduced Device Cooldown"
+msgstr "裝置冷卻縮短"
+
+#. TRANSLATORS: the item card says "Enemies within 1000m range deal {0} less damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Reduced Enemy Damage"
+msgstr "敵人傷害降低"
+
+#. TRANSLATORS: the item card says "{0} hull damage reduction."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Reduced Hull Damage"
+msgstr "船體受到的傷害降低"
+
+#. TRANSLATORS: the item card says "{0} reduced self-damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Reduced Self Damage"
+msgstr "自身傷害降低"
+
+#. TRANSLATORS: the item card says "{0} reduced weapon energy consumption."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Reduced Weapon Energy Consumption"
+msgstr "武器能量消耗降低"
+
+#. TRANSLATORS: the item card says "Okkar units will initially only detect you if you are  in their field of view and closer than {0}."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Reduced detection range"
+msgstr "偵測範圍縮小"
+
+#. TRANSLATORS: the item card says "{0} chance to reflect a projectile back to the unit that fired it."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Reflect projectile back to instigator"
+msgstr "將彈丸反射回攻擊者"
+
+#. TRANSLATORS: the item card says "{0} chance to reflect the shot to enemies closer than 300m."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Reflect to enemies in range"
+msgstr "反射給附近敵人"
+
+#. TRANSLATORS: the item card says "Instantly reset all warfare device cooldowns when armor depletes (once every 2 minutes)."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Reset Warefare Devices"
+msgstr "重設戰爭性裝置"
+
+#. TRANSLATORS: the item card says "When stopped, resource scanning range is increased by {0} every second, to a maximum of +50%."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Resource Scanner"
+msgstr "資源掃描器"
+
+#. TRANSLATORS: the item card says "Time Extender immediately restores all weapon and boost energy."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Restore Energy on ULT"
+msgstr "大絕時恢復能量"
+
+#. TRANSLATORS: the item card says "Killing an enemy with this weapon has a {0} chance to refill your currently equipped secondary weapon by 1."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Secondary Ammo Refund On Kill"
+msgstr "擊殺時返還次要武器彈藥"
+
+#. TRANSLATORS: the item card says "{0} reduced energy consumption for all secondary weapons."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Secondary Reduce Energy Consumption"
+msgstr "次要武器能量消耗降低"
+
+#. TRANSLATORS: the item card says "While Weapon Overdrive is active, gain {0} chance to refund secondary weapons upon use."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Secondary Weapon Refund"
+msgstr "次要武器返還"
+
+#. TRANSLATORS: the item card says "Autocannons deal {0} increased damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Sensor Increased Damage Autocannon"
+msgstr "自動大炮傷害提高"
+
+#. TRANSLATORS: the item card says "Beam Lasers deal {0} increased damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Sensor Increased Damage Beam Laser"
+msgstr "光束雷射傷害提高"
+
+#. TRANSLATORS: the item card says "Blasters deal {0} increased damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Sensor Increased Damage Blaster"
+msgstr "迫擊炮傷害提高"
+
+#. TRANSLATORS: the item card says "Coil Guns deal {0} increased damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Sensor Increased Damage Coil Gun"
+msgstr "線圈炮傷害提高"
+
+#. TRANSLATORS: the item card says "Flaks deal {0} increased damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Sensor Increased Damage Flak"
+msgstr "高射炮傷害提高"
+
+#. TRANSLATORS: the item card says "Gauss Cannons deal {0} increased damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Sensor Increased Damage Gaus Cannon"
+msgstr "高斯炮傷害提高"
+
+#. TRANSLATORS: the item card says "Mine Launchers deal {0} increased damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Sensor Increased Damage Mine Launcher"
+msgstr "浮雷發射器傷害提高"
+
+#. TRANSLATORS: the item card says "Missile Launchers deal {0} increased damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Sensor Increased Damage Missile Launcher"
+msgstr "飛彈發射器傷害提高"
+
+#. TRANSLATORS: the item card says "Pulse Lasers deal {0} increased damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Sensor Increased Damage Pulse Laser"
+msgstr "脈衝雷射傷害提高"
+
+#. TRANSLATORS: the item card says "Rail Guns deal {0} increased damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Sensor Increased Damage Rail Gun"
+msgstr "磁軌炮傷害提高"
+
+#. TRANSLATORS: the item card says "Rocket Launchers deal {0} increased damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Sensor Increased Damage Rocket Launcher"
+msgstr "火箭彈發射器傷害提高"
+
+#. TRANSLATORS: the item card says "Scatter Guns deal {0} increased damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Sensor Increased Damage Scatter Gun"
+msgstr "散射炮傷害提高"
+
+#. TRANSLATORS: the item card says "Thermo Guns deal {0} increased damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Sensor Increased Damage Thermo Gun"
+msgstr "熱能炮傷害提高"
+
+#. TRANSLATORS: the item card says "{0} increased shield hitpoints."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Shield Capacity Increase"
+msgstr "防護罩容量提高"
+
+#. TRANSLATORS: the item card says "While shields are at least {0} charged, gain corrosion immunity."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Shield Corrosion immunity"
+msgstr "防護罩免疫腐蝕"
+
+#. TRANSLATORS: the item card says "{0} chance to disable the target's shield for 2 seconds with each hit."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Shield Disrupt"
+msgstr "防護罩干擾"
+
+#. TRANSLATORS: the item card says "Enemies within {0} cannot regenerate shields."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Shield Disrupt for close enemies"
+msgstr "干擾附近敵人的防護罩"
+
+#. TRANSLATORS: the item card says "Deal {0} of energy damage back to the attackers's own shield."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Shield Leech"
+msgstr "防護罩吸取"
+
+#. TRANSLATORS: the item card says "While shields are overcharged, gain {0} increased critical hit damage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Shield Overcharge Crit"
+msgstr "防護罩超載時暴擊"
+
+#. TRANSLATORS: the item card says "{0} of kinetic damage bypasses the shield."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Shield Piercing"
+msgstr "防護罩穿透"
+
+#. TRANSLATORS: the item card says "Using a consumable immediately triggers the shield to recharge."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Shield Recharge"
+msgstr "防護罩充能"
+
+#. TRANSLATORS: the item card says "Fires an EMP blast with a 500m radius that stuns for {0} when the shield enters shutdown state."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Shutdown EMP"
+msgstr "關機時 EMP"
+
+#. TRANSLATORS: the item card says "{0} chance to slow target by 50% with each hit for 3 seconds."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Slow"
+msgstr "減速"
+
+#. TRANSLATORS: the item card says "Entering Spectral Form fully restores weapon and boost energy."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Spectral Form restores weapon and boost energy"
+msgstr "幽影形態恢復能量"
+
+#. TRANSLATORS: the item card says "{0} reduced cooldowns for support devices."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Support Device Cooldowns"
+msgstr "支援裝置冷卻"
+
+#. TRANSLATORS: the item card says "Up to {0} support device cooldown reduction depending on overcharge percentage."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Support Device Overcharge Cooldowns"
+msgstr "隨超載縮短支援冷卻"
+
+#. TRANSLATORS: the item card says "Instantly reset all support device cooldowns when shield depletes (once every 2 minutes)."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Support Device Reset"
+msgstr "重設支援裝置"
+
+#. TRANSLATORS: the item card says "Each kill reduces the cooldown of a random device by {0}."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Swift Tech"
+msgstr "迅捷科技"
+
+#. TRANSLATORS: the item card says "Target lock-on is maintained off-screen."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Target-Lock Maintain"
+msgstr "保持鎖定"
+
+#. TRANSLATORS: the item card says "Turret will also attack mines."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Turret attacks Mines"
+msgstr "砲塔攻擊浮雷"
+
+#. TRANSLATORS: the item card says "Killing an enemy using Static Overload restores {0} of shield hitpoints."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "ULT Shield Restore"
+msgstr "大絕恢復防護罩"
+
+#. TRANSLATORS: the item card says "Static Overload has a {0} chance per second to apply EMP to affected targets for 5s."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "ULT deals EMP"
+msgstr "大絕造成 EMP"
+
+#. TRANSLATORS: the item card says "The third hardpoint consumes no additional energy."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Ult reduces energy consumption"
+msgstr "大絕降低能量消耗"
+
+#. TRANSLATORS: the item card says "Void Swarm radius increased by {0}."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Void Swarm Radius"
+msgstr "虛空群攻範圍"
+
+#. TRANSLATORS: the item card says "{0} reduced cooldowns for warfare devices."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Warfare Cooldown"
+msgstr "戰爭性裝置冷卻"
+
+#. TRANSLATORS: the item card says "{0} reduced cooldowns for warfare devices."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Warfare Device Cooldowns"
+msgstr "戰爭性裝置冷卻"
+
+#. TRANSLATORS: the item card says "{0} increased weapon range."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Weapon Range Increase"
+msgstr "武器射程提高"
+
+#. TRANSLATORS: the item card says "{0} reduced web effect."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Web Protection"
+msgstr "蛛網防護"
+
+#. TRANSLATORS: the item card says "Collecting wreckage restores {0} shields."
+#: src/es2save/attribute_names.py
+msgctxt "attribute"
+msgid "Wreckage Shield Restore"
+msgstr "殘骸恢復防護罩"
+
+#: src/es2save/devices.py
+msgid "Support devices"
+msgstr "支援裝置"
+
+#: src/es2save/devices.py
+msgid "Warfare devices"
+msgstr "戰爭性裝置"
+
+#: src/es2save/editor/__init__.py
+msgid "Free software under the GNU General Public License, version 3 or later."
+msgstr "依據 GNU 通用公共授權條款第 3 版或更新版本發布的自由軟體。"
+
+#: src/es2save/editor/add_item.py
+msgid "Add an item"
+msgstr "新增物品"
+
+#. TRANSLATORS: an inventory and one of its equipment slots, such as "Storage, Shield"
+#: src/es2save/editor/add_item.py
+#, python-format
+msgid "%(inventory)s, %(slot)s"
+msgstr "%(inventory)s，%(slot)s"
+
+#: src/es2save/editor/add_item.py
+#, python-format
+msgid "ADD TO %s"
+msgstr "新增到 %s"
+
+#: src/es2save/editor/add_item.py
+msgid "Search by name, type or ID"
+msgstr "依名稱、類型或 ID 搜尋"
+
+#: src/es2save/editor/add_item.py
+msgid "Item"
+msgstr "物品"
+
+#: src/es2save/editor/add_item.py
+#: src/es2save/editor/item_panel.py
+#: src/es2save/editor/window.py
+msgid "Cancel"
+msgstr "取消"
+
+#: src/es2save/editor/add_item.py
+msgid "Add"
+msgstr "新增"
+
+#: src/es2save/editor/add_item.py
+#: src/es2save/editor/item_panel.py
+msgid "Rarity"
+msgstr "稀有度"
+
+#: src/es2save/editor/add_item.py
+#: src/es2save/editor/inventory_page.py
+#: src/es2save/editor/item_panel.py
+#: src/es2save/editor/pilot_page.py
+msgid "Level"
+msgstr "等級"
+
+#: src/es2save/editor/add_item.py
+#: src/es2save/editor/item_panel.py
+msgid "Amount"
+msgstr "數量"
+
+#: src/es2save/editor/add_item.py
+#, python-format
+msgid "Added %s"
+msgstr "已新增 %s"
+
+#: src/es2save/editor/devices_page.py
+msgid "DEVICES"
+msgstr "裝置"
+
+#: src/es2save/editor/devices_page.py
+msgid "Mastery modes can be chosen in the game."
+msgstr "精通模式需在遊戲中選擇。"
+
+#: src/es2save/editor/devices_page.py
+#, python-format
+msgid "%d (mastered)"
+msgstr "%d（已精通）"
+
+#: src/es2save/editor/devices_page.py
+msgid "Upgrade tokens"
+msgstr "升級代幣"
+
+#: src/es2save/editor/devices_page.py
+#, python-format
+msgid "%(device)s is equipped on the %(ship)s and must stay unlocked"
+msgstr "%(device)s 已裝備在 %(ship)s 上，必須保持解鎖"
+
+#: src/es2save/editor/document.py
+#, python-format
+msgid "%(file)s is not a main save (it holds %(kind)s)"
+msgstr "%(file)s 不是主要存檔（其中包含 %(kind)s）"
+
+#: src/es2save/editor/game_files.py
+msgid "There are no item definitions, so no names, ranges or checks."
+msgstr "沒有物品定義，因此沒有名稱、範圍或檢查。"
+
+#: src/es2save/editor/game_files.py
+msgid "There are no icons, so the tiles are plain."
+msgstr "沒有圖示，因此格子為空白。"
+
+#: src/es2save/editor/game_files.py
+msgid "The game's files have not been read."
+msgstr "尚未讀取遊戲檔案。"
+
+#: src/es2save/editor/game_files.py
+msgid "The editor takes the item definitions and the icons it shows from the installed game, and the game is not in any of the usual places."
+msgstr "編輯器從已安裝的遊戲取得物品定義和圖示，但遊戲不在任何常見位置。"
+
+#: src/es2save/editor/game_files.py
+msgid "Where is Everspace 2 installed?"
+msgstr "Everspace 2 安裝在哪裡？"
+
+#: src/es2save/editor/game_files.py
+msgid "Continue without"
+msgstr "不使用遊戲繼續"
+
+#: src/es2save/editor/game_files.py
+msgid "Choose folder…"
+msgstr "選擇資料夾…"
+
+#: src/es2save/editor/game_files.py
+#, python-format
+msgid "%s is not an Everspace 2 installation."
+msgstr "%s 不是 Everspace 2 的安裝位置。"
+
+#: src/es2save/editor/game_files.py
+#: src/es2save/editor/settings.py
+msgid "Choose the folder Everspace 2 is installed in"
+msgstr "選擇 Everspace 2 的安裝資料夾"
+
+#: src/es2save/editor/game_files.py
+msgid "Reading the game's files"
+msgstr "正在讀取遊戲檔案"
+
+#: src/es2save/editor/game_files.py
+#, python-format
+msgid "From %s"
+msgstr "來自 %s"
+
+#: src/es2save/editor/game_files.py
+msgid "Item definitions"
+msgstr "物品定義"
+
+#: src/es2save/editor/game_files.py
+msgid "Game files"
+msgstr "遊戲檔案"
+
+#: src/es2save/editor/game_files.py
+#, python-format
+msgid "Icon %(done)d of %(total)d"
+msgstr "圖示 %(done)d / %(total)d"
+
+#: src/es2save/editor/game_files.py
+#, python-format
+msgid "Read the game's files into %s"
+msgstr "已將遊戲檔案讀取到 %s"
+
+#: src/es2save/editor/game_files.py
+#, python-format
+msgid "The item definitions: %s."
+msgstr "物品定義：%s。"
+
+#: src/es2save/editor/game_files.py
+#, python-format
+msgid "The icons: %s."
+msgstr "圖示：%s。"
+
+#: src/es2save/editor/game_files.py
+msgid "Some of the game's files could not be read"
+msgstr "部分遊戲檔案無法讀取"
+
+#: src/es2save/editor/inventory_page.py
+#: src/es2save/editor/unlock_pages.py
+msgid "All"
+msgstr "全部"
+
+#: src/es2save/editor/inventory_page.py
+msgid "Weapons"
+msgstr "武器"
+
+#: src/es2save/editor/inventory_page.py
+#: src/es2save/unlocks.py
+msgid "Modules"
+msgstr "模組"
+
+#: src/es2save/editor/inventory_page.py
+#: src/es2save/items.py
+#: src/es2save/unlocks.py
+msgid "Consumables"
+msgstr "消耗品"
+
+#: src/es2save/editor/inventory_page.py
+#: src/es2save/editor/unlock_pages.py
+#: src/es2save/editor/view.py
+#: src/es2save/unlocks.py
+msgid "Catalysts"
+msgstr "催化劑"
+
+#: src/es2save/editor/inventory_page.py
+#: src/es2save/editor/view.py
+#: src/es2save/perks.py
+#: src/es2save/unlocks.py
+msgid "Other"
+msgstr "其他"
+
+#: src/es2save/editor/inventory_page.py
+msgid "EQUIPPED"
+msgstr "已裝備"
+
+#: src/es2save/editor/inventory_page.py
+msgid "CARGO"
+msgstr "貨物"
+
+#: src/es2save/editor/inventory_page.py
+msgid "Filter by name, type or rarity"
+msgstr "依名稱、類型或稀有度篩選"
+
+#: src/es2save/editor/inventory_page.py
+msgid "Add item…"
+msgstr "新增物品…"
+
+#: src/es2save/editor/inventory_page.py
+msgid "Every cargo slot is taken"
+msgstr "所有貨物欄位都已占用"
+
+#: src/es2save/editor/inventory_page.py
+msgid "MODEL"
+msgstr "型號"
+
+#: src/es2save/editor/inventory_page.py
+#, python-format
+msgid "Ship level %s"
+msgstr "船艦等級 %s"
+
+#: src/es2save/editor/inventory_page.py
+#, python-format
+msgid "Ship model %s"
+msgstr "船艦型號 %s"
+
+#: src/es2save/editor/inventory_page.py
+msgid "PASSIVES"
+msgstr "被動"
+
+#: src/es2save/editor/inventory_page.py
+#, python-format
+msgid "%(have)d, where the game gives a ship of this tier %(usual)d"
+msgid_plural "%(have)d, where the game gives a ship of this tier %(usual)d"
+msgstr[0] "%(have)d，而遊戲給此階層船艦的是 %(usual)d"
+
+#: src/es2save/editor/inventory_page.py
+msgid "Remove this passive"
+msgstr "移除此被動"
+
+#: src/es2save/editor/inventory_page.py
+msgid "Add passive"
+msgstr "新增被動"
+
+#: src/es2save/editor/inventory_page.py
+#, python-format
+msgid "Cargo hold resized from %(before)d to %(after)d slot"
+msgid_plural "Cargo hold resized from %(before)d to %(after)d slots"
+msgstr[0] "貨艙從 %(before)d 個欄位調整為 %(after)d 個"
+
+#: src/es2save/editor/inventory_page.py
+#, python-format
+msgid "(%(extra)d too many: the ship holds %(capacity)d, and nothing was removed)"
+msgstr "（多出 %(extra)d 個：船艦容量為 %(capacity)d，未移除任何物品）"
+
+#: src/es2save/editor/inventory_page.py
+msgid "Adding items needs game_identifiers.json."
+msgstr "新增物品需要 game_identifiers.json。"
+
+#: src/es2save/editor/inventory_page.py
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "%s has no free cargo slot"
+msgstr "%s 沒有空的貨物欄位"
+
+#: src/es2save/editor/item_panel.py
+msgid ""
+"Select an item to see and change it.\n"
+"Click an empty slot to add one."
+msgstr ""
+"選擇物品以檢視和修改。\n"
+"點選空欄位以新增物品。"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "%(percent)d%% %(attribute)s"
+msgstr "%(attribute)s %(percent)d%%"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "Legendary crafting parts: %d"
+msgstr "傳奇製造零件：%d"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "Catalyst: %s"
+msgstr "催化劑：%s"
+
+#: src/es2save/editor/item_panel.py
+msgid "ITEM"
+msgstr "物品"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "%d when full"
+msgstr "滿時 %d"
+
+#: src/es2save/editor/item_panel.py
+msgid "Ammo"
+msgstr "彈藥"
+
+#: src/es2save/editor/item_panel.py
+msgid "Rank"
+msgstr "等級"
+
+#: src/es2save/editor/item_panel.py
+msgctxt "grade"
+msgid "None"
+msgstr "無"
+
+#: src/es2save/editor/item_panel.py
+msgid "Grade"
+msgstr "品級"
+
+#: src/es2save/editor/item_panel.py
+msgid "Radiant"
+msgstr "發光"
+
+#: src/es2save/editor/item_panel.py
+msgctxt "prefix"
+msgid "None"
+msgstr "無"
+
+#: src/es2save/editor/item_panel.py
+msgid "Set by the prefix catalyst"
+msgstr "由字首催化劑決定"
+
+#: src/es2save/editor/item_panel.py
+msgid "Prefix"
+msgstr "字首"
+
+#: src/es2save/editor/item_panel.py
+msgid "ATTRIBUTES"
+msgstr "屬性"
+
+#: src/es2save/editor/item_panel.py
+msgid "Max all"
+msgstr "全部最大"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "Fixed attributes (%d)"
+msgstr "固定屬性（%d）"
+
+#: src/es2save/editor/item_panel.py
+msgid "CATALYSTS"
+msgstr "催化劑"
+
+#: src/es2save/editor/item_panel.py
+msgctxt "catalyst"
+msgid "None"
+msgstr "無"
+
+#: src/es2save/editor/item_panel.py
+msgid "Prefix catalyst"
+msgstr "字首催化劑"
+
+#: src/es2save/editor/item_panel.py
+msgid "Remove"
+msgstr "移除"
+
+#: src/es2save/editor/item_panel.py
+msgid "Install"
+msgstr "安裝"
+
+#: src/es2save/editor/item_panel.py
+msgid "CHAOS SEED"
+msgstr "混沌種子"
+
+#: src/es2save/editor/item_panel.py
+msgid "Find best"
+msgstr "尋找最佳"
+
+#: src/es2save/editor/item_panel.py
+msgid "Each attribute is multiplied by a factor between 0.8 and 1.2 that the seed decides. \"Find best\" tries every seed for the highest worst-case factor."
+msgstr "每個屬性都會乘以由種子決定的 0.8 到 1.2 之間的係數。「尋找最佳」會嘗試所有種子，找出最低係數最高的種子。"
+
+#: src/es2save/editor/item_panel.py
+msgid "ACTIONS"
+msgstr "動作"
+
+#: src/es2save/editor/item_panel.py
+msgid "Move"
+msgstr "移動"
+
+#: src/es2save/editor/item_panel.py
+msgid "Move to"
+msgstr "移動到"
+
+#: src/es2save/editor/item_panel.py
+msgid "Duplicate"
+msgstr "複製"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "Put a copy into a free cargo slot of %s"
+msgstr "將副本放入 %s 的空貨物欄位"
+
+#: src/es2save/editor/item_panel.py
+msgid "Delete"
+msgstr "刪除"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "%(template)s  •  seed %(seed)s"
+msgstr "%(template)s  •  種子 %(seed)s"
+
+#: src/es2save/editor/item_panel.py
+msgid "Remove this stat"
+msgstr "移除此屬性"
+
+#. TRANSLATORS: the lowest and the highest value of an attribute
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "%(low)s – %(high)s"
+msgstr "%(low)s – %(high)s"
+
+#: src/es2save/editor/item_panel.py
+msgid "fixed"
+msgstr "固定"
+
+#: src/es2save/editor/item_panel.py
+msgid "Held at its maximum by the item's prefix or a catalyst"
+msgstr "由物品字首或催化劑維持在最大值"
+
+#: src/es2save/editor/item_panel.py
+msgid "Add stat"
+msgstr "新增屬性"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "An item of the rarity %(rarity)s at rank %(rank)d has %(count)d bonus attribute."
+msgid_plural "An item of the rarity %(rarity)s at rank %(rank)d has %(count)d bonus attributes."
+msgstr[0] "稀有度為 %(rarity)s、等級為 %(rank)d 的物品有 %(count)d 個額外屬性。"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "An item of the rarity %(rarity)s has %(count)d bonus attribute."
+msgid_plural "An item of the rarity %(rarity)s has %(count)d bonus attributes."
+msgstr[0] "稀有度為 %(rarity)s 的物品有 %(count)d 個額外屬性。"
+
+#: src/es2save/editor/item_panel.py
+msgid "The evolution catalyst grants an additional attribute."
+msgstr "進化催化劑會額外提供一個屬性。"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "The game removes %d at random when it loads the save."
+msgid_plural "The game removes %d at random when it loads the save."
+msgstr[0] "遊戲載入存檔時會隨機移除 %d 個。"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "The game rolls %d more at random when it loads the save."
+msgid_plural "The game rolls %d more at random when it loads the save."
+msgstr[0] "遊戲載入存檔時會再隨機產生 %d 個。"
+
+#: src/es2save/editor/item_panel.py
+msgid "Type a value within the range and press Enter"
+msgstr "輸入範圍內的值並按 Enter"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "%d%% of range"
+msgstr "範圍的 %d%%"
+
+#: src/es2save/editor/item_panel.py
+msgid "This item has nothing for Chaos to improve."
+msgstr "此物品沒有可讓混沌提升的屬性。"
+
+#: src/es2save/editor/item_panel.py
+msgid "Trying every Chaos seed"
+msgstr "正在嘗試所有混沌種子"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "For %s"
+msgstr "用於 %s"
+
+#: src/es2save/editor/item_panel.py
+msgid "Chaos seed"
+msgstr "混沌種子"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "Seed search failed: %s"
+msgstr "種子搜尋失敗：%s"
+
+#: src/es2save/editor/item_panel.py
+msgid "Seed search cancelled"
+msgstr "種子搜尋已取消"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "Best seed %(seed)d: every scored attribute gets at least ×%(worst).3f (average ×%(mean).3f)"
+msgstr "最佳種子 %(seed)d：每個計分屬性至少 ×%(worst).3f（平均 ×%(mean).3f）"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "Duplicated into cargo slot %d"
+msgstr "已複製到貨物欄位 %d"
+
+#: src/es2save/editor/item_panel.py
+msgid "Slot emptied"
+msgstr "欄位已清空"
+
+#: src/es2save/editor/item_panel.py
+#, python-format
+msgid "Moved to %(inventory)s, cargo slot %(slot)d"
+msgstr "已移動到 %(inventory)s，貨物欄位 %(slot)d"
+
+#: src/es2save/editor/perks_page.py
+msgid "PERKS"
+msgstr "優化技能"
+
+#: src/es2save/editor/perks_page.py
+msgid "PLAYER PERKS"
+msgstr "玩家優化技能"
+
+#: src/es2save/editor/perks_page.py
+#, python-format
+msgid "Level %d"
+msgstr "等級 %d"
+
+#: src/es2save/editor/perks_page.py
+msgid "Not chosen yet."
+msgstr "尚未選擇。"
+
+#: src/es2save/editor/perks_page.py
+#, python-format
+msgid "Opens at player level %d."
+msgstr "玩家等級 %d 時開放。"
+
+#: src/es2save/editor/perks_page.py
+msgid "COMPANION PERKS"
+msgstr "同伴優化技能"
+
+#. TRANSLATORS: after the level of a perk, as in "2 of 3"
+#: src/es2save/editor/perks_page.py
+#, python-format
+msgid "of %d"
+msgstr "/ %d"
+
+#. TRANSLATORS: progress towards the next level of a perk, as in "3 of 5 Titanium"
+#: src/es2save/editor/perks_page.py
+#, python-format
+msgid "%(have)d of %(need)d %(thing)s"
+msgstr "%(thing)s %(have)d / %(need)d"
+
+#: src/es2save/editor/perks_page.py
+#, python-format
+msgid "Towards the next level: %s."
+msgstr "距下一等級：%s。"
+
+#: src/es2save/editor/pilot_page.py
+msgid "Credits"
+msgstr "星際幣"
+
+#: src/es2save/editor/pilot_page.py
+msgid "Experience"
+msgstr "經驗值"
+
+#: src/es2save/editor/pilot_page.py
+msgid "Saved by game version"
+msgstr "儲存時的遊戲版本"
+
+#: src/es2save/editor/pilot_page.py
+msgid "Started on version"
+msgstr "開始時的版本"
+
+#: src/es2save/editor/pilot_page.py
+msgid "Location"
+msgstr "地點"
+
+#: src/es2save/editor/pilot_page.py
+msgid "System"
+msgstr "星系"
+
+#: src/es2save/editor/pilot_page.py
+msgid "Playing time"
+msgstr "總遊玩時長"
+
+#: src/es2save/editor/pilot_page.py
+#, python-format
+msgid "%(hours)d h %(minutes)02d min"
+msgstr "%(hours)d小時%(minutes)02d分鐘"
+
+#: src/es2save/editor/pilot_page.py
+#: src/es2save/editor/window.py
+msgid "PILOT"
+msgstr "飛行員"
+
+#: src/es2save/editor/pilot_page.py
+msgid "Name in the load menu"
+msgstr "載入選單中的名稱"
+
+#: src/es2save/editor/pilot_page.py
+msgid "The information shown in the game's Load menu comes from a separate preview file next to the main save file. The editor will keep the files in sync."
+msgstr "遊戲載入選單中顯示的資訊來自主要存檔旁的獨立預覽檔案。編輯器會讓兩個檔案保持一致。"
+
+#: src/es2save/editor/settings.py
+msgid "Game"
+msgstr "遊戲"
+
+#: src/es2save/editor/settings.py
+msgid "Saves"
+msgstr "存檔"
+
+#: src/es2save/editor/settings.py
+msgid "Appearance"
+msgstr "外觀"
+
+#: src/es2save/editor/settings.py
+msgid "Everspace-esque"
+msgstr "Everspace 風格"
+
+#: src/es2save/editor/settings.py
+msgid "System Theme"
+msgstr "系統主題"
+
+#: src/es2save/editor/settings.py
+#: src/es2save/editor/window.py
+msgid "Settings"
+msgstr "設定"
+
+#: src/es2save/editor/settings.py
+msgid "GAME FOLDER"
+msgstr "遊戲資料夾"
+
+#: src/es2save/editor/settings.py
+msgid "Not found"
+msgstr "找不到"
+
+#: src/es2save/editor/settings.py
+msgid "Manually selected"
+msgstr "手動選擇"
+
+#: src/es2save/editor/settings.py
+msgid "Autodetected"
+msgstr "自動偵測"
+
+#: src/es2save/editor/settings.py
+msgid "Unable to detect game folder"
+msgstr "無法偵測遊戲資料夾"
+
+#: src/es2save/editor/settings.py
+msgid "Choose…"
+msgstr "選擇…"
+
+#: src/es2save/editor/settings.py
+msgid "Detect"
+msgstr "偵測"
+
+#: src/es2save/editor/settings.py
+msgid "GAME DATA CACHE"
+msgstr "遊戲資料快取"
+
+#: src/es2save/editor/settings.py
+msgid "The item definitions and the icons are extracted from the game files. After the game has been updated, rebuild the cache to get the latest version."
+msgstr "物品定義和圖示從遊戲檔案中擷取。遊戲更新後，請重建快取以取得最新版本。"
+
+#: src/es2save/editor/settings.py
+msgid "Rebuild cache"
+msgstr "重建快取"
+
+#: src/es2save/editor/settings.py
+#, python-format
+msgid "The editor was started with %s instead."
+msgstr "編輯器改以 %s 啟動。"
+
+#: src/es2save/editor/settings.py
+msgid "CACHE LOCATION"
+msgstr "快取位置"
+
+#: src/es2save/editor/settings.py
+msgid "Open folder"
+msgstr "開啟資料夾"
+
+#: src/es2save/editor/settings.py
+msgid "OPENING SAVES"
+msgstr "開啟存檔"
+
+#: src/es2save/editor/settings.py
+msgid "Last Used Folder"
+msgstr "上次使用的資料夾"
+
+#: src/es2save/editor/settings.py
+msgid "Selected Folder"
+msgstr "所選資料夾"
+
+#: src/es2save/editor/settings.py
+msgid "Open Dialog Location"
+msgstr "「開啟」對話方塊的資料夾"
+
+#: src/es2save/editor/settings.py
+msgid "Detect Game Saves"
+msgstr "偵測遊戲存檔"
+
+#: src/es2save/editor/settings.py
+msgid "BACKUPS"
+msgstr "備份"
+
+#: src/es2save/editor/settings.py
+msgid "Back up a save before replacing it"
+msgstr "取代存檔前先備份"
+
+#: src/es2save/editor/settings.py
+msgid "Backup copies will be placed in this folder."
+msgstr "備份會存放在此資料夾中。"
+
+#: src/es2save/editor/settings.py
+msgid "Default folder"
+msgstr "預設資料夾"
+
+#: src/es2save/editor/settings.py
+msgid "Every copy"
+msgstr "所有副本"
+
+#: src/es2save/editor/settings.py
+#, python-format
+msgid "The newest %d"
+msgstr "最新的 %d 個"
+
+#: src/es2save/editor/settings.py
+msgid "Number of backups to keep for each save"
+msgstr "每個存檔保留的備份數"
+
+#: src/es2save/editor/settings.py
+msgid "LANGUAGE"
+msgstr "語言"
+
+#: src/es2save/editor/settings.py
+#, python-format
+msgid "Same as the game (%s)"
+msgstr "與遊戲相同（%s）"
+
+#: src/es2save/editor/settings.py
+msgid "Language"
+msgstr "語言"
+
+#: src/es2save/editor/settings.py
+msgid "Rebuild the cache to read the translations from the game."
+msgstr "重建快取以讀取遊戲中的翻譯。"
+
+#: src/es2save/editor/settings.py
+msgid "COLOURS"
+msgstr "顏色"
+
+#: src/es2save/editor/settings.py
+msgid "Theme"
+msgstr "主題"
+
+#: src/es2save/editor/settings.py
+msgid "APPLICATIONS MENU"
+msgstr "應用程式選單"
+
+#: src/es2save/editor/settings.py
+msgid "Create a desktop file for the editor, which will add it to most desktops' applications menu. It is required to show a window icon in GNOME Shell."
+msgstr "為編輯器建立桌面檔案，將其加入大多數桌面的應用程式選單。GNOME Shell 需要它來顯示視窗圖示。"
+
+#: src/es2save/editor/settings.py
+msgid "Create desktop file"
+msgstr "建立桌面檔案"
+
+#: src/es2save/editor/settings.py
+msgid "Only the editor started as the es2save-editor command can be added"
+msgstr "只能新增以 es2save-editor 命令啟動的編輯器"
+
+#: src/es2save/editor/settings.py
+msgid "Choose a folder"
+msgstr "選擇資料夾"
+
+#: src/es2save/editor/settings.py
+msgid "That is not Everspace 2"
+msgstr "這不是 Everspace 2"
+
+#: src/es2save/editor/settings.py
+#, python-format
+msgid "%s is not an Everspace 2 installation, nor inside one."
+msgstr "%s 不是 Everspace 2 的安裝位置，也不在其中。"
+
+#: src/es2save/editor/settings.py
+msgid "Everspace 2 was not found"
+msgstr "找不到 Everspace 2"
+
+#: src/es2save/editor/settings.py
+msgid "It is not in any of the places Steam and GOG put it."
+msgstr "它不在 Steam 和 GOG 的任何安裝位置。"
+
+#: src/es2save/editor/settings.py
+msgid "The folder chosen is kept."
+msgstr "保留所選資料夾。"
+
+#: src/es2save/editor/settings.py
+#, python-format
+msgid "Could not open %(folder)s: %(error)s"
+msgstr "無法開啟 %(folder)s：%(error)s"
+
+#: src/es2save/editor/settings.py
+#, python-format
+msgid "Could not add it: %s"
+msgstr "無法新增：%s"
+
+#: src/es2save/editor/settings.py
+#, python-format
+msgid "Added as %s."
+msgstr "已新增為 %s。"
+
+#: src/es2save/editor/settings.py
+#, python-format
+msgid "Added as %s, without an icon: the game's icons have not been read."
+msgstr "已新增為 %s，沒有圖示：尚未讀取遊戲圖示。"
+
+#: src/es2save/editor/unlock_pages.py
+msgid "Light ship modules"
+msgstr "輕型船艦模組"
+
+#: src/es2save/editor/unlock_pages.py
+msgid "Medium ship modules"
+msgstr "中型船艦模組"
+
+#: src/es2save/editor/unlock_pages.py
+msgid "Heavy ship modules"
+msgstr "重型船艦模組"
+
+#. TRANSLATORS: how many of the things in a section are unlocked, as in "3 of 20"
+#: src/es2save/editor/unlock_pages.py
+#, python-format
+msgid "%(on)d of %(all)d"
+msgstr "%(on)d / %(all)d"
+
+#: src/es2save/editor/unlock_pages.py
+msgid "None"
+msgstr "無"
+
+#: src/es2save/editor/unlock_pages.py
+msgid "BLUEPRINTS"
+msgstr "設計圖"
+
+#: src/es2save/editor/unlock_pages.py
+msgid "SHIP COLOURS AND DECALS"
+msgstr "太空船配色與貼花"
+
+#: src/es2save/editor/unlock_pages.py
+#, python-format
+msgid "Colours: %s"
+msgstr "顏色：%s"
+
+#: src/es2save/editor/unlock_pages.py
+msgid "Decals"
+msgstr "貼花"
+
+#: src/es2save/editor/unlock_pages.py
+msgid "SHIP MODULES"
+msgstr "船艦模組"
+
+#. TRANSLATORS: a part of a ship and its name, as in "Body A"
+#: src/es2save/editor/unlock_pages.py
+#, python-format
+msgid "%(part)s %(name)s"
+msgstr "%(part)s %(name)s"
+
+#. TRANSLATORS: a ship model and the name of one of its wings
+#: src/es2save/editor/unlock_pages.py
+#, python-format
+msgid "%(model)s: %(wing)s"
+msgstr "%(model)s：%(wing)s"
+
+#: src/es2save/editor/unlock_pages.py
+#, python-format
+msgid "Tier %s"
+msgstr "階層 %s"
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "Loot quality: %+d%%"
+msgstr "戰利品品質：%+d%%"
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "%s is not an attribute the current game gives this item; it may be replaced when the save is loaded."
+msgstr "目前版本的遊戲不會給此物品 %s 屬性，載入存檔時可能會被取代。"
+
+#: src/es2save/editor/view.py
+msgid "The attributes are stored out of the game's order, which decides the Chaos factors."
+msgstr "屬性的儲存順序與遊戲不同，而該順序決定混沌係數。"
+
+#. TRANSLATORS: the rarity is the game's name of the rarity, such as Legendary
+#: src/es2save/editor/view.py
+#, python-format
+msgid "The game does not install %(catalyst)s on items of the rarity %(rarity)s."
+msgstr "遊戲不會在稀有度為 %(rarity)s 的物品上安裝 %(catalyst)s。"
+
+#: src/es2save/editor/view.py
+msgid "The game only installs Flawless on Radiant items with legendary attributes."
+msgstr "遊戲只會在帶有傳奇屬性的發光物品上安裝無瑕。"
+
+#: src/es2save/editor/view.py
+msgid "The game does not install Evolution on a weapon that does no damage."
+msgstr "遊戲不會在不造成傷害的武器上安裝進化。"
+
+#: src/es2save/editor/view.py
+msgid "The game does not install Mining and Evolution on the same item. When it loads the save, it removes bonus attributes from this item at random."
+msgstr "遊戲不會在同一物品上同時安裝採礦和進化。載入存檔時，會隨機移除此物品的額外屬性。"
+
+#: src/es2save/editor/view.py
+msgid "The game expects at most one catalyst per item, besides Hexaspatial. Attempting to install another catalyst on this item within the game could cause a crash. Use the editor instead."
+msgstr "除六維外，遊戲預期每個物品最多一個催化劑。在遊戲中嘗試為此物品安裝另一個催化劑可能導致當機。請改用編輯器。"
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "The game only makes this item as %s."
+msgstr "遊戲只會以 %s 產生此物品。"
+
+#. TRANSLATORS: the grade is Prototype, Starforged or Radiant. The rarity is the game's name of the rarity.
+#: src/es2save/editor/view.py
+#, python-format
+msgid "The game never puts %(grade)s on an item of the rarity %(rarity)s."
+msgstr "遊戲從不給稀有度為 %(rarity)s 的物品 %(grade)s。"
+
+#: src/es2save/editor/view.py
+msgid "A reliquary is Radiant exactly when it has a radiant blessing."
+msgstr "遺物箱只有在擁有發光祝福時才是發光品級。"
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "The %s prefix does not apply to this kind of item."
+msgstr "字首 %s 不適用於此類物品。"
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "The game would give this decoder %(expected)s, not %(actual)s."
+msgstr "遊戲會給此解碼器 %(expected)s，而不是 %(actual)s。"
+
+#: src/es2save/editor/view.py
+msgid "Chaos only works on legendary items."
+msgstr "混沌只對傳奇物品有效。"
+
+#: src/es2save/editor/view.py
+msgid "no legendary crafting parts"
+msgstr "沒有傳奇製造零件"
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "%d legendary crafting part"
+msgid_plural "%d legendary crafting parts"
+msgstr[0] "%d 個傳奇製造零件"
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "Current Level Bonus: +%.1f"
+msgstr "當前增益等級：+%.1f"
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "Kills: %d"
+msgstr "擊殺數：%d"
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "Bonus attribute: %s"
+msgstr "額外屬性：%s"
+
+#: src/es2save/editor/view.py
+msgid "Kinetic DPS"
+msgstr "動能 DPS"
+
+#: src/es2save/editor/view.py
+msgid "Energy DPS"
+msgstr "能量 DPS"
+
+#. TRANSLATORS: a range of rarities, such as "Common to Legendary"
+#: src/es2save/editor/view.py
+#, python-format
+msgid "%(lowest)s to %(highest)s"
+msgstr "%(lowest)s 至 %(highest)s"
+
+#: src/es2save/editor/view.py
+msgid "Parts"
+msgstr "零件"
+
+#: src/es2save/editor/view.py
+msgid "Gathered by dismantling corresponding equipment"
+msgstr "透過拆解相應裝備取得"
+
+#: src/es2save/editor/view.py
+#: src/es2save/items.py
+msgid "Resources"
+msgstr "資源"
+
+#: src/es2save/editor/view.py
+msgid "Gathered by mining or trading"
+msgstr "透過採礦或交易取得"
+
+#: src/es2save/editor/view.py
+#: src/es2save/unlocks.py
+msgid "Components"
+msgstr "元件"
+
+#: src/es2save/editor/view.py
+msgid "Gathered by crafting or trading"
+msgstr "透過製造或交易取得"
+
+#: src/es2save/editor/view.py
+msgid "Created by crafting"
+msgstr "透過製造取得"
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "%d resource type"
+msgid_plural "%d resource types"
+msgstr[0] "%d 種資源"
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "%d quest item"
+msgid_plural "%d quest items"
+msgstr[0] "%d 個任務物品"
+
+#: src/es2save/editor/view.py
+#, python-format
+msgid "%(used)d of %(slots)d cargo slot used"
+msgid_plural "%(used)d of %(slots)d cargo slots used"
+msgstr[0] "已使用 %(used)d / %(slots)d 個貨物欄位"
+
+#: src/es2save/editor/widgets.py
+msgid "Empty slot: click to add an item"
+msgstr "空欄位：點選以新增物品"
+
+#: src/es2save/editor/window.py
+msgid "Everspace 2 save editor"
+msgstr "Everspace 2 存檔編輯器"
+
+#: src/es2save/editor/window.py
+msgid "EVERSPACE 2 SAVE EDITOR"
+msgstr "EVERSPACE 2 存檔編輯器"
+
+#: src/es2save/editor/window.py
+msgid "Open…"
+msgstr "開啟…"
+
+#: src/es2save/editor/window.py
+msgid "Save as…"
+msgstr "另存新檔…"
+
+#: src/es2save/editor/window.py
+msgid "Save"
+msgstr "儲存"
+
+#: src/es2save/editor/window.py
+msgid "About"
+msgstr "關於"
+
+#: src/es2save/editor/window.py
+msgid "Menu"
+msgstr "選單"
+
+#: src/es2save/editor/window.py
+msgid "No save open"
+msgstr "未開啟存檔"
+
+#: src/es2save/editor/window.py
+msgid "unsaved changes"
+msgstr "未儲存的變更"
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "Version %s"
+msgstr "版本 %s"
+
+#: src/es2save/editor/window.py
+msgid "Open a save…"
+msgstr "開啟存檔…"
+
+#: src/es2save/editor/window.py
+msgid "Open an Everspace 2 save"
+msgstr "開啟 Everspace 2 存檔"
+
+#: src/es2save/editor/window.py
+msgid "Everspace 2 saves"
+msgstr "Everspace 2 存檔"
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "Loading %s…"
+msgstr "正在載入 %s…"
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "Could not open %(file)s: %(error)s"
+msgstr "無法開啟 %(file)s：%(error)s"
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "Opened %s"
+msgstr "已開啟 %s"
+
+#: src/es2save/editor/window.py
+msgid "Save as"
+msgstr "另存新檔"
+
+#. TRANSLATORS: the name that Save as suggests, from the name of the open save
+#: src/es2save/editor/window.py
+#, python-format
+msgid "%s edited"
+msgstr "%s 已編輯"
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "Replace %s?"
+msgstr "要取代 %s 嗎？"
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "A file of that name is already in %s. Saving replaces it."
+msgstr "%s 中已有同名檔案。儲存會取代它。"
+
+#: src/es2save/editor/window.py
+msgid "Replace"
+msgstr "取代"
+
+#: src/es2save/editor/window.py
+msgid "Saving…"
+msgstr "正在儲存…"
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "Saving failed: %s"
+msgstr "儲存失敗：%s"
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "Saved %(file)s  (previous version kept as %(backup)s)"
+msgstr "已儲存 %(file)s  （舊版本保留為 %(backup)s）"
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "Saved %s"
+msgstr "已儲存 %s"
+
+#: src/es2save/editor/window.py
+msgid "Discard unsaved changes?"
+msgstr "要捨棄未儲存的變更嗎？"
+
+#: src/es2save/editor/window.py
+#, python-format
+msgid "%s has changes that have not been saved."
+msgstr "%s 有未儲存的變更。"
+
+#: src/es2save/editor/window.py
+msgid "Discard"
+msgstr "捨棄"
+
+#: src/es2save/editor/window.py
+msgid "Everspace 2 Save Editor"
+msgstr "Everspace 2 存檔編輯器"
+
+#: src/es2save/editor/window.py
+msgid "Credits and level"
+msgstr "星際幣與等級"
+
+#: src/es2save/editor/window.py
+msgid "Perks"
+msgstr "優化技能"
+
+#: src/es2save/editor/window.py
+#: src/es2save/items.py
+msgid "Devices"
+msgstr "裝置"
+
+#: src/es2save/editor/window.py
+msgid "Blueprints"
+msgstr "設計圖"
+
+#: src/es2save/editor/window.py
+msgid "Ship colours and decals"
+msgstr "太空船配色與貼花"
+
+#: src/es2save/editor/window.py
+msgid "Ship modules"
+msgstr "船艦模組"
+
+#: src/es2save/editor/window.py
+msgid "HOME BASE"
+msgstr "基地"
+
+#: src/es2save/editor/window.py
+msgid "SHIPS"
+msgstr "船艦"
+
+#: src/es2save/items.py
+#: src/es2save/unlocks.py
+msgid "Primary weapons"
+msgstr "主要武器"
+
+#: src/es2save/items.py
+#: src/es2save/unlocks.py
+msgid "Secondary weapons"
+msgstr "次要武器"
+
+#: src/es2save/items.py
+msgid "Energy core"
+msgstr "能量核心"
+
+#: src/es2save/items.py
+msgid "Shield"
+msgstr "防護罩"
+
+#: src/es2save/items.py
+msgid "Plating"
+msgstr "裝甲"
+
+#: src/es2save/items.py
+msgid "Sensor"
+msgstr "偵測器"
+
+#: src/es2save/items.py
+msgid "Booster"
+msgstr "加速器"
+
+#: src/es2save/items.py
+msgid "Cargo unit"
+msgstr "貨物單位"
+
+#. TRANSLATORS: the ship that the pilot flies now
+#: src/es2save/items.py
+#, python-format
+msgid "%s (current)"
+msgstr "%s（目前）"
+
+#: src/es2save/items.py
+msgid "Storage"
+msgstr "儲藏"
+
+#: src/es2save/items.py
+msgid "Quest items"
+msgstr "任務物品"
+
+#: src/es2save/perks.py
+msgid "Home base"
+msgstr "基地"
+
+#: src/es2save/ships.py
+msgid "Front"
+msgstr "前"
+
+#: src/es2save/ships.py
+#: src/es2save/unlocks.py
+msgid "Rear"
+msgstr "後"
+
+#: src/es2save/ships.py
+#: src/es2save/unlocks.py
+msgid "Cockpit"
+msgstr "駕駛艙"
+
+#: src/es2save/ships.py
+msgid "Wings"
+msgstr "船翼"
+
+#: src/es2save/ships.py
+#, python-format
+msgid "gained the passive %s"
+msgstr "獲得被動 %s"
+
+#: src/es2save/ships.py
+#, python-format
+msgid "lost the passive %s"
+msgstr "失去被動 %s"
+
+#: src/es2save/ships.py
+#, python-format
+msgid "%s moved to the hold"
+msgstr "%s 已移至貨艙"
+
+#: src/es2save/ships.py
+#, python-format
+msgid "%d device slot"
+msgid_plural "%d device slots"
+msgstr[0] "%d 個裝置欄位"
+
+#: src/es2save/ships.py
+#, python-format
+msgid "%d cargo slot"
+msgid_plural "%d cargo slots"
+msgstr[0] "%d 個貨物欄位"
+
+#: src/es2save/ships.py
+#, python-format
+msgid "%d more in the hold than the ship holds"
+msgid_plural "%d more in the hold than the ship holds"
+msgstr[0] "貨艙中比船艦容量多 %d 個"
+
+#: src/es2save/ships.py
+#, python-format
+msgid "wings of tier %s"
+msgstr "階層 %s 的船翼"
+
+#: src/es2save/unlocks.py
+msgid "Hull"
+msgstr "船體"
+
+#: src/es2save/unlocks.py
+msgid "Lights"
+msgstr "燈光"
+
+#: src/es2save/unlocks.py
+msgid "Cockpit glass"
+msgstr "駕駛艙玻璃"
+
+#: src/es2save/unlocks.py
+msgid "Engine trails"
+msgstr "引擎尾跡"
+
+#: src/es2save/unlocks.py
+msgid "Body"
+msgstr "機身"
