@@ -22,13 +22,22 @@ Only decoding, and only Kraken (compressor 6), which is all the game uses. A com
 buffer is a 2-byte header and then quanta of up to 256 KiB, each of chunks of up to 128 KiB.
 A chunk is either one entropy-coded array or an LZ chunk: four entropy-coded arrays
 (literals, commands, packed offsets, packed lengths) and a bit stream with the rest of the
-offsets and lengths, read from both ends at once. An entropy-coded array is stored, Huffman
-coded (in three or six interleaved bit streams), run-length coded, or several arrays joined.
+offsets and lengths, read from both ends at once. The offsets can also be scaled, with their
+low parts in a fifth array. An entropy-coded array has one of these forms:
 
-The format has three more features that nothing in the game uses, and so they could not be
-checked and are left out: tANS coded arrays, arrays interleaved from pieces of others, and
-scaled offsets. decompress(data, size) returns the bytes; input that is bad or uses one of
-those raises ValueError.
+- stored
+- Huffman coded, in three or six interleaved bit streams
+- tANS coded
+- run-length coded
+- several arrays joined
+- pieces of several arrays in a given order.
+
+Two forms of the last kind are not in any data seen, and so they could not be checked:
+
+- piece lengths whose bit lengths are in an array of their own
+- an array with no pieces.
+
+decompress(data, size) returns the bytes. Input that is bad raises ValueError.
 """
 
 from collections.abc import Sequence
@@ -319,12 +328,221 @@ def _rle(src: Buffer, size: int) -> Buffer:
     return out
 
 
-def _compound(src: Buffer, size: int) -> bytearray:
+def _tans_weights(b: _Bits, l_bits: int) -> tuple[list[int], list[tuple[int, int]]]:
+    """The symbols of weight 1, and (symbol, weight) of the others, in symbol order. The sum
+    of the weights is 1 << l_bits."""
+    total = 1 << l_bits
+    singles: list[int] = []
+    weighted: list[tuple[int, int]] = []
+    if b.read(1):  # Golomb-Rice coded weights of runs of symbols
+        q = b.read(3)
+        symbols = b.read(8) + 1
+        if symbols < 2:
+            raise ValueError('bad tANS table')
+        fluff = _fluff(b, symbols)
+        rice = b.unary(symbols + fluff)
+        average = 6
+        i = 0
+        for first, count in _ranges(b, symbols, fluff, rice[symbols:]):
+            for sym in range(first, first + count):
+                extra = q + rice[i]
+                i += 1
+                if extra > 15:
+                    raise ValueError('bad tANS table')
+                v = b.read(extra) + (1 << extra) - (1 << q)
+                quarter = average >> 2
+                limit = 2 * quarter
+                if v <= limit:
+                    v = quarter + (-(v & 1) ^ (v >> 1))
+                limit = min(limit, v)
+                v += 1
+                average += limit - quarter
+                if v < 1:
+                    raise ValueError('bad tANS table')
+                if v == 1:
+                    singles.append(sym)
+                else:
+                    weighted.append((sym, v))
+                total -= v
+        if total:
+            raise ValueError('bad tANS table')
+        return singles, weighted
+    # a short list of symbols with rising weights, and one more symbol that has the rest
+    count = b.read(3) + 1
+    delta_bits = b.read(l_bits.bit_length())
+    if not 0 < delta_bits <= l_bits:
+        raise ValueError('bad tANS table')
+    seen = set()
+    weight = 0
+    for _ in range(count):
+        sym = b.read(8)
+        weight += b.read(delta_bits)
+        if sym in seen or weight == 0:
+            raise ValueError('bad tANS table')
+        seen.add(sym)
+        if weight == 1:
+            singles.append(sym)
+        else:
+            weighted.append((sym, weight))
+        total -= weight
+    sym = b.read(8)
+    if sym in seen or total < weight or total <= 1:
+        raise ValueError('bad tANS table')
+    weighted.append((sym, total))
+    return sorted(singles), sorted(weighted)
+
+
+def _tans_table(l_bits: int, singles: list[int], weighted: list[tuple[int, int]]) -> tuple[bytes, bytes, list[int]]:
+    """The decoding table: for each state, its symbol, how many bits to read next, and what to
+    add to them for the next state. The states of each symbol are spread over four parts."""
+    size = 1 << l_bits
+    symbols, widths, adds = bytearray(size), bytearray(size), [0] * size
+    left = size - len(singles)
+    quarter = left >> 2
+    ends = [0, quarter + (left & 3 > 0), 2 * quarter + (left & 3 > 0) + (left & 3 > 1)]
+    ends.append(ends[2] + quarter + (left & 3 > 2))
+    for i, sym in enumerate(singles):
+        symbols[left + i] = sym
+        widths[left + i] = l_bits
+    done = 0
+    for sym, weight in weighted:
+        if weight > 4:
+            top = weight.bit_length() - 1
+            width = l_bits - top
+            add = (size - 1) & (weight << width)
+            step = 1 << width
+            more = (2 << top) - weight  # states left at this width
+            for j in range(4):
+                n = (weight + ((done - j - 1) & 3)) >> 2
+                at = ends[j]
+                for _ in range(n):
+                    if not more:  # the rest of the states read a bit less
+                        width -= 1
+                        step >>= 1
+                        add = 0
+                        more = weight
+                    symbols[at], widths[at], adds[at] = sym, width, add
+                    at += 1
+                    add += step
+                    more -= 1
+                ends[j] = at
+        else:
+            parts = ((1 << weight) - 1) << (done & 3)
+            parts |= parts >> 4
+            for w in range(weight, 2 * weight):
+                j = (parts & -parts).bit_length() - 1
+                parts &= parts - 1
+                width = l_bits - (w.bit_length() - 1)
+                at = ends[j]
+                ends[j] += 1
+                symbols[at], widths[at], adds[at] = sym, width, (size - 1) & (w << width)
+        done += weight
+    return bytes(symbols), bytes(widths), adds
+
+
+def _tans(src: Buffer, size: int) -> bytearray:
+    """Decodes a tANS coded array. Five states take turns, and read their bits five at a
+    time from the front and then five at a time from the back. The last five bytes are the
+    final states."""
+    if len(src) < 8 or size < 5:
+        raise ValueError('bad tANS data')
+    b = _Bits(src)
+    if b.read(1):
+        raise ValueError('bad tANS data')
+    l_bits = b.read(2) + 8
+    symbols, widths, adds = _tans_table(l_bits, *_tans_weights(b, l_bits))
+    data = bytes(src[b.bytes_used() :])
+    if not data:
+        raise ValueError('bad tANS data')
+    streams = [data + bytes(8), data[::-1] + bytes(8)]
+    used = [0, 0]  # bits, from the front and from the back
+
+    def read(side: int, n: int) -> int:
+        p = used[side]
+        used[side] = p + n
+        return (int.from_bytes(streams[side][p >> 3 : (p >> 3) + 4], 'little') >> (p & 7)) & ((1 << n) - 1)
+
+    states = [read(0, l_bits), read(1, l_bits), read(0, l_bits), read(1, l_bits), read(0, l_bits)]
+    out = bytearray()
+    count = size - 5
+    side = 0
+    while len(out) < count:
+        for i in range(5):
+            s = states[i]
+            out.append(symbols[s])
+            states[i] = read(side, widths[s]) + adds[s]
+            if len(out) == count:
+                break
+        side ^= 1
+    if ((used[0] + 7) >> 3) + ((used[1] + 7) >> 3) != len(data) or max(states) > 255:
+        raise ValueError('bad tANS data')
+    out += bytes(states)
+    return out
+
+
+def _interleaved(src: Buffer) -> tuple[Buffer, int]:
+    """Decodes an array made of pieces of other arrays. Returns (its bytes, the position after
+    it). Each piece is the next bytes of one source array. A list of source numbers, which ends
+    at a 0, gives the order. Each piece length has n bits, and the top bit of the n + 1 is 1 and
+    not stored. Another array gives each n. The rest of the bits come from a bit stream, which
+    is read from both ends."""
+    count = src[0] & 0x3F
+    if not count:  # no sources: only one array that follows
+        return _array(src, 1, len(src))
+    sources: list[Buffer] = []
+    p = 1
+    for _ in range(count):
+        data, p = _array(src, p, len(src))
+        sources.append(data)
+    if len(src) - p < 3:
+        raise ValueError('bad array')
+    q = src[p] | src[p + 1] << 8
+    p += 2
+    order, p = _array(src, p, len(src))
+    if q & 0x8000:  # each byte holds a bit length and a source number
+        widths = [v >> 4 for v in order]
+        order = bytes(v & 15 for v in order)
+    else:  # there is no length for the final 0
+        widths_array, p = _array(src, p, len(src))
+        if len(widths_array) != len(order) - 1 or max(widths_array, default=0) > 16:
+            raise ValueError('bad array')
+        widths = list(widths_array)
+    if len(order) < 2 or order[-1]:
+        raise ValueError('bad array')
+    stream_size = q & 0x3FFF
+    if len(src) - p < stream_size:
+        raise ValueError('bad array')
+    stream = src[p : p + stream_size]
+    forward, backward = _Bits(stream), _Bits(stream[::-1])
+    lengths = [(1 << n) | (backward if i & 1 else forward).read(n) for i, n in enumerate(widths)]
+    out = bytearray()
+    used = [0] * count
+    i = 0
+    for source in order:
+        if source:
+            if source > count:
+                raise ValueError('bad array')
+            n, at = lengths[i], used[source - 1]
+            if at + n > len(sources[source - 1]):
+                raise ValueError('bad array')
+            out += sources[source - 1][at : at + n]
+            used[source - 1] = at + n
+        if source or q & 0x8000:
+            i += 1
+    if i != len(lengths) or used != [len(x) for x in sources]:
+        raise ValueError('bad array')
+    return out, p + stream_size
+
+
+def _compound(src: Buffer, size: int) -> Buffer:
     count = src[0] & 0x7F
     if len(src) < 6 or count < 2:
         raise ValueError('bad array')
     if src[0] & 0x80:
-        raise ValueError('array of interleaved pieces, which is not supported')
+        out, p = _interleaved(src)
+        if len(out) != size or p != len(src):
+            raise ValueError('bad array')
+        return out
     out = bytearray()
     p = 1
     for _ in range(count):
@@ -371,7 +589,7 @@ def _array(src: Buffer, p: int, end: int) -> tuple[Buffer, int]:
     if kind == 2 or kind == 4:
         out = _huffman(body, size, kind == 4)
     elif kind == 1:
-        raise ValueError('tANS coded array, which is not supported')
+        out = _tans(body, size)
     elif kind == 3:
         out = _rle(body, size)
     elif kind == 5:
@@ -384,8 +602,11 @@ def _array(src: Buffer, p: int, end: int) -> tuple[Buffer, int]:
 # -- LZ ---------------------------------------------------------------------------------
 
 
-def _offsets_and_lengths(src: Buffer, packed_offsets: Buffer, packed_lengths: Buffer) -> tuple[list[int], list[int]]:
-    """Completes the offsets (as distances back) and lengths from the bit stream."""
+def _offsets_and_lengths(
+    src: Buffer, packed_offsets: Buffer, packed_lengths: Buffer, scale: int, low: Buffer
+) -> tuple[list[int], list[int]]:
+    """Completes the offsets (as distances back) and lengths from the bit stream. If scale is
+    not 0, the offsets are scaled: each is (its value) * scale + (its byte in low)."""
     forward, backward = _Bits(src), _Bits(src[::-1])
     n = backward.zeros()
     if n > 18:
@@ -395,13 +616,20 @@ def _offsets_and_lengths(src: Buffer, packed_offsets: Buffer, packed_lengths: Bu
     offsets = []
     for i, v in enumerate(packed_offsets):
         b = backward if i & 1 else forward
-        if v < 0xF0:
+        if scale:
+            n = v >> 3
+            if n > 26:
+                raise ValueError('bad offset')
+            offsets.append((((8 + (v & 7)) << n) | b.read(n)) - 8)
+        elif v < 0xF0:
             n = (v >> 4) + 4
             offsets.append((((1 << n) | b.read(n)) << 4) + (v & 15) - 248)
         else:
             n = v - 0xF0 + 4
             high = ((1 << n) | b.read(n)) << 12
             offsets.append(8322816 + high + b.read(12))
+    if scale > 1:
+        offsets = [v * scale + low[i] for i, v in enumerate(offsets)]
     long_lengths = []
     for i in range(long_count):
         b = backward if i & 1 else forward
@@ -454,11 +682,18 @@ def _lz_chunk(src: Buffer, p: int, end: int, dst: bytearray, size: int, mode: in
     commands, p = _array(src, p, end)
     if end - p < 3:
         raise ValueError('truncated LZ chunk')
-    if src[p] & 0x80:
-        raise ValueError('LZ chunk with scaled offsets, which is not supported')
+    scale = 0
+    low: Buffer = b''
+    if src[p] & 0x80:  # scaled offsets, with the low parts in an array of their own if scale > 1
+        scale = src[p] - 127
+        p += 1
     packed_offsets, p = _array(src, p, end)
+    if scale > 1:
+        low, p = _array(src, p, end)
+        if len(low) != len(packed_offsets):
+            raise ValueError('bad LZ chunk')
     packed_lengths, p = _array(src, p, end)
-    found_offsets, found_lengths = _offsets_and_lengths(src[p:end], packed_offsets, packed_lengths)
+    found_offsets, found_lengths = _offsets_and_lengths(src[p:end], packed_offsets, packed_lengths, scale, low)
 
     literals = bytes(literals)
     offsets, lengths = iter(found_offsets), iter(found_lengths)
