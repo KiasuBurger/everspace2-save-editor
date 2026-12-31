@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Everspace 2 Save Editor
+Comment=Edit the items, ships and pilot of an Everspace 2 save
+Exec=es2save-editor %f
+Icon=de.rockfishgames.es2save.editor
+Terminal=false
+Categories=Game;
+StartupWMClass=de.rockfishgames.es2save.editor
+StartupNotify=true

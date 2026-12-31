@@ -118,7 +118,7 @@ button.tile.empty:hover { border-color: var(--accent); }
   font-size: 0.7em;
   padding: 0 3px;
 }
-.tile .mark.catalyst { background: #ff5fd0; }
+.tile .mark.catalyst { background: #ff5fd0; color: #05090b; }
 .tile .mark.chaos { background: #ffffff; }
 .tile .placeholder { color: alpha(var(--rarity), 0.9); font-size: 0.72em; font-weight: 700; }
 

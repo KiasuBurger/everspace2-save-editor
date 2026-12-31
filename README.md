@@ -58,6 +58,26 @@ and then "Run anyway" starts it.
 
 ### Linux
 
+#### AppImage
+
+Download `es2save-<version>-x86_64.AppImage` from the latest release on the
+[Releases](https://github.com/KiasuBurger/everspace2-save-editor/releases) page, make it
+executable, and run it:
+
+```
+chmod +x es2save-*-x86_64.AppImage
+./es2save-*-x86_64.AppImage
+```
+
+It has everything the editor needs, including Python and GTK. It needs a 64-bit x86 system with
+glibc 2.39 or later, such as Ubuntu 24.04, Fedora 40 or Debian 13. On an older system, use one of
+the other ways below.
+
+The "Create desktop file" button in the Settings adds it to the desktop's applications. If you
+move the file afterwards, do this again.
+
+#### Requirements without the AppImage
+
 The editor needs Python 3.14 or later, GTK 4 and PyGObject. These normally come from the
 distribution rather than from PyPI, for example:
 
@@ -94,7 +114,7 @@ es2save-editor
 From a source checkout, `pipx install --system-site-packages --python /usr/bin/python3 .` does
 the same.
 
-Either way, `es2save-editor --install-desktop` adds the editor to the desktop's applications.
+With uv or pipx, `es2save-editor --install-desktop` adds the editor to the desktop's applications.
 Run the editor once first, so that it has the game's icons to use for itself.
 
 ### macOS

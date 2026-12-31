@@ -86,7 +86,12 @@ def desktop_entry(command: str, icon: str | None = None) -> str:
 
 
 def editor_command() -> str:
-    """The es2save-editor command of this installation, beside the program that is running."""
+    """The es2save-editor command of this installation, beside the program that is running. In
+    an AppImage it is the AppImage file, because the program is in a folder that goes away when
+    the editor stops."""
+    appimage = os.environ.get('APPIMAGE')
+    if appimage and getattr(sys, 'frozen', False):
+        return appimage
     return os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), 'es2save-editor')
 
 

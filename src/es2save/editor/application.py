@@ -22,7 +22,7 @@ import gi
 
 from .. import gamedata, items
 from ..gamedata import GameData
-from . import APP_ID, config, find_icons
+from . import APP_ID, config, css, find_icons
 from .game_files import language
 from .gtk import Gdk, Gio, GLib, Gtk
 from .widgets import IconStore
@@ -37,7 +37,8 @@ def stylesheet(system_theme: bool = False) -> str:
     for name in ('system.css' if system_theme else 'game.css', 'style.css'):
         with open(os.path.join(here, name)) as f:
             parts.append(f.read())
-    return '\n'.join(parts)
+    text = '\n'.join(parts)
+    return text if Gtk.check_version(4, 16, 0) is None else css.expand(text)
 
 
 def use_libadwaita() -> bool:
